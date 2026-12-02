@@ -6,6 +6,7 @@ import { SeoService } from '../../core/services/seo.service';
 import { SiteFooterComponent } from '../../shared/components/site-footer.component';
 import { SiteHeaderComponent } from '../../shared/components/site-header.component';
 import { UpdateBannerComponent } from '../../shared/components/update-banner.component';
+import { RevealOnScrollDirective } from '../../shared/directives/reveal-on-scroll.directive';
 
 @Component({
   selector: 'app-about-page',
@@ -16,6 +17,7 @@ import { UpdateBannerComponent } from '../../shared/components/update-banner.com
     UpdateBannerComponent,
     SiteHeaderComponent,
     SiteFooterComponent,
+    RevealOnScrollDirective,
   ],
   template: `
     <ion-content>
@@ -25,7 +27,7 @@ import { UpdateBannerComponent } from '../../shared/components/update-banner.com
       <main>
         <section class="ma-section">
           <div class="ma-container ma-about-grid">
-            <div>
+            <div appReveal>
               <p class="ma-eyebrow">{{ i18n.pick(i18n.strings.about.eyebrow) }}</p>
               <h1 class="ma-h1">{{ i18n.pick(i18n.strings.about.title) }}</h1>
               <p class="ma-lead">{{ i18n.pick(i18n.strings.about.headline) }}</p>
@@ -33,7 +35,7 @@ import { UpdateBannerComponent } from '../../shared/components/update-banner.com
               <p class="ma-body">{{ i18n.pick(i18n.strings.about.p2) }}</p>
             </div>
 
-            <div class="ma-img-frame ma-about-grid__img">
+            <div class="ma-img-frame ma-about-grid__img" appReveal revealVariant="image" [revealDelay]="140">
               <img
                 src="assets/images/barbara-muratori-atelier.png"
                 alt="Barbara Muratori — Fondatrice MEA ASTRA studio di ceramica a Roma"
@@ -43,7 +45,7 @@ import { UpdateBannerComponent } from '../../shared/components/update-banner.com
         </section>
 
         <section class="ma-section ma-section--gallery">
-          <div class="ma-container ma-founder-card">
+          <div class="ma-container ma-founder-card" appReveal [revealDelay]="100">
             <div>
               <p class="ma-eyebrow">{{ i18n.pick(i18n.strings.about.role) }}</p>
               <h2 class="ma-h2">Barbara Muratori</h2>

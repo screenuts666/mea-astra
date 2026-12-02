@@ -9,6 +9,7 @@ import { SeoService } from '../../core/services/seo.service';
 import { SiteFooterComponent } from '../../shared/components/site-footer.component';
 import { SiteHeaderComponent } from '../../shared/components/site-header.component';
 import { UpdateBannerComponent } from '../../shared/components/update-banner.component';
+import { RevealOnScrollDirective } from '../../shared/directives/reveal-on-scroll.directive';
 
 @Component({
   selector: 'app-archive-page',
@@ -19,6 +20,7 @@ import { UpdateBannerComponent } from '../../shared/components/update-banner.com
     UpdateBannerComponent,
     SiteHeaderComponent,
     SiteFooterComponent,
+    RevealOnScrollDirective,
   ],
   template: `
     <ion-content>
@@ -28,11 +30,13 @@ import { UpdateBannerComponent } from '../../shared/components/update-banner.com
       <main>
         <section class="ma-section">
           <div class="ma-container">
-            <p class="ma-eyebrow">{{ i18n.pick(i18n.strings.archive.eyebrow) }}</p>
-            <h1 class="ma-h1">{{ i18n.pick(i18n.strings.archive.title) }}</h1>
-            <p class="ma-lead">{{ i18n.pick(i18n.strings.archive.subtitle) }}</p>
+            <div appReveal>
+              <p class="ma-eyebrow">{{ i18n.pick(i18n.strings.archive.eyebrow) }}</p>
+              <h1 class="ma-h1">{{ i18n.pick(i18n.strings.archive.title) }}</h1>
+              <p class="ma-lead">{{ i18n.pick(i18n.strings.archive.subtitle) }}</p>
+            </div>
 
-            <div class="ma-filter-bar" role="tablist" aria-label="Categorie archivio">
+            <div class="ma-filter-bar" role="tablist" aria-label="Categorie archivio" appReveal [revealDelay]="100">
               <button
                 type="button"
                 class="ma-filter-btn"
@@ -54,12 +58,17 @@ import { UpdateBannerComponent } from '../../shared/components/update-banner.com
             </div>
 
             @if (activeCategory(); as cat) {
-              <p class="ma-body ma-category-intro">{{ i18n.pick(cat.description) }}</p>
+              <p class="ma-body ma-category-intro" appReveal>{{ i18n.pick(cat.description) }}</p>
             }
 
             <div class="ma-catalog-grid">
-              @for (item of filteredItems(); track item.id) {
-                <article class="ma-product-card">
+              @for (item of filteredItems(); track item.id; let idx = $index) {
+                <article
+                  class="ma-product-card"
+                  appReveal
+                  revealVariant="image"
+                  [revealDelay]="(idx % 3) * 90"
+                >
                   <button
                     type="button"
                     class="ma-product-card__media ma-img-frame"
@@ -225,12 +234,13 @@ import { UpdateBannerComponent } from '../../shared/components/update-banner.com
       }
 
       .ma-filter-btn {
-        padding: 0.6rem 1.05rem;
+        padding: 0.68rem 1.2rem;
         border: 1px solid var(--ma-border-strong);
         background: var(--ma-white);
         color: var(--ma-black);
         font-family: var(--ma-font-mono);
-        font-size: 0.75rem;
+        font-size: 0.82rem;
+        font-weight: 500;
         letter-spacing: 0.08em;
         text-transform: uppercase;
         cursor: pointer;

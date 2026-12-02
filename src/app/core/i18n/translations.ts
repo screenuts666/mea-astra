@@ -28,6 +28,21 @@ export const TRANSLATIONS = {
       it: 'Vivi una casa straordinariamente unica, tutti i giorni. Acquista ceramiche artigianali fatte a mano a Roma.',
       en: 'Experience an extraordinarily unique home, every day. Shop handmade sculptural ceramics crafted in Rome.',
     },
+    scrollCue: { it: 'Scorri per esplorare', en: 'Scroll to explore' },
+    designingTitle: { it: 'Designing for lived-in homes:', en: 'Designing for lived-in homes:' },
+    designingSubtitle: {
+      it: 'Ceramiche scultoree e artigianali per spazi autentici',
+      en: 'Sculptural & handcrafted ceramics for authentic spaces',
+    },
+    feelingThornCaption: { it: 'Feeling thorn?', en: 'Feeling thorn?' },
+    uniqueHomeTitle: {
+      it: 'Vivi una casa straordinariamente unica, tutti i giorni.',
+      en: 'Experience an extraordinarily unique home, every day.',
+    },
+    uniqueHomeSubtitle: {
+      it: 'Acquista ceramiche artigianali.',
+      en: 'Shop handmade ceramics.',
+    },
     ctaArchive: { it: "Visita l'archivio", en: 'Explore the archive' },
     ctaCourses: { it: 'Scopri i corsi', en: 'Discover courses' },
     featuredEyebrow: { it: 'COLLEZIONE IN EVIDENZA', en: 'FEATURED COLLECTION' },
@@ -41,6 +56,11 @@ export const TRANSLATIONS = {
     coursesSubtitle: {
       it: 'Scopri i nostri corsi di ceramica su Roma. Nessuna esperienza richiesta: materiali inclusi, ambiente rilassato e inclusivo.',
       en: 'Discover our pottery workshops in Rome. No experience needed: all materials included in a relaxed, inclusive studio.',
+    },
+    giftCardTitle: { it: 'Regala la materia, regala il tempo.', en: 'Gift clay, gift studio time.' },
+    giftCardSubtitle: {
+      it: 'Buoni regalo personalizzabili per corsi in studio o creazioni MEA ASTRA, pronti da inviare via email o WhatsApp.',
+      en: 'Custom gift vouchers for studio pottery sessions or MEA ASTRA pieces, ready to send via email or WhatsApp.',
     },
     inclusiveBanner: {
       it: 'Questo è uno spazio sicuro e inclusivo. Tutte le persone sono benvenute, senza discriminazioni di alcun tipo.',

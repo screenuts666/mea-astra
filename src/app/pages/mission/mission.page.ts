@@ -7,6 +7,7 @@ import { SeoService } from '../../core/services/seo.service';
 import { SiteFooterComponent } from '../../shared/components/site-footer.component';
 import { SiteHeaderComponent } from '../../shared/components/site-header.component';
 import { UpdateBannerComponent } from '../../shared/components/update-banner.component';
+import { RevealOnScrollDirective } from '../../shared/directives/reveal-on-scroll.directive';
 
 @Component({
   selector: 'app-mission-page',
@@ -18,6 +19,7 @@ import { UpdateBannerComponent } from '../../shared/components/update-banner.com
     UpdateBannerComponent,
     SiteHeaderComponent,
     SiteFooterComponent,
+    RevealOnScrollDirective,
   ],
   template: `
     <ion-content>
@@ -26,7 +28,7 @@ import { UpdateBannerComponent } from '../../shared/components/update-banner.com
 
       <main>
         <section class="ma-section">
-          <div class="ma-container">
+          <div class="ma-container" appReveal>
             <p class="ma-eyebrow">{{ i18n.pick(i18n.strings.mission.eyebrow) }}</p>
             <h1 class="ma-h1">{{ i18n.pick(i18n.strings.mission.title) }}</h1>
             <p class="ma-lead">{{ i18n.pick(i18n.strings.mission.intro) }}</p>
@@ -35,26 +37,26 @@ import { UpdateBannerComponent } from '../../shared/components/update-banner.com
 
         <section class="ma-section ma-section--gallery">
           <div class="ma-container ma-mission-grid">
-            <article class="ma-mission-card">
+            <article class="ma-mission-card" appReveal>
               <span class="ma-mono">01</span>
               <h2 class="ma-h3">{{ i18n.pick(i18n.strings.mission.block1Title) }}</h2>
               <p class="ma-body">{{ i18n.pick(i18n.strings.mission.block1Body) }}</p>
             </article>
 
-            <article class="ma-mission-card">
+            <article class="ma-mission-card" appReveal [revealDelay]="110">
               <span class="ma-mono">02</span>
               <h2 class="ma-h3">{{ i18n.pick(i18n.strings.mission.block2Title) }}</h2>
               <p class="ma-body">{{ i18n.pick(i18n.strings.mission.block2Items) }}</p>
             </article>
 
-            <article class="ma-mission-card ma-mission-card--stone">
+            <article class="ma-mission-card ma-mission-card--stone" appReveal [revealDelay]="220">
               <span class="ma-mono">03</span>
               <h2 class="ma-h3">{{ i18n.pick(i18n.strings.mission.block3Title) }}</h2>
               <p class="ma-body">{{ i18n.pick(i18n.strings.mission.block3Body) }}</p>
             </article>
           </div>
 
-          <div class="ma-container ma-mission-cta">
+          <div class="ma-container ma-mission-cta" appReveal [revealDelay]="160">
             <a routerLink="/archivio" class="ma-btn">
               {{ i18n.pick(i18n.strings.home.ctaArchive) }}
             </a>

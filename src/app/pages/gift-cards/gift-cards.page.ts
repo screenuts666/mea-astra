@@ -8,6 +8,7 @@ import { SeoService } from '../../core/services/seo.service';
 import { SiteFooterComponent } from '../../shared/components/site-footer.component';
 import { SiteHeaderComponent } from '../../shared/components/site-header.component';
 import { UpdateBannerComponent } from '../../shared/components/update-banner.component';
+import { RevealOnScrollDirective } from '../../shared/directives/reveal-on-scroll.directive';
 
 interface GiftPreset {
   readonly id: string;
@@ -53,6 +54,7 @@ const GIFT_PRESETS: readonly GiftPreset[] = [
     UpdateBannerComponent,
     SiteHeaderComponent,
     SiteFooterComponent,
+    RevealOnScrollDirective,
   ],
   template: `
     <ion-content>
@@ -61,12 +63,14 @@ const GIFT_PRESETS: readonly GiftPreset[] = [
 
       <main class="ma-section">
         <div class="ma-container">
-          <p class="ma-eyebrow">{{ i18n.pick(i18n.strings.giftCards.eyebrow) }}</p>
-          <h1 class="ma-h1">{{ i18n.pick(i18n.strings.giftCards.title) }}</h1>
-          <p class="ma-lead">{{ i18n.pick(i18n.strings.giftCards.subtitle) }}</p>
+          <div appReveal>
+            <p class="ma-eyebrow">{{ i18n.pick(i18n.strings.giftCards.eyebrow) }}</p>
+            <h1 class="ma-h1">{{ i18n.pick(i18n.strings.giftCards.title) }}</h1>
+            <p class="ma-lead">{{ i18n.pick(i18n.strings.giftCards.subtitle) }}</p>
+          </div>
 
           @if (confirmed(); as conf) {
-            <article class="ma-gift-confirmed">
+            <article class="ma-gift-confirmed" appReveal>
               <span class="ma-pill ma-pill--stone">{{ conf.code }}</span>
               <h2 class="ma-h2">{{ i18n.pick(i18n.strings.giftCards.confirmedTitle) }}</h2>
               <p class="ma-body">{{ i18n.pick(i18n.strings.giftCards.confirmedBody) }}</p>
@@ -82,7 +86,7 @@ const GIFT_PRESETS: readonly GiftPreset[] = [
             </article>
           } @else {
             <div class="ma-gift-grid">
-              <div>
+              <div appReveal [revealDelay]="80">
                 <p class="ma-eyebrow">{{ i18n.pick(i18n.strings.giftCards.chooseExp) }}</p>
                 <div class="ma-preset-list">
                   @for (p of presets; track p.id) {
@@ -111,7 +115,7 @@ const GIFT_PRESETS: readonly GiftPreset[] = [
                 </div>
               </div>
 
-              <div class="ma-gift-form">
+              <div class="ma-gift-form" appReveal [revealDelay]="160">
                 <p class="ma-eyebrow">{{ i18n.pick(i18n.strings.giftCards.yourDetails) }}</p>
                 <input
                   type="text"

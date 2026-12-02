@@ -401,11 +401,12 @@ type CatalogTab = 'products' | 'categories' | 'settings';
       }
 
       .ma-tab-btn {
-        padding: 0.55rem 1rem;
+        padding: 0.62rem 1.1rem;
         border: 1px solid var(--ma-black);
         background: var(--ma-white);
         font-family: var(--ma-font-mono);
-        font-size: 0.72rem;
+        font-size: 0.82rem;
+        font-weight: 500;
         text-transform: uppercase;
         letter-spacing: 0.08em;
         cursor: pointer;

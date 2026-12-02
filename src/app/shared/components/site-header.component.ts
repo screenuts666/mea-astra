@@ -183,10 +183,11 @@ import { environment } from '../../../environments/environment';
 
       .ma-header__admin-chip {
         font-family: var(--ma-font-mono);
-        font-size: 0.7rem;
+        font-size: 0.78rem;
+        font-weight: 500;
         text-transform: uppercase;
         letter-spacing: 0.08em;
-        padding: 0.25rem 0.6rem;
+        padding: 0.3rem 0.68rem;
         border: 1px solid var(--ma-black);
         background: var(--ma-stone);
       }
@@ -202,7 +203,7 @@ import { environment } from '../../../environments/environment';
         align-items: center;
         gap: 0.25rem;
         font-family: var(--ma-font-mono);
-        font-size: 0.75rem;
+        font-size: 0.82rem;
       }
 
       .ma-lang-switch__btn {
@@ -229,8 +230,13 @@ import { environment } from '../../../environments/environment';
       .ma-header__burger {
         background: transparent;
         border: 1px solid var(--ma-black);
-        padding: 0.45rem 0.8rem;
+        padding: 0.5rem 0.9rem;
         cursor: pointer;
+
+        .ma-mono {
+          font-size: 0.82rem;
+          font-weight: 500;
+        }
 
         @media (min-width: 860px) {
           display: none;
@@ -241,9 +247,14 @@ import { environment } from '../../../environments/environment';
         background: var(--ma-white);
         color: var(--ma-black);
         border: 1px solid var(--ma-black);
-        padding: 0.45rem 0.8rem;
+        padding: 0.5rem 0.9rem;
         cursor: pointer;
         transition: background-color 180ms ease, color 180ms ease;
+
+        .ma-mono {
+          font-size: 0.82rem;
+          font-weight: 500;
+        }
 
         &:hover {
           background: var(--ma-black);

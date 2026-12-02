@@ -17,6 +17,7 @@ import { downloadIcsFile } from '../../core/utils/ics.util';
 import { SiteFooterComponent } from '../../shared/components/site-footer.component';
 import { SiteHeaderComponent } from '../../shared/components/site-header.component';
 import { UpdateBannerComponent } from '../../shared/components/update-banner.component';
+import { RevealOnScrollDirective } from '../../shared/directives/reveal-on-scroll.directive';
 
 @Component({
   selector: 'app-courses-page',
@@ -28,6 +29,7 @@ import { UpdateBannerComponent } from '../../shared/components/update-banner.com
     UpdateBannerComponent,
     SiteHeaderComponent,
     SiteFooterComponent,
+    RevealOnScrollDirective,
   ],
   template: `
     <ion-content>
@@ -37,12 +39,12 @@ import { UpdateBannerComponent } from '../../shared/components/update-banner.com
       <main>
         <section class="ma-section">
           <div class="ma-container ma-courses-hero">
-            <div>
+            <div appReveal>
               <p class="ma-eyebrow">{{ i18n.pick(i18n.strings.courses.eyebrow) }}</p>
               <h1 class="ma-h1">{{ i18n.pick(i18n.strings.courses.title) }}</h1>
               <p class="ma-lead">{{ i18n.pick(i18n.strings.courses.subtitle) }}</p>
             </div>
-            <div class="ma-img-frame ma-courses-hero__img">
+            <div class="ma-img-frame ma-courses-hero__img" appReveal revealVariant="image" [revealDelay]="140">
               <img
                 src="assets/images/corsi-ceramica-roma-studio.jpg"
                 alt="Laboratorio e corsi di ceramica a Roma — MEA ASTRA Torpignattara"
@@ -54,9 +56,11 @@ import { UpdateBannerComponent } from '../../shared/components/update-banner.com
         <section class="ma-section ma-section--gallery">
           <div class="ma-container">
             <div class="ma-courses-grid">
-              @for (course of activeCourses(); track course.id) {
+              @for (course of activeCourses(); track course.id; let idx = $index) {
                 <article
                   class="ma-course-card"
+                  appReveal
+                  [revealDelay]="idx * 100"
                   [class.is-highlighted]="
                     selectedSlug() === course.slug || bookingCourse()?.id === course.id
                   "
@@ -298,7 +302,7 @@ import { UpdateBannerComponent } from '../../shared/components/update-banner.com
         </section>
 
         <section class="ma-section">
-          <div class="ma-container">
+          <div class="ma-container" appReveal>
             <p class="ma-eyebrow">VIA GIUSEPPE CEI 23 · TORPIGNATTARA, ROMA</p>
             <h2 class="ma-h2">{{ i18n.pick(i18n.strings.courses.stepsTitle) }}</h2>
             <div class="ma-steps-grid">

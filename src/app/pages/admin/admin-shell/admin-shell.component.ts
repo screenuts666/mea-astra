@@ -139,10 +139,11 @@ import { UpdateBannerComponent } from '../../../shared/components/update-banner.
 
       .ma-admin-nav__tab {
         white-space: nowrap;
-        padding: 0.45rem 0.9rem;
+        padding: 0.5rem 1rem;
         border: 1px solid var(--ma-border-strong);
         font-family: var(--ma-font-mono);
-        font-size: 0.72rem;
+        font-size: 0.82rem;
+        font-weight: 500;
         letter-spacing: 0.08em;
         text-transform: uppercase;
 

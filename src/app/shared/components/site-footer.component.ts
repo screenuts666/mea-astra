@@ -5,15 +5,16 @@ import { RouterLink } from '@angular/router';
 import { I18nService } from '../../core/services/i18n.service';
 import { NewsletterService } from '../../core/services/newsletter.service';
 import { VersionService } from '../../core/services/version.service';
+import { RevealOnScrollDirective } from '../directives/reveal-on-scroll.directive';
 import { environment } from '../../../environments/environment';
 
 @Component({
   selector: 'app-site-footer',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [CommonModule, FormsModule, RouterLink, RevealOnScrollDirective],
   template: `
     <footer class="ma-footer">
-      <div class="ma-container ma-footer__newsletter">
+      <div class="ma-container ma-footer__newsletter" appReveal revealVariant="fade">
         <div class="ma-footer__nl-copy">
           <p class="ma-eyebrow">{{ i18n.pick(i18n.strings.newsletter.eyebrow) }}</p>
           <h2 class="ma-h3">{{ i18n.pick(i18n.strings.newsletter.title) }}</h2>
@@ -74,7 +75,7 @@ import { environment } from '../../../environments/environment';
         </form>
       </div>
 
-      <div class="ma-container ma-footer__grid">
+      <div class="ma-container ma-footer__grid" appReveal revealVariant="fade">
         <div>
           <img
             src="assets/brand/mea-astra-logo-black.png"

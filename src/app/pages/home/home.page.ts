@@ -32,65 +32,201 @@ import { RevealOnScrollDirective } from '../../shared/directives/reveal-on-scrol
       <app-site-header />
 
       <main>
-        <!-- HERO GALLERY TRIO -->
-        <section class="ma-section ma-hero">
-          <div class="ma-container ma-hero__grid">
-            <div class="ma-hero__copy" appReveal>
-              <p class="ma-eyebrow">{{ i18n.pick(i18n.strings.home.eyebrow) }}</p>
-              <h1 class="ma-h1">{{ i18n.pick(i18n.strings.home.heroTitle) }}</h1>
-              <p class="ma-lead ma-hero__subtitle">
+        <!-- BAND 1: FULL-BLEED EDITORIAL HERO (stile mea-astra.com) -->
+        <section class="ma-hero-stage" aria-label="MEA ASTRA — Hero">
+          <img
+            src="assets/images/mea-astra-hero-ceramics.jpg"
+            alt="MEA ASTRA — Ceramiche artigianali di design, tazzine, barattoli, piattini e ciotole fatte a mano a Roma"
+            class="ma-hero-stage__bg"
+            loading="eager"
+          />
+          <div class="ma-hero-stage__scrim" aria-hidden="true"></div>
+
+          <div class="ma-container ma-hero-stage__inner">
+            <div class="ma-hero-stage__content">
+              <p class="ma-eyebrow ma-hero-stage__eyebrow ma-hero-anim ma-hero-anim--1">
+                {{ i18n.pick(i18n.strings.home.eyebrow) }}
+              </p>
+              <h1 class="ma-h1 ma-hero-stage__title ma-hero-anim ma-hero-anim--2">
+                {{ i18n.pick(i18n.strings.home.heroTitle) }}
+              </h1>
+              <p class="ma-lead ma-hero-stage__sub ma-hero-anim ma-hero-anim--3">
                 {{ i18n.pick(i18n.strings.home.heroSubtitle) }}
               </p>
-              <p class="ma-body ma-hero__body">
-                {{ i18n.pick(i18n.strings.home.heroBody) }}
-              </p>
-              <div class="ma-hero__actions">
-                <a routerLink="/archivio" class="ma-btn">
+              <div class="ma-hero-stage__actions ma-hero-anim ma-hero-anim--4">
+                <a routerLink="/archivio" class="ma-btn ma-btn--inverse">
                   {{ i18n.pick(i18n.strings.home.ctaArchive) }}
                 </a>
-                <a routerLink="/corsi" class="ma-btn ma-btn--outline">
+                <a routerLink="/corsi" class="ma-btn ma-btn--inverse-outline">
                   {{ i18n.pick(i18n.strings.home.ctaCourses) }}
                 </a>
               </div>
             </div>
 
-            <div class="ma-hero__trio">
-              <div class="ma-img-frame ma-hero__main-img" appReveal [revealDelay]="80">
-                <img
-                  src="assets/images/mea-astra-hero-ceramics.jpg"
-                  alt="MEA ASTRA — Ceramiche scultoree e artigianali fatte a mano a Roma"
-                  loading="eager"
-                />
-              </div>
-              <div class="ma-hero__side-pair">
-                <div class="ma-img-frame ma-hero__sub-img" appReveal [revealDelay]="160">
-                  <img
-                    src="assets/images/products/im-thorn-espresso-cup.jpg"
-                    alt="I'm Thorn Espresso Cup — ceramica nera con spine MEA ASTRA"
-                    loading="eager"
-                  />
-                </div>
-                <div class="ma-img-frame ma-hero__sub-img" appReveal [revealDelay]="240">
-                  <img
-                    src="assets/images/products/angel-thorns-mug.jpg"
-                    alt="Angel Thorns Mug — ceramica smaltata bianca MEA ASTRA"
-                    loading="eager"
-                  />
-                </div>
-              </div>
+            <div class="ma-hero-stage__cue ma-hero-anim ma-hero-anim--4" aria-hidden="true">
+              <span class="ma-mono">{{ i18n.pick(i18n.strings.home.scrollCue) }}</span>
+              <span class="ma-hero-stage__line"></span>
             </div>
           </div>
         </section>
 
-        <!-- PROMO STAGIONALE DINAMICA / FALLBACK AUTOMATICO -->
+        <!-- BAND 2: COLLAGE EDITORIALE I — Designing for lived-in homes -->
+        <section class="ma-section ma-lookbook-band">
+          <div class="ma-container ma-collage-a">
+            <div class="ma-collage-a__left">
+              <div class="ma-collage-a__copy" appReveal>
+                <p class="ma-eyebrow">MEA ASTRA · ROMA</p>
+                <h2 class="ma-h1 ma-lookbook-title">
+                  {{ i18n.pick(i18n.strings.home.designingTitle) }}
+                </h2>
+                <p class="ma-lead">
+                  {{ i18n.pick(i18n.strings.home.designingSubtitle) }}
+                </p>
+              </div>
+
+              <figure class="ma-img-frame ma-collage-a__wide" appReveal revealVariant="image" [revealDelay]="140">
+                <img
+                  src="assets/images/oggetti-domestici-ceramica.jpg"
+                  alt="Ciotole artigianali bianche in ceramica terracotta rossa, delicate e funzionali"
+                  loading="lazy"
+                />
+              </figure>
+            </div>
+
+            <div class="ma-collage-a__right">
+              <figure class="ma-img-frame ma-collage-a__tall" appReveal revealVariant="image" [revealDelay]="260">
+                <img
+                  src="assets/images/feeling-thorn-collection.jpg"
+                  alt="Scultura alternativa in ceramica artistica MEA ASTRA con spine"
+                  loading="lazy"
+                />
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        <!-- BAND 3: COLLAGE EDITORIALE II — Feeling thorn? -->
+        <section class="ma-section ma-lookbook-band ma-lookbook-band--warm">
+          <div class="ma-container ma-collage-b">
+            <div class="ma-collage-b__left">
+              <figure class="ma-img-frame ma-collage-b__hero" appReveal revealVariant="image">
+                <img
+                  src="assets/images/tavola-ceramiche-scultoree.jpg"
+                  alt="Tavola apparecchiata con ceramiche artigianali uniche e scultoree MEA ASTRA"
+                  loading="lazy"
+                />
+              </figure>
+            </div>
+
+            <div class="ma-collage-b__right">
+              <figure class="ma-img-frame ma-collage-b__dove" appReveal revealVariant="image" [revealDelay]="140">
+                <img
+                  src="assets/images/sculture-ceramica-roma.jpg"
+                  alt="Scultura in ceramica bianca artigianale — colomba incatenata MEA ASTRA"
+                  loading="lazy"
+                />
+              </figure>
+
+              <figure class="ma-img-frame ma-collage-b__cups" appReveal revealVariant="image" [revealDelay]="240">
+                <img
+                  src="assets/images/feeling-thorn-cups.jpg"
+                  alt="Tazzine da caffè alternative con spine nere lucide — ceramiche artigianali"
+                  loading="lazy"
+                />
+              </figure>
+
+              <p class="ma-h2 ma-collage-b__caption" appReveal revealVariant="fade" [revealDelay]="300">
+                {{ i18n.pick(i18n.strings.home.feelingThornCaption) }}
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- BAND 4: COLLAGE EDITORIALE III — Vivi una casa straordinariamente unica -->
+        <section class="ma-section ma-lookbook-band">
+          <div class="ma-container ma-collage-c">
+            <div class="ma-collage-c__left">
+              <div class="ma-collage-c__copy" appReveal>
+                <h2 class="ma-h2">{{ i18n.pick(i18n.strings.home.uniqueHomeTitle) }}</h2>
+                <p class="ma-lead">{{ i18n.pick(i18n.strings.home.uniqueHomeSubtitle) }}</p>
+              </div>
+
+              <figure class="ma-img-frame ma-collage-c__jar" appReveal revealVariant="image" [revealDelay]="120">
+                <img
+                  src="assets/images/barattolo-rosso-metallizzato.jpg"
+                  alt="Barattolo in ceramica artigianale, metallizzato e rosso vivo — MEA ASTRA"
+                  loading="lazy"
+                />
+              </figure>
+
+              <div class="ma-collage-c__cta" appReveal [revealDelay]="200">
+                <a routerLink="/archivio" class="ma-btn">
+                  {{ i18n.pick(i18n.strings.home.ctaArchive) }}
+                </a>
+              </div>
+            </div>
+
+            <div class="ma-collage-c__right">
+              <figure class="ma-img-frame ma-collage-c__shelves" appReveal revealVariant="image" [revealDelay]="180">
+                <img
+                  src="assets/images/mensole-ceramiche-atelier.jpg"
+                  alt="Mensole con ceramiche artigianali scultoree e funzionali MEA ASTRA"
+                  loading="lazy"
+                />
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        <!-- BAND 5: VETRINA ARCHIVIO LIVE -->
+        <section class="ma-section ma-section--gallery">
+          <div class="ma-container">
+            <div class="ma-showcase-head" appReveal>
+              <div>
+                <p class="ma-eyebrow">{{ i18n.pick(i18n.strings.home.featuredEyebrow) }}</p>
+                <h2 class="ma-h2">{{ i18n.pick(i18n.strings.archive.title) }}</h2>
+                <p class="ma-lead">{{ i18n.pick(i18n.strings.home.featuredBody) }}</p>
+              </div>
+              <a routerLink="/archivio" class="ma-btn ma-btn--outline">
+                {{ i18n.pick(i18n.strings.home.ctaArchive) }}
+              </a>
+            </div>
+
+            <div class="ma-showcase-grid">
+              @for (item of showcasePieces(); track item.id; let idx = $index) {
+                <a
+                  routerLink="/archivio"
+                  class="ma-showcase-card"
+                  appReveal
+                  revealVariant="image"
+                  [revealDelay]="(idx % 3) * 110"
+                >
+                  <div class="ma-img-frame ma-showcase-card__img">
+                    <img
+                      [src]="catalog.getPrimaryImageUrl(item)"
+                      [alt]="i18n.pick(catalog.getPrimaryAlt(item))"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div class="ma-showcase-card__meta">
+                    <span class="ma-showcase-card__name">{{ item.name }}</span>
+                    <span class="ma-mono ma-showcase-card__price">{{ i18n.pick(item.priceShort) }}</span>
+                  </div>
+                </a>
+              }
+            </div>
+          </div>
+        </section>
+
+        <!-- BAND 6: PROMO STAGIONALE DINAMICA / FALLBACK AUTOMATICO -->
         @if (promosService.displayedPromo(); as activePromo) {
           <section class="ma-section ma-section--stone ma-promo-band">
             <div class="ma-container ma-promo-grid">
-              <div class="ma-img-frame ma-promo__poster" appReveal>
+              <div class="ma-img-frame ma-promo__poster" appReveal revealVariant="image">
                 <img [src]="activePromo.imageUrl" [alt]="i18n.pick(activePromo.title)" loading="lazy" />
               </div>
 
-              <div class="ma-promo__copy" appReveal [revealDelay]="100">
+              <div class="ma-promo__copy" appReveal [revealDelay]="120">
                 <div class="ma-promo__top-pills">
                   <span class="ma-pill ma-pill--prod">{{ i18n.pick(activePromo.badge) }}</span>
                   @if (activePromo.showCountdown && !activePromo.isFallback && promoRemainingDays() !== null) {
@@ -162,137 +298,76 @@ import { RevealOnScrollDirective } from '../../shared/directives/reveal-on-scrol
           </section>
         }
 
-        <!-- VETRINA ARCHIVIO CURATA -->
-        <section class="ma-section ma-section--gallery">
-          <div class="ma-container">
-            <div class="ma-showcase-head" appReveal>
-              <div>
-                <p class="ma-eyebrow">{{ i18n.pick(i18n.strings.home.featuredEyebrow) }}</p>
-                <h2 class="ma-h2">{{ i18n.pick(i18n.strings.home.featuredTitle) }}</h2>
-                <p class="ma-lead">{{ i18n.pick(i18n.strings.home.featuredBody) }}</p>
-              </div>
-              <a routerLink="/archivio" class="ma-btn ma-btn--outline">
-                {{ i18n.pick(i18n.strings.home.ctaArchive) }}
+        <!-- BAND 7: FULL-BLEED STUDIO COURSES BANNER + RIGHE CLICCABILI -->
+        <section class="ma-courses-banner" aria-label="Corsi di ceramica a Roma">
+          <img
+            src="assets/images/corsi-ceramica-roma-studio.jpg"
+            alt="Ceramista al lavoro in studio — Corsi di ceramica a Roma MEA ASTRA"
+            class="ma-courses-banner__bg"
+            loading="lazy"
+          />
+          <div class="ma-courses-banner__scrim" aria-hidden="true"></div>
+
+          <div class="ma-container ma-courses-banner__inner">
+            <div class="ma-courses-banner__copy" appReveal>
+              <p class="ma-eyebrow ma-courses-banner__eyebrow">
+                {{ i18n.pick(i18n.strings.home.coursesEyebrow) }}
+              </p>
+              <h2 class="ma-h1 ma-courses-banner__title">
+                {{ i18n.pick(i18n.strings.home.coursesTitle) }}
+              </h2>
+              <p class="ma-lead ma-courses-banner__sub">
+                {{ i18n.pick(i18n.strings.home.coursesSubtitle) }}
+              </p>
+              <a routerLink="/corsi" class="ma-btn ma-btn--inverse">
+                {{ i18n.pick(i18n.strings.home.ctaCourses) }}
               </a>
             </div>
+          </div>
+        </section>
 
-            <div class="ma-showcase-grid">
-              @for (item of showcasePieces(); track item.id; let idx = $index) {
+        <section class="ma-section ma-courses-list-band">
+          <div class="ma-container">
+            <div class="ma-course-strip">
+              @for (course of activeCourses(); track course.id; let idx = $index) {
                 <a
-                  routerLink="/archivio"
-                  class="ma-showcase-card"
+                  routerLink="/corsi"
+                  [queryParams]="{ corso: course.slug }"
+                  class="ma-course-strip__item"
                   appReveal
-                  [revealDelay]="(idx % 3) * 90"
+                  [revealDelay]="idx * 100"
                 >
-                  <div class="ma-img-frame ma-showcase-card__img">
-                    <img
-                      [src]="catalog.getPrimaryImageUrl(item)"
-                      [alt]="i18n.pick(catalog.getPrimaryAlt(item))"
-                      loading="lazy"
-                    />
+                  <div class="ma-course-strip__left">
+                    <span class="ma-mono ma-course-strip__badge">{{ i18n.pick(course.badge) }}</span>
+                    <strong class="ma-course-strip__title">{{ i18n.pick(course.title) }}</strong>
                   </div>
-                  <div class="ma-showcase-card__meta">
-                    <span class="ma-showcase-card__name">{{ item.name }}</span>
-                    <span class="ma-mono ma-showcase-card__price">{{ i18n.pick(item.priceShort) }}</span>
+                  <div class="ma-course-strip__right">
+                    <span class="ma-course-strip__price">{{ course.priceEur }} €</span>
+                    <span class="ma-mono ma-course-strip__meta">{{ i18n.pick(course.duration) }}</span>
                   </div>
+                  <span class="ma-course-strip__arrow" aria-hidden="true">&rarr;</span>
                 </a>
               }
             </div>
           </div>
         </section>
 
-        <!-- DITTICO SCULTURE -->
-        @if (sculpturePieces().length > 0) {
-          <section class="ma-section">
-            <div class="ma-container">
-              <div class="ma-showcase-head" appReveal>
-                <div>
-                  <p class="ma-eyebrow">SCULTURE · PEZZI UNICI</p>
-                  <h2 class="ma-h2">{{ i18n.pick(i18n.strings.archive.filterSculptures) }}</h2>
-                  <p class="ma-lead">{{ i18n.pick(i18n.strings.archive.sculptureDesc) }}</p>
-                </div>
-                <a routerLink="/archivio" class="ma-btn ma-btn--outline">
-                  {{ i18n.pick(i18n.strings.home.ctaArchive) }}
-                </a>
-              </div>
-
-              <div class="ma-diptych">
-                @for (sc of sculpturePieces(); track sc.id; let idx = $index) {
-                  <a
-                    routerLink="/archivio"
-                    class="ma-diptych-card"
-                    appReveal
-                    [revealDelay]="idx * 120"
-                  >
-                    <div class="ma-img-frame ma-diptych-card__img">
-                      <img
-                        [src]="catalog.getPrimaryImageUrl(sc)"
-                        [alt]="i18n.pick(catalog.getPrimaryAlt(sc))"
-                        loading="lazy"
-                      />
-                    </div>
-                    <div class="ma-diptych-card__caption">
-                      <strong class="ma-h3" style="margin: 0;">{{ sc.name }}</strong>
-                      <span class="ma-mono">{{ i18n.pick(sc.priceShort) }}</span>
-                    </div>
-                  </a>
-                }
-              </div>
+        <!-- BAND 8: BUONI REGALO & SPAZIO SICURO E INCLUSIVO -->
+        <section class="ma-section ma-gift-cta-band">
+          <div class="ma-container ma-gift-cta__inner" appReveal>
+            <div>
+              <p class="ma-eyebrow">{{ i18n.pick(i18n.strings.giftCards.eyebrow) }}</p>
+              <h2 class="ma-h2">{{ i18n.pick(i18n.strings.home.giftCardTitle) }}</h2>
+              <p class="ma-lead">{{ i18n.pick(i18n.strings.home.giftCardSubtitle) }}</p>
             </div>
-          </section>
-        }
-
-        <!-- CORSI DI CERAMICA SU ROMA -->
-        <section class="ma-section ma-section--gallery">
-          <div class="ma-container ma-split ma-split--reverse">
-            <div class="ma-split__copy" appReveal>
-              <p class="ma-eyebrow">{{ i18n.pick(i18n.strings.home.coursesEyebrow) }}</p>
-              <h2 class="ma-h2">{{ i18n.pick(i18n.strings.home.coursesTitle) }}</h2>
-              <p class="ma-lead">{{ i18n.pick(i18n.strings.home.coursesSubtitle) }}</p>
-
-              <div class="ma-course-strip">
-                @for (course of activeCourses(); track course.id) {
-                  <a
-                    routerLink="/corsi"
-                    [queryParams]="{ corso: course.slug }"
-                    class="ma-course-strip__item"
-                  >
-                    <div class="ma-course-strip__left">
-                      <span class="ma-mono ma-course-strip__badge">{{ i18n.pick(course.badge) }}</span>
-                      <strong class="ma-course-strip__title">{{ i18n.pick(course.title) }}</strong>
-                    </div>
-                    <div class="ma-course-strip__right">
-                      <span class="ma-course-strip__price">{{ course.priceEur }} €</span>
-                      <span class="ma-mono ma-course-strip__meta">{{ i18n.pick(course.duration) }}</span>
-                    </div>
-                    <span class="ma-course-strip__arrow" aria-hidden="true">&rarr;</span>
-                  </a>
-                }
-              </div>
-
-              <div class="ma-hero__actions">
-                <a routerLink="/corsi" class="ma-btn">
-                  {{ i18n.pick(i18n.strings.home.ctaCourses) }}
-                </a>
-                <a routerLink="/buoni-regalo" class="ma-btn ma-btn--outline">
-                  {{ i18n.pick(i18n.strings.nav.giftCards) }}
-                </a>
-              </div>
-            </div>
-
-            <div class="ma-img-frame ma-split__media" appReveal [revealDelay]="120">
-              <img
-                src="assets/images/corsi-ceramica-roma-studio.jpg"
-                alt="Corsi di ceramica a Roma nello studio MEA ASTRA"
-                loading="lazy"
-              />
-            </div>
+            <a routerLink="/buoni-regalo" class="ma-btn">
+              {{ i18n.pick(i18n.strings.nav.giftCards) }}
+            </a>
           </div>
         </section>
 
-        <!-- SPAZIO SICURO E INCLUSIVO -->
-        <section class="ma-section ma-section--stone ma-inclusive">
-          <div class="ma-container ma-inclusive__inner" appReveal>
+        <section class="ma-section ma-section--dark ma-inclusive">
+          <div class="ma-container ma-inclusive__inner" appReveal revealVariant="fade">
             <p class="ma-eyebrow">MEA ASTRA · ROMA</p>
             <p class="ma-h2 ma-inclusive__quote">
               {{ i18n.pick(i18n.strings.home.inclusiveBanner) }}
@@ -306,103 +381,282 @@ import { RevealOnScrollDirective } from '../../shared/directives/reveal-on-scrol
   `,
   styles: [
     `
-      .ma-hero__grid,
-      .ma-split,
-      .ma-promo-grid {
+      /* BAND 1: FULL-BLEED EDITORIAL HERO */
+      .ma-hero-stage {
+        position: relative;
+        min-height: clamp(68vh, 84vh, 860px);
+        display: flex;
+        align-items: flex-end;
+        overflow: hidden;
+        background: #141414;
+        color: var(--ma-white);
+        border-bottom: 1px solid var(--ma-black);
+      }
+
+      .ma-hero-stage__bg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 45%;
+        animation: maHeroImgSettle 1.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+
+      .ma-hero-stage__scrim {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to top,
+          rgba(0, 0, 0, 0.72) 0%,
+          rgba(0, 0, 0, 0.32) 48%,
+          rgba(0, 0, 0, 0.14) 100%
+        );
+      }
+
+      .ma-hero-stage__inner {
+        position: relative;
+        z-index: 2;
+        padding-block: clamp(3rem, 7vw, 5.5rem) clamp(2.25rem, 5vw, 3.75rem);
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 2rem;
+      }
+
+      .ma-hero-stage__content {
+        max-width: 720px;
+      }
+
+      .ma-hero-stage__eyebrow {
+        color: rgba(255, 255, 255, 0.85);
+      }
+
+      .ma-hero-stage__title {
+        color: var(--ma-white);
+        margin-bottom: 1rem;
+      }
+
+      .ma-hero-stage__sub {
+        color: rgba(255, 255, 255, 0.92);
+        margin: 0 0 2rem;
+      }
+
+      .ma-hero-stage__actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.9rem;
+      }
+
+      .ma-hero-stage__cue {
+        display: none;
+        align-items: center;
+        gap: 0.75rem;
+        color: rgba(255, 255, 255, 0.8);
+
+        @media (min-width: 900px) {
+          display: inline-flex;
+        }
+      }
+
+      .ma-hero-stage__line {
+        width: 46px;
+        height: 1px;
+        background: rgba(255, 255, 255, 0.65);
+      }
+
+      .ma-hero-anim {
+        opacity: 0;
+        animation: maHeroFadeUp 950ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+
+      .ma-hero-anim--1 {
+        animation-delay: 120ms;
+      }
+
+      .ma-hero-anim--2 {
+        animation-delay: 240ms;
+      }
+
+      .ma-hero-anim--3 {
+        animation-delay: 380ms;
+      }
+
+      .ma-hero-anim--4 {
+        animation-delay: 520ms;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .ma-hero-stage__bg,
+        .ma-hero-anim {
+          opacity: 1;
+          animation: none;
+        }
+      }
+
+      /* LOOKBOOK BANDS */
+      .ma-lookbook-band {
+        padding-block: clamp(3.5rem, 7vw, 6.5rem);
+      }
+
+      .ma-lookbook-band--warm {
+        background: #f5f5f2;
+      }
+
+      .ma-lookbook-title {
+        font-size: clamp(2rem, 4.1vw, 3.35rem);
+        margin-bottom: 0.85rem;
+      }
+
+      figure.ma-img-frame {
+        margin: 0;
+      }
+
+      /* COLLAGE A */
+      .ma-collage-a {
+        display: grid;
+        gap: clamp(2rem, 4.5vw, 4rem);
+        align-items: start;
+
+        @media (min-width: 900px) {
+          grid-template-columns: repeat(12, 1fr);
+        }
+      }
+
+      .ma-collage-a__left {
+        display: flex;
+        flex-direction: column;
+        gap: clamp(1.75rem, 3.5vw, 3rem);
+
+        @media (min-width: 900px) {
+          grid-column: 1 / 8;
+        }
+      }
+
+      .ma-collage-a__wide {
+        aspect-ratio: 16 / 9;
+        width: 100%;
+      }
+
+      .ma-collage-a__right {
+        @media (min-width: 900px) {
+          grid-column: 8 / 13;
+          margin-top: clamp(2rem, 5vw, 4.5rem);
+        }
+      }
+
+      .ma-collage-a__tall {
+        aspect-ratio: 3 / 4;
+        width: 100%;
+      }
+
+      /* COLLAGE B */
+      .ma-collage-b {
         display: grid;
         gap: clamp(1.75rem, 4vw, 3.5rem);
         align-items: center;
 
         @media (min-width: 900px) {
-          grid-template-columns: 1fr 1fr;
+          grid-template-columns: repeat(12, 1fr);
         }
       }
 
-      .ma-hero__subtitle {
-        margin: 0 0 0.9rem;
-        font-weight: 500;
+      .ma-collage-b__left {
+        @media (min-width: 900px) {
+          grid-column: 1 / 7;
+        }
       }
 
-      .ma-hero__body {
-        margin: 0 0 2rem;
-        color: var(--ma-muted);
+      .ma-collage-b__hero {
+        aspect-ratio: 3 / 4;
+        width: 100%;
       }
 
-      .ma-hero__actions,
-      .ma-promo__actions {
+      .ma-collage-b__right {
         display: flex;
-        flex-wrap: wrap;
-        gap: 0.85rem;
+        flex-direction: column;
+        gap: clamp(1.25rem, 2.5vw, 2rem);
+
+        @media (min-width: 900px) {
+          grid-column: 8 / 13;
+        }
       }
 
-      .ma-hero__trio {
+      .ma-collage-b__dove {
+        aspect-ratio: 16 / 10;
+        width: 100%;
+      }
+
+      .ma-collage-b__cups {
+        aspect-ratio: 6 / 5;
+        width: 100%;
+      }
+
+      .ma-collage-b__caption {
+        text-align: center;
+        margin: 0.25rem 0 0;
+        font-style: italic;
+      }
+
+      /* COLLAGE C */
+      .ma-collage-c {
         display: grid;
-        grid-template-columns: 1.35fr 0.65fr;
-        gap: 0.85rem;
-        align-items: stretch;
+        gap: clamp(2rem, 4.5vw, 4rem);
+        align-items: center;
+
+        @media (min-width: 900px) {
+          grid-template-columns: repeat(12, 1fr);
+        }
       }
 
-      .ma-hero__main-img {
+      .ma-collage-c__left {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 1.5rem;
+
+        @media (min-width: 900px) {
+          grid-column: 1 / 6;
+        }
+      }
+
+      .ma-collage-c__copy {
+        max-width: 34ch;
+
+        h2 {
+          margin-bottom: 0.65rem;
+        }
+
+        p {
+          margin: 0 auto;
+        }
+      }
+
+      .ma-collage-c__jar {
+        width: min(100%, 380px);
+        aspect-ratio: 6 / 5;
+        background: var(--ma-white);
+      }
+
+      .ma-collage-c__cta {
+        display: flex;
+        justify-content: center;
+      }
+
+      .ma-collage-c__right {
+        @media (min-width: 900px) {
+          grid-column: 6 / 13;
+        }
+      }
+
+      .ma-collage-c__shelves {
         aspect-ratio: 4 / 5;
         width: 100%;
       }
 
-      .ma-hero__side-pair {
-        display: grid;
-        grid-template-rows: 1fr 1fr;
-        gap: 0.85rem;
-      }
-
-      .ma-hero__sub-img {
-        background: #f6f6f4;
-        border: 1px solid var(--ma-border);
-
-        img {
-          object-fit: contain;
-        }
-      }
-
-      .ma-promo__poster {
-        aspect-ratio: 4 / 3;
-        border: 1px solid var(--ma-black);
-      }
-
-      .ma-promo__top-pills {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.5rem;
-        margin-bottom: 0.85rem;
-      }
-
-      .ma-quick-form {
-        margin-top: 1.25rem;
-        padding: 1rem;
-        background: var(--ma-white);
-        border: 1px solid var(--ma-black);
-        display: flex;
-        flex-direction: column;
-        gap: 0.65rem;
-      }
-
-      .ma-quick-form__row {
-        display: grid;
-        gap: 0.65rem;
-
-        @media (min-width: 600px) {
-          grid-template-columns: 1fr 1fr;
-        }
-      }
-
-      .ma-input {
-        width: 100%;
-        padding: 0.7rem 0.85rem;
-        border: 1px solid var(--ma-black);
-        background: var(--ma-white);
-        color: var(--ma-black);
-        font-family: var(--ma-font-sans);
-        font-size: 0.94rem;
-      }
-
+      /* VETRINA ARCHIVIO LIVE */
       .ma-showcase-head {
         display: flex;
         justify-content: space-between;
@@ -464,53 +718,135 @@ import { RevealOnScrollDirective } from '../../shared/directives/reveal-on-scrol
         color: var(--ma-black);
       }
 
-      .ma-diptych {
+      /* PROMO */
+      .ma-promo-grid {
         display: grid;
-        gap: 1.5rem;
+        gap: clamp(1.75rem, 4vw, 3.5rem);
+        align-items: center;
 
-        @media (min-width: 768px) {
+        @media (min-width: 900px) {
           grid-template-columns: 1fr 1fr;
         }
       }
 
-      .ma-diptych-card {
-        border: 1px solid var(--ma-border-strong);
-        background: var(--ma-gallery);
-        padding: 0.85rem;
+      .ma-promo__poster {
+        aspect-ratio: 4 / 3;
+        border: 1px solid var(--ma-black);
+      }
+
+      .ma-promo__top-pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-bottom: 0.85rem;
+      }
+
+      .ma-promo__actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.85rem;
+      }
+
+      .ma-quick-form {
+        margin-top: 1.25rem;
+        padding: 1rem;
+        background: var(--ma-white);
+        border: 1px solid var(--ma-black);
         display: flex;
         flex-direction: column;
-        gap: 0.75rem;
+        gap: 0.65rem;
+      }
 
-        &:hover .ma-diptych-card__img img {
-          transform: scale(1.03);
+      .ma-quick-form__row {
+        display: grid;
+        gap: 0.65rem;
+
+        @media (min-width: 600px) {
+          grid-template-columns: 1fr 1fr;
         }
       }
 
-      .ma-diptych-card__img {
-        aspect-ratio: 1 / 1;
-        background: #f6f6f4;
-
-        img {
-          object-fit: contain;
-        }
-      }
-
-      .ma-diptych-card__caption {
-        display: flex;
-        justify-content: space-between;
-        align-items: baseline;
-        gap: 1rem;
-      }
-
-      .ma-split__media {
-        aspect-ratio: 4 / 5;
+      .ma-input {
         width: 100%;
+        padding: 0.7rem 0.85rem;
+        border: 1px solid var(--ma-black);
+        background: var(--ma-white);
+        color: var(--ma-black);
+        font-family: var(--ma-font-sans);
+        font-size: 0.94rem;
+      }
+
+      /* FULL-BLEED COURSES BANNER */
+      .ma-courses-banner {
+        position: relative;
+        min-height: clamp(58vh, 70vh, 720px);
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+        background: #141414;
+        color: var(--ma-white);
+      }
+
+      .ma-courses-banner__bg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 35%;
+      }
+
+      .ma-courses-banner__scrim {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to left,
+          rgba(0, 0, 0, 0.78) 0%,
+          rgba(0, 0, 0, 0.45) 55%,
+          rgba(0, 0, 0, 0.25) 100%
+        );
+      }
+
+      .ma-courses-banner__inner {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        justify-content: flex-end;
+        padding-block: clamp(3rem, 6vw, 5rem);
+      }
+
+      .ma-courses-banner__copy {
+        max-width: 560px;
+
+        @media (min-width: 900px) {
+          text-align: right;
+          display: flex;
+          flex-direction: column;
+          align-items: flex-end;
+        }
+      }
+
+      .ma-courses-banner__eyebrow {
+        color: rgba(255, 255, 255, 0.82);
+      }
+
+      .ma-courses-banner__title {
+        color: var(--ma-white);
+        font-size: clamp(1.9rem, 3.8vw, 3.1rem);
+      }
+
+      .ma-courses-banner__sub {
+        color: rgba(255, 255, 255, 0.9);
+        margin: 0 0 1.75rem;
+      }
+
+      .ma-courses-list-band {
+        padding-block: clamp(2.25rem, 4.5vw, 3.5rem);
       }
 
       .ma-course-strip {
         display: grid;
         gap: 0.85rem;
-        margin-block: 1.75rem;
       }
 
       .ma-course-strip__item {
@@ -518,7 +854,7 @@ import { RevealOnScrollDirective } from '../../shared/directives/reveal-on-scrol
         grid-template-columns: minmax(0, 1fr) auto auto;
         align-items: center;
         gap: 0.75rem 1.15rem;
-        padding: 1rem 1.15rem;
+        padding: 1.05rem 1.25rem;
         border: 1px solid var(--ma-border-strong);
         background: var(--ma-white);
         color: var(--ma-black);
@@ -542,13 +878,13 @@ import { RevealOnScrollDirective } from '../../shared/directives/reveal-on-scrol
       }
 
       .ma-course-strip__badge {
-        font-size: 0.68rem;
+        font-size: 0.72rem;
         color: var(--ma-muted);
       }
 
       .ma-course-strip__title {
         font-weight: 600;
-        font-size: 1.02rem;
+        font-size: 1.05rem;
         line-height: 1.25;
       }
 
@@ -563,19 +899,28 @@ import { RevealOnScrollDirective } from '../../shared/directives/reveal-on-scrol
 
       .ma-course-strip__price {
         font-weight: 600;
-        font-size: 1.05rem;
+        font-size: 1.08rem;
         line-height: 1.2;
       }
 
       .ma-course-strip__meta {
-        font-size: 0.68rem;
+        font-size: 0.72rem;
         color: var(--ma-muted);
       }
 
       .ma-course-strip__arrow {
         font-family: var(--ma-font-mono);
-        font-size: 0.95rem;
+        font-size: 1rem;
         transition: transform 180ms ease;
+      }
+
+      /* GIFT CARDS + INCLUSIVE */
+      .ma-gift-cta__inner {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1.5rem 2.5rem;
       }
 
       .ma-inclusive__inner {
@@ -598,9 +943,6 @@ export class HomePage {
   private readonly seo = inject(SeoService);
 
   readonly showcasePieces = computed(() => this.catalog.products().slice(0, 6));
-  readonly sculpturePieces = computed(() =>
-    this.catalog.products().filter((p) => p.categoryId === 'sculpture').slice(0, 2),
-  );
   readonly activeCourses = computed(() =>
     this.coursesService.courses().filter((c) => c.active),
   );

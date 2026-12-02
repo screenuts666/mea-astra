@@ -1,7 +1,7 @@
 {
-  "version": "0.4.0",
+  "version": "0.4.1",
   "milestone": "M4",
   "buildDate": "2026-12-02",
-  "forceRefresh": false,
-  "notes": "Milestone 4: Landing vetrina animata, Promo stagionali con fallback, Buoni Regalo con biglietto editabile, Mailing List & Registro Fiscale"
+  "forceRefresh": true,
+  "notes": "v0.4.1: Home lookbook editoriale fedele a mea-astra.com, animazioni scroll-reveal reali su tutto il sito, tipografia bottoni ampliata"
 }
