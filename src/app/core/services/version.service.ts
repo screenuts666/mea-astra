@@ -50,8 +50,8 @@ export const PROJECT_MILESTONES: readonly MilestoneEntry[] = [
     code: 'M3',
     version: '0.3.0',
     status: 'completed',
-    titleIt: 'Calendario Corsi Airbnb-Style, Ritiro Pezzi & Sync Calendari',
-    titleEn: 'Airbnb-Style Course Calendar, Piece Pickup & Calendar Sync',
+    titleIt: 'Calendario Corsi, Ritiro Pezzi & Sync Calendari',
+    titleEn: 'Course Calendar, Piece Pickup & Calendar Sync',
     summaryIt:
       'Gestione slot/capienze, pacchetti 4 lezioni, stato “Pronto per il ritiro”, email Resend con .ics, feed iCal Apple/Google Calendar e smart link WhatsApp.',
     summaryEn:

@@ -5,7 +5,9 @@ import {
   BookingDoc,
   CourseDoc,
   CourseSlotDoc,
+  DEFAULT_WEEKLY_HOURS,
   SlotStatus,
+  WeeklyDaySchedule,
 } from '../../../core/models/courses.models';
 import { AuthService } from '../../../core/services/auth.service';
 import { BookingsService } from '../../../core/services/bookings.service';
@@ -16,6 +18,7 @@ import { buildMultiBookingIcs, downloadIcsFile } from '../../../core/utils/ics.u
 import { environment } from '../../../../environments/environment';
 
 type CoursesAdminTab = 'calendar' | 'bookings' | 'catalog' | 'sync';
+type CalendarSubTab = 'schedule' | 'blocks' | 'limits';
 type BookingFilter = 'all' | 'pending' | 'ready_for_pickup' | 'firing' | 'pack';
 
 interface CalendarDayCell {
@@ -25,6 +28,7 @@ interface CalendarDayCell {
   readonly openCount: number;
   readonly bookedSeats: number;
   readonly closedCount: number;
+  readonly blockedByRule: boolean;
 }
 
 @Component({
@@ -69,7 +73,7 @@ interface CalendarDayCell {
           [class.is-active]="activeTab() === 'calendar'"
           (click)="activeTab.set('calendar')"
         >
-          Calendario Airbnb-Style
+          Calendario Disponibilità
         </button>
         <button
           type="button"
@@ -98,149 +102,402 @@ interface CalendarDayCell {
       </div>
 
       @if (activeTab() === 'calendar') {
-        <div class="ma-cal-layout">
-          <article class="ma-card-box">
-            <div class="ma-cal-nav">
-              <button type="button" class="ma-btn ma-btn--outline ma-btn--sm" (click)="shiftMonth(-1)">
-                &larr; Prec.
-              </button>
-              <strong class="ma-h3" style="margin: 0; text-transform: capitalize;">
-                {{ monthLabel() }}
-              </strong>
-              <button type="button" class="ma-btn ma-btn--outline ma-btn--sm" (click)="shiftMonth(1)">
-                Succ. &rarr;
-              </button>
+        <div class="ma-subtabs" role="tablist">
+          <button
+            type="button"
+            class="ma-subtab-btn"
+            [class.is-active]="calendarSubTab() === 'schedule'"
+            (click)="calendarSubTab.set('schedule')"
+          >
+            Orari Standard &amp; Calendario
+          </button>
+          <button
+            type="button"
+            class="ma-subtab-btn"
+            [class.is-active]="calendarSubTab() === 'blocks'"
+            (click)="calendarSubTab.set('blocks')"
+          >
+            Blocca Orari / Ferie ({{ coursesService.schedulingConfig().blockedTimes.length }})
+          </button>
+          <button
+            type="button"
+            class="ma-subtab-btn"
+            [class.is-active]="calendarSubTab() === 'limits'"
+            (click)="calendarSubTab.set('limits')"
+          >
+            Limiti di Pianificazione
+          </button>
+        </div>
+
+        @if (calendarSubTab() === 'schedule') {
+          <!-- ORARI STANDARD SETTIMANALI -->
+          <article class="ma-card-box" style="margin-bottom: 1.25rem;">
+            <div class="ma-weekly-head">
+              <div>
+                <h2 class="ma-h3" style="margin: 0;">Orari Standard Settimanali</h2>
+                <p class="ma-muted" style="margin: 0.2rem 0 0; font-size: 0.9rem;">
+                  Imposta i giorni e gli orari ricorrenti di apertura: il sito genera automaticamente le date prenotabili (protette dai tuoi blocchi/ferie).
+                </p>
+              </div>
+              <label class="ma-check">
+                <input type="checkbox" [(ngModel)]="schedUseWeekly" name="schUseWk" />
+                <span>Attiva orari settimanali automatici</span>
+              </label>
             </div>
 
-            <div class="ma-cal-weekdays ma-mono">
-              <span>Lun</span><span>Mar</span><span>Mer</span><span>Gio</span>
-              <span>Ven</span><span>Sab</span><span>Dom</span>
-            </div>
-
-            <div class="ma-cal-grid">
-              @for (cell of calendarCells(); track cell.dateIso) {
-                <button
-                  type="button"
-                  class="ma-cal-cell"
-                  [class.is-other-month]="!cell.inMonth"
-                  [class.is-selected]="selectedDayIso() === cell.dateIso"
-                  [class.has-open]="cell.openCount > 0"
-                  (click)="selectedDayIso.set(cell.dateIso)"
-                >
-                  <span class="ma-cal-cell__num">{{ cell.dayNumber }}</span>
-                  <div class="ma-cal-cell__dots">
-                    @if (cell.openCount > 0) {
-                      <span class="ma-dot ma-dot--open" title="Slot aperti">{{ cell.openCount }}</span>
-                    }
-                    @if (cell.bookedSeats > 0) {
-                      <span class="ma-dot ma-dot--booked" title="Posti prenotati">{{ cell.bookedSeats }}p</span>
-                    }
+            <div class="ma-weekly-grid">
+              @for (day of schedWeekly; track day.weekday) {
+                <div class="ma-weekly-day" [class.is-closed]="!day.enabled">
+                  <div class="ma-weekly-day__top">
+                    <strong class="ma-mono">{{ weekdayLabel(day.weekday) }}</strong>
+                    <label class="ma-weekly-day__toggle">
+                      <input type="checkbox" [(ngModel)]="day.enabled" [name]="'wkEn_' + day.weekday" />
+                      <span>{{ day.enabled ? 'Aperto' : 'Chiuso' }}</span>
+                    </label>
                   </div>
-                </button>
+                  @if (day.enabled) {
+                    <div class="ma-weekly-day__times">
+                      <input type="time" [(ngModel)]="day.startTime" [name]="'wkS_' + day.weekday" class="ma-input-sm" />
+                      <input type="time" [(ngModel)]="day.endTime" [name]="'wkE_' + day.weekday" class="ma-input-sm" />
+                    </div>
+                  } @else {
+                    <p class="ma-muted ma-mono" style="margin: 0.5rem 0 0;">Chiuso</p>
+                  }
+                </div>
               }
+            </div>
+
+            <div class="ma-weekly-foot">
+              <div class="ma-row2" style="flex: 1; min-width: 260px;">
+                <label class="ma-field">
+                  <span class="ma-mono">Durata fasce orarie</span>
+                  <select [(ngModel)]="schedStepMinutes" name="schStep" class="ma-input-sm">
+                    <option [ngValue]="120">Ogni 2 ore (es. 18:30–20:30)</option>
+                    <option [ngValue]="180">Ogni 3 ore (es. 18:30–21:30)</option>
+                    <option [ngValue]="240">Ogni 4 ore</option>
+                  </select>
+                </label>
+                <label class="ma-field">
+                  <span class="ma-mono">Posti standard per fascia</span>
+                  <input type="number" min="1" [(ngModel)]="schedDefaultCap" name="schCap" class="ma-input-sm" />
+                </label>
+              </div>
+              <button
+                type="button"
+                class="ma-btn ma-btn--sm"
+                [disabled]="savingSchedule()"
+                (click)="saveAndSyncWeekly()"
+              >
+                {{ savingSchedule() ? 'Sincronizzazione...' : 'Salva Orari Standard & Aggiorna Calendario' }}
+              </button>
             </div>
           </article>
 
-          <article class="ma-card-box">
-            <h2 class="ma-h3">Slot del {{ selectedDayIso() }}</h2>
+          <!-- CALENDARIO MENSILE + DETTAGLIO GIORNO -->
+          <div class="ma-cal-layout">
+            <article class="ma-card-box">
+              <div class="ma-cal-nav">
+                <button type="button" class="ma-btn ma-btn--outline ma-btn--sm" (click)="shiftMonth(-1)">
+                  &larr; Prec.
+                </button>
+                <strong class="ma-h3" style="margin: 0; text-transform: capitalize;">
+                  {{ monthLabel() }}
+                </strong>
+                <button type="button" class="ma-btn ma-btn--outline ma-btn--sm" (click)="shiftMonth(1)">
+                  Succ. &rarr;
+                </button>
+              </div>
 
-            <div class="ma-day-slots">
-              @for (slot of slotsForSelectedDay(); track slot.id) {
-                <div class="ma-slot-row">
-                  <div>
-                    <strong class="ma-mono">{{ slot.startTime }} – {{ slot.endTime }}</strong>
-                    <div class="ma-mono ma-muted">
-                      Posti: {{ slot.bookedCount }} / {{ slot.maxCapacity }} ·
-                      {{ courseNameById(slot.courseId) }}
+              <div class="ma-cal-weekdays ma-mono">
+                <span>Lun</span><span>Mar</span><span>Mer</span><span>Gio</span>
+                <span>Ven</span><span>Sab</span><span>Dom</span>
+              </div>
+
+              <div class="ma-cal-grid">
+                @for (cell of calendarCells(); track cell.dateIso) {
+                  <button
+                    type="button"
+                    class="ma-cal-cell"
+                    [class.is-other-month]="!cell.inMonth"
+                    [class.is-selected]="selectedDayIso() === cell.dateIso"
+                    [class.has-open]="cell.openCount > 0 && !cell.blockedByRule"
+                    [class.is-blocked]="cell.blockedByRule"
+                    (click)="selectedDayIso.set(cell.dateIso)"
+                  >
+                    <span class="ma-cal-cell__num">{{ cell.dayNumber }}</span>
+                    <div class="ma-cal-cell__dots">
+                      @if (cell.blockedByRule) {
+                        <span class="ma-dot ma-dot--blocked" title="Orario/Giorno bloccato">Blk</span>
+                      }
+                      @if (cell.openCount > 0) {
+                        <span class="ma-dot ma-dot--open" title="Slot aperti">{{ cell.openCount }}</span>
+                      }
+                      @if (cell.bookedSeats > 0) {
+                        <span class="ma-dot ma-dot--booked" title="Posti prenotati">{{ cell.bookedSeats }}p</span>
+                      }
                     </div>
-                  </div>
-                  <div class="ma-slot-row__actions">
-                    <select
-                      [ngModel]="slot.status"
-                      (ngModelChange)="setSlotStatus(slot, $event)"
-                      class="ma-input-sm"
-                    >
-                      <option value="open">Aperto</option>
-                      <option value="closed">Chiuso</option>
-                      <option value="blocked">Bloccato</option>
-                    </select>
-                    @if (slot.bookedCount === 0) {
+                  </button>
+                }
+              </div>
+            </article>
+
+            <article class="ma-card-box">
+              <div class="ma-day-head">
+                <h2 class="ma-h3" style="margin: 0;">Slot del {{ selectedDayIso() }}</h2>
+                <button
+                  type="button"
+                  class="ma-btn ma-btn--outline ma-btn--sm"
+                  (click)="quickBlockDay(selectedDayIso())"
+                >
+                  Blocca orari in questa data
+                </button>
+              </div>
+
+              @if (blocksForSelectedDay().length > 0) {
+                <div class="ma-day-blocks">
+                  @for (blk of blocksForSelectedDay(); track blk.id) {
+                    <div class="ma-block-chip">
+                      <span>
+                        <strong>{{ blk.allDay ? 'Tutto il giorno bloccato' : blk.startTime + '–' + blk.endTime }}</strong>
+                        @if (blk.note) {
+                          · {{ blk.note }}
+                        }
+                      </span>
                       <button
                         type="button"
                         class="ma-btn ma-btn--outline ma-btn--sm"
-                        (click)="coursesService.deleteSlot(slot.id)"
+                        (click)="coursesService.removeBlockedTime(blk.id)"
                       >
-                        Elimina
+                        Sblocca
                       </button>
-                    }
-                  </div>
-                </div>
-              } @empty {
-                <p class="ma-muted">Nessuno slot creato per questa giornata.</p>
-              }
-            </div>
-
-            <div class="ma-subpanel">
-              <p class="ma-eyebrow">NUOVO SLOT SINGOLO ({{ selectedDayIso() }})</p>
-              <div class="ma-row3">
-                <input type="time" [(ngModel)]="slotStart" name="sStart" class="ma-input" />
-                <input type="time" [(ngModel)]="slotEnd" name="sEnd" class="ma-input" />
-                <input type="number" min="1" [(ngModel)]="slotCapacity" name="sCap" placeholder="Capienza" class="ma-input" />
-              </div>
-              <div class="ma-row2" style="margin-top: 0.65rem;">
-                <select [(ngModel)]="slotCourseId" name="sCourse" class="ma-input">
-                  <option value="">Qualsiasi corso</option>
-                  @for (c of coursesService.courses(); track c.id) {
-                    <option [value]="c.id">{{ c.title.it }}</option>
+                    </div>
                   }
-                </select>
-                <button type="button" class="ma-btn ma-btn--sm" (click)="addSingleSlot()">
-                  + Aggiungi slot
-                </button>
-              </div>
-            </div>
+                </div>
+              }
 
-            <div class="ma-subpanel">
-              <p class="ma-eyebrow">APERTURA RAPIDA MULTI-GIORNO</p>
-              <div class="ma-row3">
-                <label class="ma-field">
-                  <span class="ma-mono">Da data</span>
-                  <input type="date" [(ngModel)]="bulkStartDate" name="bStart" class="ma-input" />
-                </label>
-                <label class="ma-field">
-                  <span class="ma-mono">Settimane</span>
-                  <input type="number" min="1" max="12" [(ngModel)]="bulkWeeks" name="bWeeks" class="ma-input" />
-                </label>
-                <label class="ma-field">
-                  <span class="ma-mono">Capienza</span>
-                  <input type="number" min="1" [(ngModel)]="bulkCapacity" name="bCap" class="ma-input" />
-                </label>
-              </div>
-              <div class="ma-weekday-checks">
-                @for (wd of weekdayOptions; track wd.day) {
-                  <label class="ma-check">
-                    <input
-                      type="checkbox"
-                      [checked]="bulkWeekdays().has(wd.day)"
-                      (change)="toggleBulkWeekday(wd.day)"
-                    />
-                    <span class="ma-mono">{{ wd.label }}</span>
-                  </label>
+              <div class="ma-day-slots" style="margin-top: 0.85rem;">
+                @for (slot of slotsForSelectedDay(); track slot.id) {
+                  <div class="ma-slot-row" [class.is-muted]="coursesService.isSlotBlockedByRule(slot) !== null">
+                    <div>
+                      <strong class="ma-mono">{{ slot.startTime }} – {{ slot.endTime }}</strong>
+                      <div class="ma-mono ma-muted">
+                        Posti: {{ slot.bookedCount }} / {{ slot.maxCapacity }} ·
+                        {{ courseNameById(slot.courseId) }}
+                        @if (coursesService.isSlotBlockedByRule(slot)) {
+                          · SOSPESO DA BLOCCO
+                        }
+                      </div>
+                    </div>
+                    <div class="ma-slot-row__actions">
+                      <select
+                        [ngModel]="slot.status"
+                        (ngModelChange)="setSlotStatus(slot, $event)"
+                        class="ma-input-sm"
+                      >
+                        <option value="open">Aperto</option>
+                        <option value="closed">Chiuso</option>
+                        <option value="blocked">Bloccato</option>
+                      </select>
+                      @if (slot.bookedCount === 0) {
+                        <button
+                          type="button"
+                          class="ma-btn ma-btn--outline ma-btn--sm"
+                          (click)="coursesService.deleteSlot(slot.id)"
+                        >
+                          Elimina
+                        </button>
+                      }
+                    </div>
+                  </div>
+                } @empty {
+                  <p class="ma-muted">Nessuno slot creato per questa giornata.</p>
                 }
               </div>
-              <div class="ma-row3">
-                <input type="time" [(ngModel)]="bulkStartTime" name="bTimeS" class="ma-input" />
-                <input type="time" [(ngModel)]="bulkEndTime" name="bTimeE" class="ma-input" />
-                <button type="button" class="ma-btn ma-btn--sm" (click)="runBulkCreate()">
-                  Genera slot
+
+              <div class="ma-subpanel">
+                <p class="ma-eyebrow">NUOVO SLOT SINGOLO EXTRA ({{ selectedDayIso() }})</p>
+                <div class="ma-row3">
+                  <input type="time" [(ngModel)]="slotStart" name="sStart" class="ma-input" />
+                  <input type="time" [(ngModel)]="slotEnd" name="sEnd" class="ma-input" />
+                  <input type="number" min="1" [(ngModel)]="slotCapacity" name="sCap" placeholder="Capienza" class="ma-input" />
+                </div>
+                <div class="ma-row2" style="margin-top: 0.65rem;">
+                  <select [(ngModel)]="slotCourseId" name="sCourse" class="ma-input">
+                    <option value="">Qualsiasi corso</option>
+                    @for (c of coursesService.courses(); track c.id) {
+                      <option [value]="c.id">{{ c.title.it }}</option>
+                    }
+                  </select>
+                  <button type="button" class="ma-btn ma-btn--sm" (click)="addSingleSlot()">
+                    + Aggiungi slot
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+        } @else if (calendarSubTab() === 'blocks') {
+          <!-- BLOCCA ORARI / FERIE -->
+          <div class="ma-cal-layout">
+            <article class="ma-card-box">
+              <h2 class="ma-h3">Blocca Orari o Giorni di Vacanza</h2>
+              <p class="ma-muted" style="margin: 0 0 1rem; font-size: 0.92rem;">
+                Stai andando in vacanza o hai un impegno? Blocca un orario o più giorni per impedire nuove prenotazioni senza modificare i tuoi orari settimanali standard (le prenotazioni già confermate restano intatte).
+              </p>
+
+              <div class="ma-stack">
+                <div class="ma-checks">
+                  <label class="ma-check">
+                    <input type="checkbox" [(ngModel)]="blkMultiDay" name="blkMulti" />
+                    <span>Blocca più giorni (ferie / chiusura)</span>
+                  </label>
+                  @if (!blkMultiDay) {
+                    <label class="ma-check">
+                      <input type="checkbox" [(ngModel)]="blkAllDay" name="blkAll" />
+                      <span>Tutto il giorno</span>
+                    </label>
+                  }
+                </div>
+
+                @if (blkMultiDay) {
+                  <div class="ma-row2">
+                    <label class="ma-field">
+                      <span class="ma-mono">Data inizio</span>
+                      <input type="date" [(ngModel)]="blkStartDate" name="blkSDate" class="ma-input" />
+                    </label>
+                    <label class="ma-field">
+                      <span class="ma-mono">Data fine</span>
+                      <input type="date" [(ngModel)]="blkEndDate" name="blkEDate" class="ma-input" />
+                    </label>
+                  </div>
+                } @else {
+                  <label class="ma-field">
+                    <span class="ma-mono">Data</span>
+                    <input type="date" [(ngModel)]="blkStartDate" name="blkSingleDate" class="ma-input" />
+                  </label>
+                  @if (!blkAllDay) {
+                    <div class="ma-row2">
+                      <label class="ma-field">
+                        <span class="ma-mono">Dalle</span>
+                        <input type="time" [(ngModel)]="blkStartTime" name="blkSTime" class="ma-input" />
+                      </label>
+                      <label class="ma-field">
+                        <span class="ma-mono">Alle</span>
+                        <input type="time" [(ngModel)]="blkEndTime" name="blkETime" class="ma-input" />
+                      </label>
+                    </div>
+                  }
+                }
+
+                <label class="ma-field">
+                  <span class="ma-mono">Note (opzionale)</span>
+                  <input type="text" [(ngModel)]="blkNote" name="blkNote" class="ma-input" placeholder="Es. Ferie estive / Commissione urgente" />
+                </label>
+
+                <button type="button" class="ma-btn ma-btn--sm" (click)="saveBlockedTime()">
+                  Blocca orari
                 </button>
               </div>
-              @if (bulkMsg()) {
-                <p class="ma-mono" style="margin-top: 0.5rem;">{{ bulkMsg() }}</p>
-              }
+            </article>
+
+            <article class="ma-card-box">
+              <h2 class="ma-h3">Orari &amp; Giorni Bloccati</h2>
+              <div class="ma-stack" style="margin-top: 0.75rem;">
+                @for (blk of coursesService.schedulingConfig().blockedTimes; track blk.id) {
+                  <div class="ma-slot-row">
+                    <div>
+                      <strong class="ma-mono">
+                        {{ blk.startDateIso }}
+                        @if (blk.endDateIso !== blk.startDateIso) {
+                          &rarr; {{ blk.endDateIso }}
+                        }
+                      </strong>
+                      <div class="ma-muted" style="font-size: 0.9rem;">
+                        {{ blk.allDay ? 'Tutto il giorno' : blk.startTime + ' – ' + blk.endTime }}
+                        @if (blk.note) {
+                          · {{ blk.note }}
+                        }
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      class="ma-btn ma-btn--outline ma-btn--sm"
+                      (click)="coursesService.removeBlockedTime(blk.id)"
+                    >
+                      Sblocca
+                    </button>
+                  </div>
+                } @empty {
+                  <p class="ma-muted">Nessun blocco o periodo di ferie attivo.</p>
+                }
+              </div>
+            </article>
+          </div>
+        } @else {
+          <!-- LIMITI GLOBALI DI PIANIFICAZIONE -->
+          <article class="ma-card-box">
+            <h2 class="ma-h3">Limiti di Pianificazione Globali</h2>
+            <p class="ma-muted" style="margin: 0 0 1.25rem; font-size: 0.92rem;">
+              Queste regole filtrano automaticamente le date visibili ai clienti nella pagina Corsi.
+            </p>
+
+            <div class="ma-limits-list">
+              <div class="ma-limit-row">
+                <div>
+                  <strong>Anticipo minimo prima della lezione</strong>
+                  <p class="ma-muted" style="margin: 0.15rem 0 0; font-size: 0.88rem;">
+                    Numero minimo di ore prima dell'inizio in cui un cliente può prenotare online.
+                  </p>
+                </div>
+                <div class="ma-stepper">
+                  <button type="button" class="ma-step-btn" (click)="adjustLimit('minNoticeHours', -1)">−</button>
+                  <span class="ma-mono ma-step-val">{{ schedMinNoticeHours }} ore</span>
+                  <button type="button" class="ma-step-btn" (click)="adjustLimit('minNoticeHours', 1)">+</button>
+                </div>
+              </div>
+
+              <div class="ma-limit-row">
+                <div>
+                  <strong>Anticipo massimo nel futuro</strong>
+                  <p class="ma-muted" style="margin: 0.15rem 0 0; font-size: 0.88rem;">
+                    Numero massimo di giorni futuri prenotabili dai clienti.
+                  </p>
+                </div>
+                <div class="ma-stepper">
+                  <button type="button" class="ma-step-btn" (click)="adjustLimit('maxAdvanceDays', -5)">−</button>
+                  <span class="ma-mono ma-step-val">{{ schedMaxAdvanceDays }} giorni</span>
+                  <button type="button" class="ma-step-btn" (click)="adjustLimit('maxAdvanceDays', 5)">+</button>
+                </div>
+              </div>
+
+              <div class="ma-limit-row">
+                <div>
+                  <strong>Riprogrammazione &amp; Annullamento clienti</strong>
+                  <div class="ma-checks" style="margin-top: 0.5rem;">
+                    <label class="ma-check">
+                      <input type="checkbox" [(ngModel)]="schedAllowReschedule" name="limResch" />
+                      <span>Consenti di riprogrammare la data</span>
+                    </label>
+                    <label class="ma-check">
+                      <input type="checkbox" [(ngModel)]="schedAllowCancel" name="limCanc" />
+                      <span>Consenti di annullare la prenotazione</span>
+                    </label>
+                  </div>
+                </div>
+                <div class="ma-stepper">
+                  <button type="button" class="ma-step-btn" (click)="adjustLimit('cancelRescheduleMinHours', -1)">−</button>
+                  <span class="ma-mono ma-step-val">{{ schedCancelMinHours }} ore prima</span>
+                  <button type="button" class="ma-step-btn" (click)="adjustLimit('cancelRescheduleMinHours', 1)">+</button>
+                </div>
+              </div>
+            </div>
+
+            <div style="margin-top: 1.25rem;">
+              <button type="button" class="ma-btn ma-btn--sm" (click)="saveLimits()">
+                Salva Limiti di Pianificazione
+              </button>
             </div>
           </article>
-        </div>
+        }
       } @else if (activeTab() === 'bookings') {
         <div class="ma-filters-row">
           @for (f of bookingFilters; track f.id) {
@@ -701,6 +958,183 @@ interface CalendarDayCell {
         align-items: center;
       }
 
+      .ma-subtabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem;
+        margin-bottom: 1.1rem;
+      }
+
+      .ma-subtab-btn {
+        padding: 0.42rem 0.9rem;
+        border: 1px solid #e2e2da;
+        border-radius: 999px;
+        background: #ffffff;
+        color: #55554e;
+        font-family: var(--ma-font-sans);
+        font-size: 0.85rem;
+        font-weight: 500;
+        cursor: pointer;
+
+        &.is-active {
+          background: #efeee8;
+          border-color: #c8c8be;
+          color: #181816;
+          font-weight: 600;
+        }
+      }
+
+      .ma-weekly-head,
+      .ma-day-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 0.75rem 1rem;
+        flex-wrap: wrap;
+        margin-bottom: 1rem;
+      }
+
+      .ma-weekly-grid {
+        display: grid;
+        gap: 0.65rem;
+        grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      }
+
+      .ma-weekly-day {
+        padding: 0.75rem;
+        border: 1px solid #e2e2da;
+        border-radius: 10px;
+        background: #ffffff;
+        display: flex;
+        flex-direction: column;
+        gap: 0.55rem;
+
+        &.is-closed {
+          background: #fafaf7;
+          opacity: 0.75;
+        }
+      }
+
+      .ma-weekly-day__top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.4rem;
+      }
+
+      .ma-weekly-day__toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+        font-size: 0.8rem;
+        cursor: pointer;
+      }
+
+      .ma-weekly-day__times {
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+      }
+
+      .ma-weekly-foot {
+        margin-top: 1.1rem;
+        padding-top: 1rem;
+        border-top: 1px solid #ecece6;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      .ma-dot--blocked {
+        background: var(--ma-amber-bg);
+        color: var(--ma-amber);
+      }
+
+      .ma-cal-cell.is-blocked {
+        border-color: #f5d08a;
+        background: #fffbeb;
+      }
+
+      .ma-day-blocks {
+        display: flex;
+        flex-direction: column;
+        gap: 0.45rem;
+      }
+
+      .ma-block-chip {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.65rem 0.85rem;
+        background: #fffbeb;
+        border: 1px solid #f5d08a;
+        border-radius: 8px;
+        font-size: 0.88rem;
+      }
+
+      .ma-slot-row.is-muted {
+        opacity: 0.55;
+      }
+
+      .ma-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+
+      .ma-limits-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.9rem;
+      }
+
+      .ma-limit-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        flex-wrap: wrap;
+        padding: 0.95rem 1.05rem;
+        border: 1px solid #eaeae4;
+        border-radius: 10px;
+        background: #fafaf7;
+      }
+
+      .ma-stepper {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: #ffffff;
+        border: 1px solid #d5d5cd;
+        border-radius: 8px;
+        padding: 0.25rem;
+      }
+
+      .ma-step-btn {
+        width: 32px;
+        height: 32px;
+        border: none;
+        border-radius: 6px;
+        background: #f2f1ec;
+        color: #1c1c1a;
+        font-size: 1.05rem;
+        font-weight: 600;
+        cursor: pointer;
+
+        &:hover {
+          background: #e5e4dc;
+        }
+      }
+
+      .ma-step-val {
+        min-width: 82px;
+        text-align: center;
+        font-weight: 500;
+      }
+
       .ma-subpanel {
         margin-top: 1.25rem;
         padding-top: 1rem;
@@ -848,9 +1282,35 @@ export class AdminCoursesPage {
   private readonly seo = inject(SeoService);
 
   readonly activeTab = signal<CoursesAdminTab>('calendar');
+  readonly calendarSubTab = signal<CalendarSubTab>('schedule');
   readonly seedMessage = signal<string | null>(null);
   readonly copiedIcal = signal<boolean>(false);
   readonly bulkMsg = signal<string | null>(null);
+  readonly savingSchedule = signal<boolean>(false);
+
+  // Weekly hours, limits & blocks
+  schedUseWeekly = true;
+  schedWeekly: Array<{
+    weekday: WeeklyDaySchedule['weekday'];
+    enabled: boolean;
+    startTime: string;
+    endTime: string;
+  }> = DEFAULT_WEEKLY_HOURS.map((d) => ({ ...d }));
+  schedStepMinutes = 180;
+  schedDefaultCap = 6;
+  schedMinNoticeHours = 24;
+  schedMaxAdvanceDays = 60;
+  schedAllowReschedule = true;
+  schedAllowCancel = true;
+  schedCancelMinHours = 12;
+
+  blkMultiDay = false;
+  blkAllDay = false;
+  blkStartDate = new Date().toISOString().slice(0, 10);
+  blkEndDate = new Date(Date.now() + 86400000).toISOString().slice(0, 10);
+  blkStartTime = '11:00';
+  blkEndTime = '12:00';
+  blkNote = '';
 
   // Calendar state
   readonly activeMonth = signal<Date>(new Date(new Date().getFullYear(), new Date().getMonth(), 1));
@@ -934,6 +1394,18 @@ export class AdminCoursesPage {
       slotByDate.set(s.dateIso, arr);
     }
 
+    const blockedDateSet = new Set<string>();
+    for (const blk of this.coursesService.schedulingConfig().blockedTimes) {
+      // Mark dates covered by rules for quick calendar badge visibility
+      let cur = new Date(`${blk.startDateIso}T12:00:00`);
+      const end = new Date(`${blk.endDateIso}T12:00:00`);
+      for (let guard = 0; guard < 120 && cur <= end; guard += 1) {
+        const iso = `${cur.getFullYear()}-${String(cur.getMonth() + 1).padStart(2, '0')}-${String(cur.getDate()).padStart(2, '0')}`;
+        blockedDateSet.add(iso);
+        cur.setDate(cur.getDate() + 1);
+      }
+    }
+
     const cells: CalendarDayCell[] = [];
     for (let i = 0; i < 42; i += 1) {
       const d = new Date(gridStart);
@@ -947,6 +1419,7 @@ export class AdminCoursesPage {
         openCount: daySlots.filter((s) => s.status === 'open').length,
         bookedSeats: daySlots.reduce((acc, s) => acc + s.bookedCount, 0),
         closedCount: daySlots.filter((s) => s.status !== 'open').length,
+        blockedByRule: blockedDateSet.has(dateIso),
       });
     }
     return cells;
@@ -954,6 +1427,10 @@ export class AdminCoursesPage {
 
   readonly slotsForSelectedDay = computed(() =>
     this.coursesService.slots().filter((s) => s.dateIso === this.selectedDayIso()),
+  );
+
+  readonly blocksForSelectedDay = computed(() =>
+    this.coursesService.getBlockedRangesForDate(this.selectedDayIso()),
   );
 
   readonly filteredBookings = computed(() => {
@@ -969,6 +1446,19 @@ export class AdminCoursesPage {
   constructor() {
     void this.coursesService.loadNotificationConfig();
     void this.bookingsService.loadBookings();
+
+    effect(() => {
+      const cfg = this.coursesService.schedulingConfig();
+      this.schedUseWeekly = cfg.useWeeklyHours;
+      this.schedWeekly = cfg.weeklyHours.map((d) => ({ ...d }));
+      this.schedStepMinutes = cfg.slotStepMinutes;
+      this.schedDefaultCap = cfg.defaultMaxCapacity;
+      this.schedMinNoticeHours = cfg.minNoticeHours;
+      this.schedMaxAdvanceDays = cfg.maxAdvanceDays;
+      this.schedAllowReschedule = cfg.allowReschedule;
+      this.schedAllowCancel = cfg.allowCancel;
+      this.schedCancelMinHours = cfg.cancelRescheduleMinHours;
+    });
 
     effect(() => {
       this.seo.updatePage({
@@ -1027,6 +1517,76 @@ export class AdminCoursesPage {
       courseId: null,
     });
     this.bulkMsg.set(`Creati ${created} nuovi slot.`);
+  }
+
+  weekdayLabel(wd: number): string {
+    return this.weekdayOptions.find((o) => o.day === wd)?.label ?? '';
+  }
+
+  async saveAndSyncWeekly(): Promise<void> {
+    this.savingSchedule.set(true);
+    try {
+      const current = this.coursesService.schedulingConfig();
+      const res = await this.coursesService.syncWeeklyScheduleToSlots({
+        ...current,
+        useWeeklyHours: this.schedUseWeekly,
+        weeklyHours: this.schedWeekly.map((d) => ({ ...d })),
+        slotStepMinutes: this.schedStepMinutes,
+        defaultMaxCapacity: this.schedDefaultCap,
+      });
+      this.seedMessage.set(
+        `Orari settimanali salvati: ${res.created} fasce generate, ${res.removed} rimosse (le date già prenotate sono intatte).`,
+      );
+    } finally {
+      this.savingSchedule.set(false);
+    }
+  }
+
+  quickBlockDay(dateIso: string): void {
+    this.blkStartDate = dateIso;
+    this.blkEndDate = dateIso;
+    this.blkMultiDay = false;
+    this.calendarSubTab.set('blocks');
+  }
+
+  async saveBlockedTime(): Promise<void> {
+    if (!this.blkStartDate) return;
+    await this.coursesService.addBlockedTime({
+      startDateIso: this.blkStartDate,
+      endDateIso: this.blkMultiDay ? this.blkEndDate || this.blkStartDate : this.blkStartDate,
+      allDay: this.blkMultiDay ? true : this.blkAllDay,
+      startTime: this.blkStartTime,
+      endTime: this.blkEndTime,
+      note: this.blkNote,
+    });
+    this.blkNote = '';
+    this.seedMessage.set(`Blocco salvato dal ${this.blkStartDate} senza modificare gli orari settimanali.`);
+  }
+
+  adjustLimit(
+    field: 'minNoticeHours' | 'maxAdvanceDays' | 'cancelRescheduleMinHours',
+    delta: number,
+  ): void {
+    if (field === 'minNoticeHours') {
+      this.schedMinNoticeHours = Math.max(0, this.schedMinNoticeHours + delta);
+    } else if (field === 'maxAdvanceDays') {
+      this.schedMaxAdvanceDays = Math.max(1, this.schedMaxAdvanceDays + delta);
+    } else {
+      this.schedCancelMinHours = Math.max(0, this.schedCancelMinHours + delta);
+    }
+  }
+
+  async saveLimits(): Promise<void> {
+    const current = this.coursesService.schedulingConfig();
+    await this.coursesService.saveSchedulingConfig({
+      ...current,
+      minNoticeHours: this.schedMinNoticeHours,
+      maxAdvanceDays: this.schedMaxAdvanceDays,
+      allowReschedule: this.schedAllowReschedule,
+      allowCancel: this.schedAllowCancel,
+      cancelRescheduleMinHours: this.schedCancelMinHours,
+    });
+    this.seedMessage.set('Limiti di pianificazione salvati!');
   }
 
   courseNameById(courseId: string | null): string {

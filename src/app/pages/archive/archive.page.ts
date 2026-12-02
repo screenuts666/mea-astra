@@ -388,7 +388,8 @@ import { RevealOnScrollDirective } from '../../shared/directives/reveal-on-scrol
         background: #f6f6f4;
 
         img {
-          object-fit: contain;
+          object-fit: cover;
+          object-position: center;
         }
 
         &:hover img {
@@ -488,7 +489,8 @@ import { RevealOnScrollDirective } from '../../shared/directives/reveal-on-scrol
         cursor: zoom-in;
 
         img {
-          object-fit: contain;
+          object-fit: cover;
+          object-position: center;
         }
       }
 
@@ -550,7 +552,8 @@ import { RevealOnScrollDirective } from '../../shared/directives/reveal-on-scrol
         img {
           width: 100%;
           height: 100%;
-          object-fit: contain;
+          object-fit: cover;
+          object-position: center;
         }
 
         &.is-active {

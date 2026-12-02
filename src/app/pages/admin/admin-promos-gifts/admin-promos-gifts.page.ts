@@ -118,8 +118,56 @@ type PromosTab = 'promos' | 'gifts';
             </div>
           </article>
 
-          <article class="ma-box">
-            <h2 class="ma-h3">Promo Configurate</h2>
+          <div class="ma-col-stack">
+            <article class="ma-box">
+              <div class="ma-preview-head">
+                <div>
+                  <p class="ma-eyebrow">ANTEPRIMA LIVE IN HOME</p>
+                  <h2 class="ma-h3" style="margin:0;">Come apparirà la promo</h2>
+                </div>
+                <span class="ma-mono ma-muted">Rotta CTA: {{ pCtaRoute }}</span>
+              </div>
+
+              <div class="ma-promo-preview">
+                <div class="ma-promo-preview__poster">
+                  <img
+                    [src]="pImageUrl.trim() || 'assets/images/barbara-muratori-atelier.png'"
+                    [alt]="pTitleIt || 'Anteprima locandina promo MEA ASTRA'"
+                  />
+                </div>
+
+                <div class="ma-promo-preview__copy">
+                  <div class="ma-promo-preview__pills">
+                    <span class="ma-promo-preview__badge">{{ pBadgeIt.trim() || 'PROMO STAGIONALE' }}</span>
+                    @if (pShowCountdown && !pIsFallback) {
+                      <span class="ma-promo-preview__cd">
+                        Termina tra {{ previewRemainingDays() }} giorni
+                      </span>
+                    }
+                  </div>
+
+                  <h3 class="ma-promo-preview__title">
+                    {{ pTitleIt.trim() || 'Titolo della promo in Home' }}
+                  </h3>
+                  <p class="ma-promo-preview__sub">
+                    {{
+                      pSubIt.trim() ||
+                        'Anteprima del sottotitolo descrittivo che apparirà nella sezione promo della landing.'
+                    }}
+                  </p>
+
+                  <div class="ma-promo-preview__btns">
+                    <span class="ma-promo-preview__cta">{{ pCtaIt.trim() || 'Scopri di più' }}</span>
+                    @if (pQuickForm) {
+                      <span class="ma-promo-preview__cta-out">Richiedi info / Prenota promo</span>
+                    }
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="ma-box">
+              <h2 class="ma-h3">Promo Configurate</h2>
             <p class="ma-mono ma-muted">
               Attualmente visibile in Home: <strong>{{ promosService.displayedPromo().title.it }}</strong>
               ({{ promosService.displayedPromo().isFallback ? 'FALLBACK' : 'PROMO A TEMPO' }})
@@ -162,7 +210,8 @@ type PromosTab = 'promos' | 'gifts';
                 <p class="ma-muted">Nessuna richiesta promo ricevuta.</p>
               }
             </div>
-          </article>
+            </article>
+          </div>
         </div>
       } @else {
         <article class="ma-box" style="margin-bottom: 1.25rem;">
@@ -405,6 +454,128 @@ type PromosTab = 'promos' | 'gifts';
       .ma-muted {
         color: var(--ma-muted);
       }
+
+      .ma-col-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+      }
+
+      .ma-preview-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+        margin-bottom: 0.9rem;
+      }
+
+      .ma-promo-preview {
+        background: var(--ma-stone);
+        border: 1px solid #d5d2c0;
+        border-radius: 10px;
+        padding: 1.1rem;
+        display: grid;
+        gap: 1rem;
+        align-items: center;
+
+        @media (min-width: 640px) {
+          grid-template-columns: 0.9fr 1.1fr;
+        }
+      }
+
+      .ma-promo-preview__poster {
+        aspect-ratio: 4 / 3;
+        border: 1px solid var(--ma-black);
+        background: #f6f6f4;
+        overflow: hidden;
+
+        img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          object-position: center 72%;
+        }
+      }
+
+      .ma-promo-preview__copy {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        min-width: 0;
+      }
+
+      .ma-promo-preview__pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.35rem;
+      }
+
+      .ma-promo-preview__badge {
+        display: inline-block;
+        padding: 0.2rem 0.55rem;
+        background: #000000;
+        color: #ffffff;
+        font-family: var(--ma-font-mono);
+        font-size: 0.68rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .ma-promo-preview__cd {
+        display: inline-block;
+        padding: 0.2rem 0.55rem;
+        background: #ffffff;
+        border: 1px solid #000000;
+        color: #000000;
+        font-family: var(--ma-font-mono);
+        font-size: 0.68rem;
+        text-transform: uppercase;
+      }
+
+      .ma-promo-preview__title {
+        margin: 0.15rem 0 0;
+        font-size: 1.18rem;
+        font-weight: 500;
+        line-height: 1.18;
+        color: #000000;
+      }
+
+      .ma-promo-preview__sub {
+        margin: 0;
+        font-size: 0.86rem;
+        line-height: 1.45;
+        color: #262626;
+      }
+
+      .ma-promo-preview__btns {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem;
+        margin-top: 0.3rem;
+      }
+
+      .ma-promo-preview__cta {
+        display: inline-block;
+        padding: 0.48rem 0.85rem;
+        background: #000000;
+        color: #ffffff;
+        font-family: var(--ma-font-mono);
+        font-size: 0.72rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .ma-promo-preview__cta-out {
+        display: inline-block;
+        padding: 0.48rem 0.85rem;
+        border: 1px solid #000000;
+        color: #000000;
+        font-family: var(--ma-font-mono);
+        font-size: 0.72rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
     `,
   ],
 })
@@ -433,7 +604,7 @@ export class AdminPromosGiftsPage {
   pCtaRoute = '/corsi';
   pStartDate = new Date().toISOString().slice(0, 10);
   pEndDate = new Date(Date.now() + 14 * 86400000).toISOString().slice(0, 10);
-  pImageUrl = 'assets/images/corsi-ceramica-roma-studio.jpg';
+  pImageUrl = 'assets/images/barbara-muratori-atelier.png';
   pShowCountdown = true;
   pQuickForm = true;
   pIsFallback = false;
@@ -500,11 +671,19 @@ export class AdminPromosGiftsPage {
     this.pActive = pr.active;
   }
 
+  previewRemainingDays(): number {
+    const end = new Date(`${this.pEndDate}T23:59:59`).getTime();
+    if (Number.isNaN(end)) return 0;
+    const diff = Math.ceil((end - Date.now()) / (1000 * 60 * 60 * 24));
+    return diff >= 0 ? diff : 0;
+  }
+
   resetPromoForm(): void {
     this.pFormId = '';
     this.pTitleIt = '';
     this.pTitleEn = '';
     this.pSubIt = '';
+    this.pImageUrl = 'assets/images/barbara-muratori-atelier.png';
     this.pIsFallback = false;
   }
 

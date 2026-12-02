@@ -62,6 +62,17 @@ export const TRANSLATIONS = {
       it: 'Buoni regalo personalizzabili per corsi in studio o creazioni MEA ASTRA, pronti da inviare via email o WhatsApp.',
       en: 'Custom gift vouchers for studio pottery sessions or MEA ASTRA pieces, ready to send via email or WhatsApp.',
     },
+    commissionsEyebrow: { it: 'PROGETTI SPECIALI · SU MISURA', en: 'SPECIAL PROJECTS · BESPOKE' },
+    commissionsTitle: {
+      it: 'Sono aperta a commissioni su misura.',
+      en: 'Open to custom ceramic commissions.',
+    },
+    commissionsBody: {
+      it: 'Realizzo pezzi unici, forniture per spazi e tavole, bomboniere artigianali o sculture personalizzate progettate insieme alle tue esigenze.',
+      en: 'I craft bespoke one-of-a-kind ceramics, tableware sets, custom sculptural pieces, or curated favors tailored to your space and vision.',
+    },
+    commissionsWhatsapp: { it: 'Scrivimi su WhatsApp', en: 'Message me on WhatsApp' },
+    commissionsEmail: { it: 'Invia una richiesta via Email', en: 'Send an inquiry by Email' },
     inclusiveBanner: {
       it: 'Questo è uno spazio sicuro e inclusivo. Tutte le persone sono benvenute, senza discriminazioni di alcun tipo.',
       en: 'This is a safe and inclusive space. Everyone is welcome, without discrimination of any kind.',

@@ -1,7 +1,7 @@
 {
-  "version": "1.0.1",
+  "version": "1.0.2",
   "milestone": "M5",
   "buildDate": "2026-12-02",
   "forceRefresh": true,
-  "notes": "Hotfix v1.0.1: Risolto errore Firestore undefined al salvataggio prodotto con campi opzionali vuoti e normalizzazione stato stock multi-pezzo"
+  "notes": "v1.0.2: Foto prodotti object-fit cover, testi Buoni regalo + sezione Commissioni su misura, rimozione Airbnb-Style, anteprima live Promo Home, Calendario Disponibilità settimanale/ferie/limiti"
 }

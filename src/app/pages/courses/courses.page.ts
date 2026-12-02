@@ -198,6 +198,10 @@ import { PaymentInfoBoxComponent } from '../../shared/components/payment-info-bo
                           {{ i18n.pick(i18n.strings.courses.packFourNote) }}
                         </p>
                       }
+
+                      <p class="ma-policy-note ma-mono">
+                        {{ schedulingPolicyText() }}
+                      </p>
                     </div>
 
                     <div class="ma-booking-form">
@@ -582,6 +586,12 @@ import { PaymentInfoBoxComponent } from '../../shared/components/payment-info-bo
           margin: 0;
         }
       }
+
+      .ma-policy-note {
+        margin: 1rem 0 0;
+        color: var(--ma-muted);
+        line-height: 1.5;
+      }
     `,
   ],
 })
@@ -720,6 +730,20 @@ export class CoursesPage {
     } else {
       this.bookingError.set(res.errorCode ?? 'failed');
     }
+  }
+
+  schedulingPolicyText(): string {
+    const cfg = this.coursesService.schedulingConfig();
+    const en = this.i18n.lang() === 'en';
+    const base = en
+      ? `Bookings open at least ${cfg.minNoticeHours}h in advance.`
+      : `Prenotazioni fino a ${cfg.minNoticeHours} ore prima dell'inizio.`;
+    if (cfg.allowReschedule || cfg.allowCancel) {
+      return en
+        ? `${base} Reschedule/cancel up to ${cfg.cancelRescheduleMinHours}h before.`
+        : `${base} Spostamento o annullamento consentito fino a ${cfg.cancelRescheduleMinHours} ore prima.`;
+    }
+    return base;
   }
 
   downloadIcs(filename: string, content: string): void {

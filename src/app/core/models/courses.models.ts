@@ -83,3 +83,56 @@ export const DEFAULT_NOTIFICATION_CONFIG: CalendarNotificationConfig = {
   senderEmail: 'MEA ASTRA Studio <noreply@mea-astra.com>',
   icalFeedToken: '',
 };
+
+export interface WeeklyDaySchedule {
+  readonly weekday: 0 | 1 | 2 | 3 | 4 | 5 | 6; // 0 = Dom, 1 = Lun .. 6 = Sab
+  readonly enabled: boolean;
+  readonly startTime: string; // HH:mm
+  readonly endTime: string; // HH:mm
+}
+
+export interface BlockedTimeRange {
+  readonly id: string;
+  readonly startDateIso: string; // YYYY-MM-DD
+  readonly endDateIso: string; // YYYY-MM-DD
+  readonly allDay: boolean;
+  readonly startTime: string; // HH:mm
+  readonly endTime: string; // HH:mm
+  readonly note: string;
+}
+
+export interface SchedulingConfig {
+  readonly useWeeklyHours: boolean;
+  readonly weeklyHours: readonly WeeklyDaySchedule[];
+  readonly defaultMaxCapacity: number;
+  readonly slotStepMinutes: number;
+  readonly minNoticeHours: number;
+  readonly maxAdvanceDays: number;
+  readonly allowReschedule: boolean;
+  readonly allowCancel: boolean;
+  readonly cancelRescheduleMinHours: number;
+  readonly blockedTimes: readonly BlockedTimeRange[];
+}
+
+export const DEFAULT_WEEKLY_HOURS: readonly WeeklyDaySchedule[] = [
+  { weekday: 1, enabled: true, startTime: '18:30', endTime: '21:30' },
+  { weekday: 2, enabled: true, startTime: '18:30', endTime: '21:30' },
+  { weekday: 3, enabled: true, startTime: '18:30', endTime: '21:30' },
+  { weekday: 4, enabled: false, startTime: '18:30', endTime: '21:30' },
+  { weekday: 5, enabled: true, startTime: '18:30', endTime: '21:30' },
+  { weekday: 6, enabled: true, startTime: '10:00', endTime: '20:00' },
+  { weekday: 0, enabled: false, startTime: '10:00', endTime: '20:00' },
+];
+
+export const DEFAULT_SCHEDULING_CONFIG: SchedulingConfig = {
+  useWeeklyHours: true,
+  weeklyHours: DEFAULT_WEEKLY_HOURS,
+  defaultMaxCapacity: 6,
+  slotStepMinutes: 180,
+  minNoticeHours: 24,
+  maxAdvanceDays: 60,
+  allowReschedule: true,
+  allowCancel: true,
+  cancelRescheduleMinHours: 12,
+  blockedTimes: [],
+};

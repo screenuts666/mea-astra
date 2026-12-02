@@ -352,7 +352,32 @@ import { RevealOnScrollDirective } from '../../shared/directives/reveal-on-scrol
           </div>
         </section>
 
-        <!-- BAND 8: SPAZIO SICURO E INCLUSIVO -->
+        <!-- BAND 8: COMMISSIONI SU MISURA -->
+        <section class="ma-section ma-section--gallery">
+          <div class="ma-container ma-commissions" appReveal>
+            <div class="ma-commissions__copy">
+              <p class="ma-eyebrow">{{ i18n.pick(i18n.strings.home.commissionsEyebrow) }}</p>
+              <h2 class="ma-h2">{{ i18n.pick(i18n.strings.home.commissionsTitle) }}</h2>
+              <p class="ma-lead">{{ i18n.pick(i18n.strings.home.commissionsBody) }}</p>
+            </div>
+
+            <div class="ma-commissions__actions">
+              <a
+                [href]="buildCommissionWhatsapp()"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="ma-btn"
+              >
+                {{ i18n.pick(i18n.strings.home.commissionsWhatsapp) }}
+              </a>
+              <a [href]="buildCommissionMailto()" class="ma-btn ma-btn--outline">
+                {{ i18n.pick(i18n.strings.home.commissionsEmail) }}
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- BAND 9: SPAZIO SICURO E INCLUSIVO -->
         <section class="ma-section ma-section--dark ma-inclusive">
           <div class="ma-container ma-inclusive__inner" appReveal revealVariant="fade">
             <p class="ma-eyebrow">MEA ASTRA · ROMA</p>
@@ -693,7 +718,8 @@ import { RevealOnScrollDirective } from '../../shared/directives/reveal-on-scrol
         background: #f6f6f4;
 
         img {
-          object-fit: contain;
+          object-fit: cover;
+          object-position: center;
         }
       }
 
@@ -728,7 +754,7 @@ import { RevealOnScrollDirective } from '../../shared/directives/reveal-on-scrol
         border: 1px solid var(--ma-black);
 
         img {
-          object-position: center 20%;
+          object-position: center 72%;
         }
       }
 
@@ -912,6 +938,29 @@ import { RevealOnScrollDirective } from '../../shared/directives/reveal-on-scrol
         transition: transform 180ms ease;
       }
 
+      /* COMMISSIONS */
+      .ma-commissions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1.5rem 2.5rem;
+      }
+
+      .ma-commissions__copy {
+        max-width: 640px;
+
+        .ma-lead {
+          margin: 0;
+        }
+      }
+
+      .ma-commissions__actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.85rem;
+      }
+
       /* INCLUSIVE */
       .ma-inclusive__inner {
         text-align: center;
@@ -992,5 +1041,25 @@ export class HomePage {
     } finally {
       this.pqSending.set(false);
     }
+  }
+
+  buildCommissionWhatsapp(): string {
+    const msg =
+      this.i18n.lang() === 'en'
+        ? 'Hi Barbara! I would like to ask about a custom ceramic commission with MEA ASTRA.'
+        : 'Ciao Barbara! Vorrei informazioni per una commissione su misura MEA ASTRA.';
+    return `https://wa.me/393895519583?text=${encodeURIComponent(msg)}`;
+  }
+
+  buildCommissionMailto(): string {
+    const subject =
+      this.i18n.lang() === 'en'
+        ? 'MEA ASTRA — Custom Commission Inquiry'
+        : 'MEA ASTRA — Richiesta Commissione su Misura';
+    const body =
+      this.i18n.lang() === 'en'
+        ? 'Hello Barbara,\nI would like to tell you about a bespoke ceramic idea:'
+        : 'Ciao Barbara,\nvorrei raccontarti un’idea per un pezzo su misura:';
+    return `mailto:mea.astra.ceramic@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   }
 }

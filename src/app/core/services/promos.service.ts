@@ -19,14 +19,14 @@ import { PhotoStudioService } from './photo-studio.service';
 
 const DEFAULT_FALLBACK_PROMO: PromoDoc = {
   id: 'default-fallback',
-  badge: { it: 'BUONI REGALO & SU MISURA', en: 'GIFT CARDS & BESPOKE' },
+  badge: { it: 'Buoni regalo personalizzabili', en: 'Customizable gift cards' },
   title: {
-    it: 'Regala la materia o richiedi un pezzo su misura',
-    en: 'Gift ceramic art or request a bespoke piece',
+    it: 'Regala esperienze o buoni acquisto',
+    en: 'Gift workshops or shopping vouchers',
   },
   subtitle: {
-    it: 'Buoni regalo personalizzabili per esperienze in studio o ceramiche artigianali, e commissioni realizzate a mano in atelier.',
-    en: 'Custom gift cards for studio workshops or handcrafted ceramics, plus bespoke commissions made by hand in our Rome studio.',
+    it: 'Scegli una sessione di ceramica in studio a Roma oppure un buono acquisto per le creazioni MEA ASTRA, con biglietto personalizzato.',
+    en: 'Choose a pottery workshop in Rome or a shopping voucher for handmade MEA ASTRA ceramics, complete with a custom gift card.',
   },
   ctaLabel: { it: 'Configura un buono regalo', en: 'Create a gift card' },
   ctaRoute: '/buoni-regalo',
