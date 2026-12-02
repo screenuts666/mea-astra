@@ -342,21 +342,22 @@ interface CalendarDayCell {
               </div>
 
               <div class="ma-booking-card__actions">
-                <button
-                  type="button"
-                  class="ma-btn ma-btn--sm"
-                  (click)="notifyReady(b)"
-                >
-                  Segna Pronto &amp; Invia Email
-                </button>
                 <a
                   [href]="bookingsService.buildWhatsappPickupLink(b)"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="ma-btn ma-btn--outline ma-btn--sm"
+                  class="ma-btn ma-btn--sm"
+                  (click)="markReadyViaWhatsapp(b)"
                 >
-                  Avvisa Ritiro WhatsApp
+                  Avvisa ritiro su WhatsApp
                 </a>
+                <button
+                  type="button"
+                  class="ma-btn ma-btn--outline ma-btn--sm"
+                  (click)="notifyReady(b)"
+                >
+                  Segna Pronto &amp; Invia Email
+                </button>
                 @if (b.pickupNotifiedAtMs) {
                   <span class="ma-mono ma-muted">
                     Notificato il {{ b.pickupNotifiedAtMs | date: 'dd/MM HH:mm' }}
@@ -1031,6 +1032,16 @@ export class AdminCoursesPage {
   courseNameById(courseId: string | null): string {
     if (!courseId) return 'Tutti i corsi';
     return this.coursesService.courses().find((c) => c.id === courseId)?.title.it ?? courseId;
+  }
+
+  async markReadyViaWhatsapp(b: BookingDoc): Promise<void> {
+    if (b.pieceStatus !== 'ready_for_pickup' || !b.pickupNotifiedAtMs) {
+      await this.bookingsService.updateBooking(b.id, {
+        pieceStatus: 'ready_for_pickup',
+        pickupNotifiedAtMs: Date.now(),
+      });
+    }
+    this.seedMessage.set(`WhatsApp pronto per ${b.customer.fullName} — stato aggiornato a "Pronto per il ritiro".`);
   }
 
   async notifyReady(b: BookingDoc): Promise<void> {

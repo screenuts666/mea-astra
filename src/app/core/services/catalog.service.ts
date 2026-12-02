@@ -101,6 +101,7 @@ export class CatalogService {
       if (cfgSnap.exists()) {
         const d = cfgSnap.data();
         const ship = this.asRecord(d['shippingConfig']);
+        const pay = this.asRecord(d['paymentConfig']);
         this.shippingConfig.set({
           pickupRomaEnabled:
             typeof ship?.['pickupRomaEnabled'] === 'boolean'
@@ -122,6 +123,22 @@ export class CatalogService {
             typeof d['newsletterOptInDefault'] === 'boolean'
               ? d['newsletterOptInDefault']
               : DEFAULT_SHIPPING_CONFIG.newsletterOptInDefault,
+          bankHolder:
+            typeof pay?.['bankHolder'] === 'string'
+              ? pay['bankHolder']
+              : DEFAULT_SHIPPING_CONFIG.bankHolder,
+          bankIban:
+            typeof pay?.['bankIban'] === 'string'
+              ? pay['bankIban']
+              : DEFAULT_SHIPPING_CONFIG.bankIban,
+          satispayUrl:
+            typeof pay?.['satispayUrl'] === 'string'
+              ? pay['satispayUrl']
+              : DEFAULT_SHIPPING_CONFIG.satispayUrl,
+          paymentInstructionsNote:
+            typeof pay?.['paymentInstructionsNote'] === 'string'
+              ? pay['paymentInstructionsNote']
+              : DEFAULT_SHIPPING_CONFIG.paymentInstructionsNote,
         });
       }
     } catch {
@@ -220,6 +237,12 @@ export class CatalogService {
           shippingItalyEur: Number(config.shippingItalyEur),
           shippingEuEur: Number(config.shippingEuEur),
           freeShippingOverEur: Number(config.freeShippingOverEur),
+        },
+        paymentConfig: {
+          bankHolder: config.bankHolder.trim(),
+          bankIban: config.bankIban.trim().toUpperCase(),
+          satispayUrl: config.satispayUrl.trim(),
+          paymentInstructionsNote: config.paymentInstructionsNote.trim(),
         },
         updatedAt: serverTimestamp(),
       },

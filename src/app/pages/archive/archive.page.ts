@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
-import { Component, computed, effect, inject, signal } from '@angular/core';
+import { Component, HostListener, computed, effect, inject, signal } from '@angular/core';
 import { IonContent } from '@ionic/angular';
-import { ProductDoc } from '../../core/models/catalog.models';
+import { ProductDoc, ProductMedia } from '../../core/models/catalog.models';
 import { CartService } from '../../core/services/cart.service';
 import { CatalogService } from '../../core/services/catalog.service';
 import { I18nService } from '../../core/services/i18n.service';
@@ -147,11 +147,54 @@ import { RevealOnScrollDirective } from '../../shared/directives/reveal-on-scrol
             </div>
 
             <div class="ma-modal__grid">
-              <div class="ma-img-frame ma-modal__img">
-                <img
-                  [src]="catalog.getPrimaryImageUrl(piece)"
-                  [alt]="i18n.pick(catalog.getPrimaryAlt(piece))"
-                />
+              <div class="ma-modal__gallery">
+                <div class="ma-modal__stage ma-img-frame" (click)="openLightbox()">
+                  <img
+                    [src]="activeMedia(piece)?.url || catalog.getPrimaryImageUrl(piece)"
+                    [alt]="i18n.pick(activeMedia(piece)?.alt ?? catalog.getPrimaryAlt(piece))"
+                  />
+                  <span class="ma-modal__zoom-badge ma-mono">
+                    @if (piece.media.length > 1) {
+                      {{ activeMediaIndex() + 1 }} / {{ piece.media.length }} · Zoom
+                    } @else {
+                      Zoom
+                    }
+                  </span>
+
+                  @if (piece.media.length > 1) {
+                    <button
+                      type="button"
+                      class="ma-gal-nav ma-gal-nav--prev"
+                      aria-label="Foto precedente"
+                      (click)="prevMedia(piece, $event)"
+                    >
+                      &#8249;
+                    </button>
+                    <button
+                      type="button"
+                      class="ma-gal-nav ma-gal-nav--next"
+                      aria-label="Foto successiva"
+                      (click)="nextMedia(piece, $event)"
+                    >
+                      &#8250;
+                    </button>
+                  }
+                </div>
+
+                @if (piece.media.length > 1) {
+                  <div class="ma-thumbs" role="list" aria-label="Galleria prodotto">
+                    @for (m of piece.media; track m.url + $index; let idx = $index) {
+                      <button
+                        type="button"
+                        class="ma-thumb"
+                        [class.is-active]="activeMediaIndex() === idx"
+                        (click)="selectMedia(idx)"
+                      >
+                        <img [src]="m.url" [alt]="i18n.pick(m.alt)" loading="lazy" />
+                      </button>
+                    }
+                  </div>
+                }
               </div>
 
               <div class="ma-modal__info">
@@ -218,6 +261,64 @@ import { RevealOnScrollDirective } from '../../shared/directives/reveal-on-scrol
             </div>
           </article>
         </div>
+      }
+
+      @if (selectedItem(); as piece) {
+        @if (lightboxOpen()) {
+          <div
+            class="ma-lightbox"
+            role="dialog"
+            aria-modal="true"
+            [attr.aria-label]="piece.name + ' — Zoom'"
+            (click)="closeLightbox()"
+          >
+            <div class="ma-lightbox__top" (click)="$event.stopPropagation()">
+              <span class="ma-mono ma-lightbox__title">
+                {{ piece.name }}
+                @if (piece.media.length > 1) {
+                  · {{ activeMediaIndex() + 1 }} / {{ piece.media.length }}
+                }
+              </span>
+              <button
+                type="button"
+                class="ma-btn ma-btn--inverse ma-btn--sm"
+                (click)="closeLightbox()"
+              >
+                {{ i18n.pick(i18n.strings.cart.close) }}
+              </button>
+            </div>
+
+            <div class="ma-lightbox__body" (click)="$event.stopPropagation()">
+              @if (piece.media.length > 1) {
+                <button
+                  type="button"
+                  class="ma-lightbox__nav"
+                  aria-label="Foto precedente"
+                  (click)="prevMedia(piece)"
+                >
+                  &#8249;
+                </button>
+              }
+
+              <img
+                [src]="activeMedia(piece)?.url || catalog.getPrimaryImageUrl(piece)"
+                [alt]="i18n.pick(activeMedia(piece)?.alt ?? catalog.getPrimaryAlt(piece))"
+                class="ma-lightbox__img"
+              />
+
+              @if (piece.media.length > 1) {
+                <button
+                  type="button"
+                  class="ma-lightbox__nav"
+                  aria-label="Foto successiva"
+                  (click)="nextMedia(piece)"
+                >
+                  &#8250;
+                </button>
+              }
+            </div>
+          </div>
+        }
       }
 
       <app-site-footer />
@@ -374,8 +475,146 @@ import { RevealOnScrollDirective } from '../../shared/directives/reveal-on-scrol
         }
       }
 
-      .ma-modal__img {
-        aspect-ratio: 4 / 5;
+      .ma-modal__gallery {
+        display: flex;
+        flex-direction: column;
+        gap: 0.7rem;
+      }
+
+      .ma-modal__stage {
+        position: relative;
+        aspect-ratio: 1 / 1;
+        background: #f6f6f4;
+        cursor: zoom-in;
+
+        img {
+          object-fit: contain;
+        }
+      }
+
+      .ma-modal__zoom-badge {
+        position: absolute;
+        bottom: 0.65rem;
+        right: 0.65rem;
+        background: rgba(0, 0, 0, 0.78);
+        color: #ffffff;
+        padding: 0.25rem 0.55rem;
+        font-size: 0.7rem;
+        pointer-events: none;
+      }
+
+      .ma-gal-nav {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 38px;
+        height: 38px;
+        border: 1px solid var(--ma-black);
+        background: rgba(255, 255, 255, 0.92);
+        color: var(--ma-black);
+        font-size: 1.45rem;
+        line-height: 1;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+
+        &:hover {
+          background: var(--ma-black);
+          color: var(--ma-white);
+        }
+      }
+
+      .ma-gal-nav--prev {
+        left: 0.55rem;
+      }
+
+      .ma-gal-nav--next {
+        right: 0.55rem;
+      }
+
+      .ma-thumbs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+
+      .ma-thumb {
+        width: 58px;
+        height: 58px;
+        padding: 2px;
+        border: 1px solid var(--ma-border);
+        background: #f6f6f4;
+        cursor: pointer;
+
+        img {
+          width: 100%;
+          height: 100%;
+          object-fit: contain;
+        }
+
+        &.is-active {
+          border: 2px solid var(--ma-black);
+        }
+      }
+
+      .ma-lightbox {
+        position: fixed;
+        inset: 0;
+        z-index: 1200;
+        background: rgba(12, 12, 12, 0.94);
+        color: var(--ma-white);
+        display: flex;
+        flex-direction: column;
+        padding: clamp(0.85rem, 2.5vw, 1.5rem);
+      }
+
+      .ma-lightbox__top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        padding-bottom: 0.75rem;
+      }
+
+      .ma-lightbox__title {
+        color: rgba(255, 255, 255, 0.9);
+      }
+
+      .ma-lightbox__body {
+        flex: 1;
+        min-height: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: clamp(0.5rem, 2vw, 1.25rem);
+      }
+
+      .ma-lightbox__img {
+        max-width: min(86vw, 1100px);
+        max-height: 82vh;
+        object-fit: contain;
+        background: #f6f6f4;
+      }
+
+      .ma-lightbox__nav {
+        flex-shrink: 0;
+        width: 44px;
+        height: 44px;
+        border: 1px solid rgba(255, 255, 255, 0.6);
+        background: rgba(0, 0, 0, 0.55);
+        color: #ffffff;
+        font-size: 1.7rem;
+        line-height: 1;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+
+        &:hover {
+          background: #ffffff;
+          color: #000000;
+        }
       }
 
       .ma-modal__title {
@@ -428,6 +667,8 @@ export class ArchivePage {
 
   readonly activeCategoryId = signal<string>('all');
   readonly selectedItem = signal<ProductDoc | null>(null);
+  readonly activeMediaIndex = signal<number>(0);
+  readonly lightboxOpen = signal<boolean>(false);
 
   readonly rootCategories = computed(() =>
     this.catalog.categories().filter((c) => c.parentId === null),
@@ -460,13 +701,69 @@ export class ArchivePage {
     });
   }
 
+  @HostListener('window:keydown', ['$event'])
+  onKeydown(event: KeyboardEvent): void {
+    const piece = this.selectedItem();
+    if (!piece) return;
+
+    if (event.key === 'Escape') {
+      if (this.lightboxOpen()) {
+        this.closeLightbox();
+      } else {
+        this.closeDetail();
+      }
+      return;
+    }
+
+    if (piece.media.length > 1) {
+      if (event.key === 'ArrowLeft') {
+        this.prevMedia(piece);
+      } else if (event.key === 'ArrowRight') {
+        this.nextMedia(piece);
+      }
+    }
+  }
+
   openDetail(piece: ProductDoc): void {
+    this.activeMediaIndex.set(0);
+    this.lightboxOpen.set(false);
     this.selectedItem.set(piece);
   }
 
   closeDetail(): void {
+    this.lightboxOpen.set(false);
     this.selectedItem.set(null);
     this.seo.upsertProductJsonLd(null, this.i18n.lang());
+  }
+
+  activeMedia(piece: ProductDoc): ProductMedia | undefined {
+    return piece.media[this.activeMediaIndex()] ?? piece.media[0];
+  }
+
+  selectMedia(idx: number): void {
+    this.activeMediaIndex.set(idx);
+  }
+
+  prevMedia(piece: ProductDoc, event?: Event): void {
+    event?.stopPropagation();
+    const len = piece.media.length;
+    if (len <= 1) return;
+    this.activeMediaIndex.update((i) => (i - 1 + len) % len);
+  }
+
+  nextMedia(piece: ProductDoc, event?: Event): void {
+    event?.stopPropagation();
+    const len = piece.media.length;
+    if (len <= 1) return;
+    this.activeMediaIndex.update((i) => (i + 1) % len);
+  }
+
+  openLightbox(): void {
+    this.lightboxOpen.set(true);
+  }
+
+  closeLightbox(): void {
+    this.lightboxOpen.set(false);
   }
 
   addAndCloseDetail(piece: ProductDoc): void {

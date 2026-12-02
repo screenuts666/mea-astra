@@ -1,7 +1,7 @@
 {
-  "version": "0.4.5",
-  "milestone": "M4",
+  "version": "1.0.0",
+  "milestone": "M5",
   "buildDate": "2026-12-02",
   "forceRefresh": true,
-  "notes": "v0.4.5: Menu Backoffice responsive (barra superiore flessibile su desktop + drawer su tablet e smartphone)"
+  "notes": "v1.0.0 (Milestone 5): Lancio ufficiale MEA ASTRA con coordinate pagamento configurabili, galleria multifoto Zoom Lightbox, avviso ritiro WhatsApp, hardening Rules/Headers SEO e seed PROD"
 }

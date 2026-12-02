@@ -9,6 +9,7 @@ import { SiteFooterComponent } from '../../shared/components/site-footer.compone
 import { SiteHeaderComponent } from '../../shared/components/site-header.component';
 import { UpdateBannerComponent } from '../../shared/components/update-banner.component';
 import { RevealOnScrollDirective } from '../../shared/directives/reveal-on-scroll.directive';
+import { PaymentInfoBoxComponent } from '../../shared/components/payment-info-box.component';
 
 interface GiftPreset {
   readonly id: string;
@@ -55,6 +56,7 @@ const GIFT_PRESETS: readonly GiftPreset[] = [
     SiteHeaderComponent,
     SiteFooterComponent,
     RevealOnScrollDirective,
+    PaymentInfoBoxComponent,
   ],
   template: `
     <ion-content>
@@ -75,6 +77,7 @@ const GIFT_PRESETS: readonly GiftPreset[] = [
               <h2 class="ma-h2">{{ i18n.pick(i18n.strings.giftCards.confirmedTitle) }}</h2>
               <p class="ma-body">{{ i18n.pick(i18n.strings.giftCards.confirmedBody) }}</p>
               <pre class="ma-ticket-preview">{{ conf.ticketDraftText }}</pre>
+              <app-payment-info-box [referenceCode]="conf.code" paymentMethod="all" />
               <a
                 [href]="conf.whatsappUrl"
                 target="_blank"

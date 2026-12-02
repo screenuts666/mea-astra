@@ -16,11 +16,12 @@ service firebase.storage {
     // Environment-isolated public media (dev/public/... or prod/public/...)
     match /{env}/public/{allPaths=**} {
       allow read: if env in ['dev', 'prod'];
-      allow write: if env in ['dev', 'prod']
+      allow create, update: if env in ['dev', 'prod']
         && isAdmin()
         && request.resource != null
         && request.resource.size < 10 * 1024 * 1024
         && request.resource.contentType.matches('image/.*');
+      allow delete: if env in ['dev', 'prod'] && isAdmin();
     }
 
     // Environment-isolated private assets

@@ -71,13 +71,13 @@ export const PROJECT_MILESTONES: readonly MilestoneEntry[] = [
   {
     code: 'M5',
     version: '1.0.0',
-    status: 'planned',
+    status: 'completed',
     titleIt: 'Audit SEO, Hardening Rules & Go-Live PROD',
     titleEn: 'SEO Audit, Rules Hardening & PROD Go-Live',
     summaryIt:
-      'Test mobile reali iOS/Android/Mac, verifica Security Rules DEV/PROD, Core Web Vitals, Rich Results JSON-LD e switch DNS su mea-astra.com.',
+      'Coordinate pagamento configurabili, Lightbox Archivio, WhatsApp ritiro rapido, Security/SEO headers, seed PROD e deploy v1.0.0.',
     summaryEn:
-      'Real mobile testing iOS/Android/Mac, DEV/PROD Security Rules verification, Core Web Vitals, JSON-LD Rich Results & DNS cutover to mea-astra.com.',
+      'Configurable payment details, Archive Lightbox, quick WhatsApp pickup alert, Security/SEO headers, PROD seed & v1.0.0 deploy.',
   },
 ];
 

@@ -6,11 +6,12 @@ import { DeliveryMethod, PaymentMethod } from '../../core/models/catalog.models'
 import { CartService } from '../../core/services/cart.service';
 import { CatalogService } from '../../core/services/catalog.service';
 import { I18nService } from '../../core/services/i18n.service';
+import { PaymentInfoBoxComponent } from './payment-info-box.component';
 
 @Component({
   selector: 'app-cart-drawer',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, PaymentInfoBoxComponent],
   template: `
     @if (cart.drawerOpen()) {
       <div class="ma-cart-backdrop" (click)="close()">
@@ -41,6 +42,11 @@ import { I18nService } from '../../core/services/i18n.service';
                 <span class="ma-mono">{{ i18n.pick(i18n.strings.cart.orderRef) }}</span>
                 <strong class="ma-mono">{{ confirmed.orderNumber }} · {{ confirmed.totalEur }} €</strong>
               </div>
+
+              <app-payment-info-box
+                [referenceCode]="confirmed.orderNumber"
+                [paymentMethod]="confirmed.paymentMethod"
+              />
 
               <a
                 [href]="confirmed.whatsappUrl"
@@ -540,6 +546,7 @@ export class CartDrawerComponent {
   readonly confirmedOrder = signal<{
     orderNumber: string;
     totalEur: number;
+    paymentMethod: PaymentMethod;
     whatsappUrl: string;
   } | null>(null);
 
@@ -586,6 +593,7 @@ export class CartDrawerComponent {
       this.confirmedOrder.set({
         orderNumber: res.orderNumber,
         totalEur: res.totalEur ?? 0,
+        paymentMethod: this.paymentMethod,
         whatsappUrl: res.whatsappUrl,
       });
       this.notes = '';

@@ -18,6 +18,7 @@ import { SiteFooterComponent } from '../../shared/components/site-footer.compone
 import { SiteHeaderComponent } from '../../shared/components/site-header.component';
 import { UpdateBannerComponent } from '../../shared/components/update-banner.component';
 import { RevealOnScrollDirective } from '../../shared/directives/reveal-on-scroll.directive';
+import { PaymentInfoBoxComponent } from '../../shared/components/payment-info-box.component';
 
 @Component({
   selector: 'app-courses-page',
@@ -30,6 +31,7 @@ import { RevealOnScrollDirective } from '../../shared/directives/reveal-on-scrol
     SiteHeaderComponent,
     SiteFooterComponent,
     RevealOnScrollDirective,
+    PaymentInfoBoxComponent,
   ],
   template: `
     <ion-content>
@@ -126,6 +128,11 @@ import { RevealOnScrollDirective } from '../../shared/directives/reveal-on-scrol
                     <span class="ma-pill ma-pill--stone">{{ confirmed.bookingCode }}</span>
                     <h3 class="ma-h2">{{ i18n.pick(i18n.strings.courses.bookingConfirmedTitle) }}</h3>
                     <p class="ma-body">{{ i18n.pick(i18n.strings.courses.bookingConfirmedBody) }}</p>
+
+                    <app-payment-info-box
+                      [referenceCode]="confirmed.bookingCode"
+                      [paymentMethod]="confirmed.paymentMethod"
+                    />
 
                     <div class="ma-booking-confirmed__actions">
                       <button
@@ -592,6 +599,7 @@ export class CoursesPage {
   readonly bookingError = signal<'slot_full' | 'validation' | 'failed' | null>(null);
   readonly confirmedBooking = signal<{
     bookingCode: string;
+    paymentMethod: BookingPaymentMethod;
     whatsappUrl: string;
     icsContent: string;
     icsFilename: string;
@@ -702,6 +710,7 @@ export class CoursesPage {
     if (res.ok && res.bookingCode && res.whatsappUrl && res.icsContent && res.icsFilename) {
       this.confirmedBooking.set({
         bookingCode: res.bookingCode,
+        paymentMethod: this.paymentMethod,
         whatsappUrl: res.whatsappUrl,
         icsContent: res.icsContent,
         icsFilename: res.icsFilename,

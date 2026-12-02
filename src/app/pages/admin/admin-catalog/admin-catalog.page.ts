@@ -357,6 +357,30 @@ type CatalogTab = 'products' | 'categories' | 'settings';
               </label>
             </div>
 
+            <div style="margin-top: 0.75rem; padding-top: 1rem; border-top: 1px solid #eaeae4;">
+              <p class="ma-eyebrow">Coordinate Pagamento (mostrate in conferma Ordini, Corsi &amp; Buoni Regalo)</p>
+              <div class="ma-row2" style="margin-top: 0.5rem;">
+                <label class="ma-field">
+                  <span class="ma-mono">Intestatario Bonifico</span>
+                  <input type="text" [(ngModel)]="shipConfig.bankHolder" name="sBankHolder" class="ma-input" placeholder="MEA ASTRA — Barbara Muratori" />
+                </label>
+                <label class="ma-field">
+                  <span class="ma-mono">IBAN</span>
+                  <input type="text" [(ngModel)]="shipConfig.bankIban" name="sBankIban" class="ma-input" placeholder="IT00 X000 0000 0000 0000 0000 000" />
+                </label>
+              </div>
+              <div class="ma-row2" style="margin-top: 0.65rem;">
+                <label class="ma-field">
+                  <span class="ma-mono">Link Satispay (opzionale)</span>
+                  <input type="url" [(ngModel)]="shipConfig.satispayUrl" name="sSatispay" class="ma-input" placeholder="https://www.satispay.com/..." />
+                </label>
+                <label class="ma-field">
+                  <span class="ma-mono">Nota causale / istruzioni</span>
+                  <input type="text" [(ngModel)]="shipConfig.paymentInstructionsNote" name="sPayNote" class="ma-input" />
+                </label>
+              </div>
+            </div>
+
             <button type="button" class="ma-btn ma-btn--sm" (click)="saveSettings()">
               Salva Impostazioni
             </button>
@@ -670,6 +694,10 @@ export class AdminCatalogPage {
     shippingEuEur: number;
     freeShippingOverEur: number;
     newsletterOptInDefault: boolean;
+    bankHolder: string;
+    bankIban: string;
+    satispayUrl: string;
+    paymentInstructionsNote: string;
   } = { ...this.catalog.shippingConfig() };
 
   constructor() {

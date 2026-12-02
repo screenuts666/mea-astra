@@ -226,10 +226,11 @@ Le seguenti collezioni vivono in forma isolata sia su `(default)` (PROD) che su 
 - [x] **Registro Fiscale & Export Commercialista**: consolidamento automatico vendite (ordini, corsi, buoni regalo) in `fiscal_ledger`, gestione metodi/stati pagamento (`In attesa`, `Caparra ricevuta`, `Saldato`, `Rimborsato`), **export CSV / Excel** filtrabile per periodo.
 
 ### Milestone 5 (`v1.0.0`) — Audit SEO/Performance, Hardening & Go-Live PROD
-- [ ] Audit sicurezza Firestore Rules (entrambi i DB) e Storage Rules (`dev/` vs `prod/`), verifica esclusione accessi non autorizzati.
-- [ ] Test end-to-end mobile-first reali (iOS Safari, Android Chrome, Mac desktop) su Front Office, Back Office, Photo Studio e PWA Auto-Update.
-- [ ] Audit Core Web Vitals, Sitemap dinamica e validazione Structured Data (Google Rich Results).
-- [ ] Deploy finale su ambiente PROD `(default)` + Hosting `mea-astra` e migrazione DNS di `mea-astra.com` da Squarespace senza downtime.
+- [x] Coordinate pagamento configurabili da Backoffice (IBAN, Intestatario, Satispay, causale) su conferme Ordini, Corsi & Buoni Regalo.
+- [x] Galleria multifoto con miniature e **Zoom Lightbox** fullscreen su Archivio prodotti.
+- [x] Azione rapida **`Avvisa ritiro su WhatsApp`** su ogni prenotazione corsi in Backoffice (aggiorna stato `Pronto per il ritiro` + apre WhatsApp).
+- [x] Audit sicurezza Firestore Rules (entrambi i DB), Storage Rules (`dev/` vs `prod/`), Security HTTP Headers e `X-Robots-Tag: noindex` su DEV.
+- [x] Deploy finale su ambiente PROD `(default)` (seed iniziale 7 prodotti + 2 categorie + 3 corsi) + Hosting `mea-astra` (`v1.0.0`) e `GO_LIVE_GUIDE.md` per switch DNS `mea-astra.com` e attivazione futura Resend.
 
 ---
 

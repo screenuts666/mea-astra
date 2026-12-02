@@ -61,6 +61,10 @@ export interface StoreShippingConfig {
   readonly shippingEuEur: number;
   readonly freeShippingOverEur: number;
   readonly newsletterOptInDefault: boolean;
+  readonly bankHolder: string;
+  readonly bankIban: string;
+  readonly satispayUrl: string;
+  readonly paymentInstructionsNote: string;
 }
 
 export const DEFAULT_SHIPPING_CONFIG: StoreShippingConfig = {
@@ -69,6 +73,10 @@ export const DEFAULT_SHIPPING_CONFIG: StoreShippingConfig = {
   shippingEuEur: 18,
   freeShippingOverEur: 150,
   newsletterOptInDefault: true,
+  bankHolder: 'MEA ASTRA — Barbara Muratori',
+  bankIban: '',
+  satispayUrl: '',
+  paymentInstructionsNote: 'Indica il codice ordine o prenotazione nella causale.',
 };
 
 export interface CartItem {
