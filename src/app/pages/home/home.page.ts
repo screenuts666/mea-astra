@@ -605,14 +605,21 @@ import { RevealOnScrollDirective } from '../../shared/directives/reveal-on-scrol
         gap: 1.5rem;
 
         @media (min-width: 900px) {
-          grid-column: 1 / 6;
+          grid-column: 1 / 7;
         }
       }
 
       .ma-collage-c__copy {
-        max-width: 34ch;
+        width: 100%;
+        max-width: 480px;
 
         h2 {
+          font-size: clamp(1.45rem, 2.4vw, 2.15rem);
+          line-height: 1.18;
+          overflow-wrap: normal;
+          word-break: normal;
+          hyphens: none;
+          text-wrap: balance;
           margin-bottom: 0.65rem;
         }
 
@@ -634,7 +641,7 @@ import { RevealOnScrollDirective } from '../../shared/directives/reveal-on-scrol
 
       .ma-collage-c__right {
         @media (min-width: 900px) {
-          grid-column: 6 / 13;
+          grid-column: 7 / 13;
         }
       }
 

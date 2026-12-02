@@ -86,18 +86,26 @@ img {
 .ma-h1 {
   font-family: var(--ma-font-sans);
   font-weight: 500;
-  font-size: clamp(2.15rem, 5.2vw, 4.1rem);
-  line-height: 1.04;
+  font-size: clamp(1.9rem, 4.8vw, 4.1rem);
+  line-height: 1.06;
   letter-spacing: -0.025em;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+  text-wrap: balance;
   margin: 0 0 1.25rem;
 }
 
 .ma-h2 {
   font-family: var(--ma-font-sans);
   font-weight: 500;
-  font-size: clamp(1.65rem, 3.2vw, 2.65rem);
-  line-height: 1.12;
+  font-size: clamp(1.5rem, 3vw, 2.55rem);
+  line-height: 1.14;
   letter-spacing: -0.02em;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+  text-wrap: balance;
   margin: 0 0 1rem;
 }
 
