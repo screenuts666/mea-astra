@@ -35,7 +35,7 @@ export const TRANSLATIONS = {
       it: 'Forme organiche dove la delicatezza della terracotta smaltata incontra spine scultoree. Oggetti d’uso quotidiano che diventano piccole presenze simboliche.',
       en: 'Organic silhouettes where glazed terracotta meets sculptural thorns. Everyday objects transformed into intimate symbolic presences.',
     },
-    coursesEyebrow: { it: 'TORPIGNATTARA · VIA GIUSEPPE CEI 23', en: 'TORPIGNATTARA · VIA GIUSEPPE CEI 23' },
+    coursesEyebrow: { it: 'ROMA · VIA GIUSEPPE CEI 23', en: 'ROME · VIA GIUSEPPE CEI 23' },
     coursesTitle: { it: 'Dai forma alla casa con le tue mani.', en: 'Shape your home with your own hands.' },
     coursesSubtitle: {
       it: 'Scopri i nostri corsi di ceramica su Roma. Nessuna esperienza richiesta: materiali inclusi, ambiente rilassato e inclusivo.',

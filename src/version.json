@@ -1,7 +1,7 @@
 {
-  "version": "0.1.1",
+  "version": "0.1.2",
   "milestone": "M1",
   "buildDate": "2026-12-02",
   "forceRefresh": false,
-  "notes": "Utility Super Admin DEV-only per clonare i dati Firestore da PROD (default) a DEV (mea-astra-dev)"
+  "notes": "Corrette foto prodotti 1:1 da mea-astra.com, prezzi uniformati su tutte le schede e sostituito Torpignattara con Roma in Homepage"
 }

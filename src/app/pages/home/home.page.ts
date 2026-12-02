@@ -81,10 +81,8 @@ import { UpdateBannerComponent } from '../../shared/components/update-banner.com
                       <img [src]="item.image" [alt]="i18n.pick(item.alt)" loading="lazy" />
                     </div>
                     <div class="ma-preview-card__meta">
-                      <span>{{ item.name }}</span>
-                      @if (item.priceEur !== null) {
-                        <span class="ma-mono">{{ item.priceEur }} €</span>
-                      }
+                      <span class="ma-preview-card__name">{{ item.name }}</span>
+                      <span class="ma-mono ma-preview-card__price">{{ i18n.pick(item.priceShort) }}</span>
                     </div>
                   </a>
                 }
@@ -133,7 +131,7 @@ import { UpdateBannerComponent } from '../../shared/components/update-banner.com
         <!-- SPAZIO SICURO E INCLUSIVO -->
         <section class="ma-section ma-section--stone ma-inclusive">
           <div class="ma-container ma-inclusive__inner">
-            <p class="ma-eyebrow">MEA ASTRA · TORPIGNATTARA, ROMA</p>
+            <p class="ma-eyebrow">MEA ASTRA · ROMA</p>
             <p class="ma-h2 ma-inclusive__quote">
               {{ i18n.pick(i18n.strings.home.inclusiveBanner) }}
             </p>
@@ -216,10 +214,18 @@ import { UpdateBannerComponent } from '../../shared/components/update-banner.com
 
       .ma-preview-card__meta {
         display: flex;
-        justify-content: space-between;
-        align-items: baseline;
-        gap: 0.5rem;
-        font-size: 0.92rem;
+        flex-direction: column;
+        gap: 0.25rem;
+        font-size: 0.94rem;
+      }
+
+      .ma-preview-card__name {
+        font-weight: 500;
+        line-height: 1.25;
+      }
+
+      .ma-preview-card__price {
+        color: var(--ma-black);
       }
 
       .ma-course-strip {
@@ -272,8 +278,8 @@ export class HomePage {
             : 'MEA ASTRA — Ceramiche Artigianali di Design & Corsi a Roma',
         description:
           lang === 'en'
-            ? 'Sculptural and functional handmade ceramics for contemporary lived-in homes. Pottery workshops in Torpignattara, Rome.'
-            : 'Ceramiche artigianali di design per la casa contemporanea e corsi di ceramica a Roma (Torpignattara). Pezzi unici e sculture fatte a mano.',
+            ? 'Sculptural and functional handmade ceramics for contemporary lived-in homes. Pottery workshops in Rome.'
+            : 'Ceramiche artigianali di design per la casa contemporanea e corsi di ceramica a Roma. Pezzi unici e sculture fatte a mano.',
         path: '/',
         lang,
       });

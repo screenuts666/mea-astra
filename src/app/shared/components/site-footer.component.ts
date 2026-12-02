@@ -91,7 +91,7 @@ import { environment } from '../../../environments/environment';
           <p class="ma-eyebrow">STUDIO</p>
           <p class="ma-body">
             Via Giuseppe Cei 23<br />
-            Torpignattara, 00176 Roma<br />
+            00176 Roma<br />
             <a href="mailto:mea.astra.ceramic@gmail.com" class="ma-underline">
               mea.astra.ceramic&#64;gmail.com
             </a>

@@ -108,13 +108,7 @@ type ArchiveFilter = 'all' | CeramicCategory;
                     <p class="ma-body ma-product-card__desc">{{ i18n.pick(item.description) }}</p>
 
                     <div class="ma-product-card__footer">
-                      <span class="ma-mono">
-                        @if (item.priceEur !== null) {
-                          {{ item.priceEur }} €
-                        } @else {
-                          {{ i18n.pick(i18n.strings.archive.priceOnRequest) }}
-                        }
-                      </span>
+                      <span class="ma-mono">{{ i18n.pick(item.priceShort) }}</span>
                       <button
                         type="button"
                         class="ma-btn ma-btn--outline ma-btn--sm"
@@ -162,13 +156,7 @@ type ArchiveFilter = 'all' | CeramicCategory;
                 <dl class="ma-specs">
                   <div>
                     <dt class="ma-mono">{{ i18n.pick(i18n.strings.archive.priceLabel) }}</dt>
-                    <dd>
-                      @if (piece.priceEur !== null) {
-                        {{ piece.priceEur }} €
-                      } @else {
-                        {{ i18n.pick(i18n.strings.archive.priceOnRequest) }}
-                      }
-                    </dd>
+                    <dd>{{ i18n.pick(piece.priceDetail) }}</dd>
                   </div>
                   <div>
                     <dt class="ma-mono">{{ i18n.pick(i18n.strings.archive.specsDimensions) }}</dt>
