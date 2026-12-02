@@ -112,6 +112,7 @@ import { environment } from '../../../environments/environment';
           <ul class="ma-footer__links">
             <li><a routerLink="/archivio">{{ i18n.pick(i18n.strings.nav.archive) }}</a></li>
             <li><a routerLink="/corsi">{{ i18n.pick(i18n.strings.nav.courses) }}</a></li>
+            <li><a routerLink="/buoni-regalo">{{ i18n.pick(i18n.strings.nav.giftCards) }}</a></li>
             <li><a routerLink="/chi-sono">{{ i18n.pick(i18n.strings.nav.about) }}</a></li>
             <li><a routerLink="/missione">{{ i18n.pick(i18n.strings.nav.mission) }}</a></li>
             <li><a routerLink="/privacy-policy">{{ i18n.pick(i18n.strings.nav.privacy) }}</a></li>

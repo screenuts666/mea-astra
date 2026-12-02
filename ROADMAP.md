@@ -219,10 +219,11 @@ Le seguenti collezioni vivono in forma isolata sia su `(default)` (PROD) che su 
   * Generazione smart link **`wa.me`** precompilati (lato cliente al checkout e one-tap lato Backoffice).
 
 ### Milestone 4 (`v0.4.0`) — Promo Stagionali, Buoni Regalo, Mailing List Backoffice & Registro Fiscale
-- [ ] **Homepage Promo Stagionali**: CRUD offerte temporizzate nel Backoffice (locandina WebP, date inizio/fine, countdown opzionale, form richiesta veloce) + **Fallback automatico** alla locandina di default fuori periodo promo.
-- [ ] **Buoni Regalo / Gift Card**: creazione/acquisto buono con codice univoco, gestione stato, **editor bozza biglietto** autocompilato da template di default personalizzabile e modificabile prima dell'invio via Email (Resend) o WhatsApp (`wa.me`).
-- [ ] **Gestione Mailing List Backoffice**: lista iscritti con filtri (stato, origine, lingua), gestione manuale, export CSV e **compositore campagne/promo** inviate via Resend con disiscrizione 1-click.
-- [ ] **Registro Fiscale & Export Commercialista**: consolidamento automatico vendite (ordini, corsi, buoni regalo) in `fiscal_ledger`, gestione metodi/stati pagamento (`In attesa`, `Caparra ricevuta`, `Saldato`, `Rimborsato`), **export CSV / Excel** filtrabile per periodo.
+- [x] **Landing Vetrina Animata**: Hero gallery a 3 foto, vetrina 6 pezzi + dittico Sculture con animazioni delicate `RevealOnScroll` (`IntersectionObserver`).
+- [x] **Homepage Promo Stagionali**: CRUD offerte temporizzate nel Backoffice (locandina WebP, date inizio/fine, countdown opzionale, form richiesta veloce) + **Fallback automatico** alla locandina di default fuori periodo promo.
+- [x] **Buoni Regalo / Gift Card**: creazione/acquisto buono con codice univoco, gestione stato, **editor bozza biglietto** autocompilato da template di default personalizzabile e modificabile prima dell'invio via Email (Resend) o WhatsApp (`wa.me`).
+- [x] **Gestione Mailing List Backoffice**: lista iscritti con filtri (stato, origine, lingua), gestione manuale, export CSV e **compositore campagne/promo** inviate via Resend con disiscrizione 1-click.
+- [x] **Registro Fiscale & Export Commercialista**: consolidamento automatico vendite (ordini, corsi, buoni regalo) in `fiscal_ledger`, gestione metodi/stati pagamento (`In attesa`, `Caparra ricevuta`, `Saldato`, `Rimborsato`), **export CSV / Excel** filtrabile per periodo.
 
 ### Milestone 5 (`v1.0.0`) — Audit SEO/Performance, Hardening & Go-Live PROD
 - [ ] Audit sicurezza Firestore Rules (entrambi i DB) e Storage Rules (`dev/` vs `prod/`), verifica esclusione accessi non autorizzati.

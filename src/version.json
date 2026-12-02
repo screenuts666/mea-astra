@@ -1,7 +1,7 @@
 {
-  "version": "0.3.0",
-  "milestone": "M3",
+  "version": "0.4.0",
+  "milestone": "M4",
   "buildDate": "2026-12-02",
   "forceRefresh": false,
-  "notes": "Milestone 3: Calendario Corsi Airbnb-Style, Prenotazioni live, Pacchetto 4 lezioni, Stato Pronto per il ritiro, Resend & iCal Cloud Functions v2"
+  "notes": "Milestone 4: Landing vetrina animata, Promo stagionali con fallback, Buoni Regalo con biglietto editabile, Mailing List & Registro Fiscale"
 }

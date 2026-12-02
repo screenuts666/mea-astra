@@ -74,6 +74,27 @@
           }
         },
         {
+          "source": "/api/unsubscribe",
+          "function": {
+            "functionId": "unsubscribeNewsletter",
+            "region": "europe-west8"
+          }
+        },
+        {
+          "source": "/api/send-newsletter",
+          "function": {
+            "functionId": "sendNewsletterCampaign",
+            "region": "europe-west8"
+          }
+        },
+        {
+          "source": "/api/send-gift-card",
+          "function": {
+            "functionId": "sendGiftCardTicket",
+            "region": "europe-west8"
+          }
+        },
+        {
           "source": "**",
           "destination": "/index.html"
         }
@@ -122,6 +143,27 @@
           "source": "/api/notify-pickup",
           "function": {
             "functionId": "notifyPiecePickup",
+            "region": "europe-west8"
+          }
+        },
+        {
+          "source": "/api/unsubscribe",
+          "function": {
+            "functionId": "unsubscribeNewsletter",
+            "region": "europe-west8"
+          }
+        },
+        {
+          "source": "/api/send-newsletter",
+          "function": {
+            "functionId": "sendNewsletterCampaign",
+            "region": "europe-west8"
+          }
+        },
+        {
+          "source": "/api/send-gift-card",
+          "function": {
+            "functionId": "sendGiftCardTicket",
             "region": "europe-west8"
           }
         },

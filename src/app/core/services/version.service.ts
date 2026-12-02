@@ -60,7 +60,7 @@ export const PROJECT_MILESTONES: readonly MilestoneEntry[] = [
   {
     code: 'M4',
     version: '0.4.0',
-    status: 'planned',
+    status: 'completed',
     titleIt: 'Promo Stagionali, Buoni Regalo, Mailing List & Registro Fiscale',
     titleEn: 'Seasonal Promos, Gift Cards, Mailing List & Fiscal Ledger',
     summaryIt:

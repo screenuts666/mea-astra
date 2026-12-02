@@ -446,3 +446,258 @@ export const notifyPiecePickup = onRequest({ region: REGION, cors: true }, async
     res.status(500).json({ ok: false, error: 'Failed to send pickup email' });
   }
 });
+
+async function assertStaffBearer(req: { headers: { authorization?: string } }): Promise<string | null> {
+  ensureAdminApp();
+  const authHeader = req.headers.authorization ?? '';
+  const idToken = authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : '';
+  if (!idToken) return null;
+  const decoded = await getAuth().verifyIdToken(idToken);
+  const email = (decoded.email ?? '').toLowerCase();
+  return decoded.email_verified && STAFF_EMAILS.has(email) ? email : null;
+}
+
+/**
+ * 1-click GDPR newsletter unsubscribe endpoint.
+ */
+export const unsubscribeNewsletter = onRequest({ region: REGION, cors: true }, async (req, res) => {
+  try {
+    const envParam = req.query['env'] === 'dev' ? 'dev' : 'prod';
+    const token = typeof req.query['token'] === 'string' ? req.query['token'].trim() : '';
+    if (!token) {
+      res.status(400).send('<h1>MEA ASTRA</h1><p>Token non valido.</p>');
+      return;
+    }
+
+    const db = getDbForEnv(envParam);
+    const snap = await db
+      .collection('newsletter_subscribers')
+      .where('unsubscribeToken', '==', token)
+      .limit(1)
+      .get();
+
+    if (snap.empty) {
+      res.status(404).send('<h1>MEA ASTRA</h1><p>Iscrizione non trovata o link scaduto.</p>');
+      return;
+    }
+
+    const docRef = snap.docs[0].ref;
+    await docRef.update({
+      status: 'unsubscribed',
+      unsubscribedAt: new Date(),
+    });
+
+    res.status(200).send(`
+      <!doctype html>
+      <html lang="it">
+        <body style="font-family:Helvetica,Arial,sans-serif;max-width:520px;margin:60px auto;padding:24px;border:1px solid #000000;color:#000000;">
+          <p style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#555;">MEA ASTRA · ROMA</p>
+          <h1 style="font-size:22px;">Disiscrizione confermata</h1>
+          <p>Il tuo indirizzo è stato rimosso dalla mailing list di MEA ASTRA. Non riceverai altre comunicazioni promozionali.</p>
+          <a href="${envParam === 'dev' ? 'https://mea-astra-dev.web.app' : 'https://www.mea-astra.com'}" style="display:inline-block;margin-top:12px;padding:10px 18px;background:#000;color:#fff;text-decoration:none;">Torna al sito</a>
+        </body>
+      </html>
+    `);
+  } catch (err) {
+    console.error('unsubscribeNewsletter error:', err);
+    res.status(500).send('Errore interno.');
+  }
+});
+
+/**
+ * Staff-authenticated endpoint to send a Newsletter / Seasonal Promo campaign via Resend
+ * with automatic 1-click unsubscribe footer.
+ */
+export const sendNewsletterCampaign = onRequest({ region: REGION, cors: true }, async (req, res) => {
+  if (req.method !== 'POST') {
+    res.status(405).json({ ok: false, error: 'Method Not Allowed' });
+    return;
+  }
+
+  try {
+    const staff = await assertStaffBearer(req);
+    if (!staff) {
+      res.status(403).json({ ok: false, error: 'Forbidden' });
+      return;
+    }
+
+    const body = (req.body ?? {}) as {
+      env?: string;
+      subject?: string;
+      bodyText?: string;
+      targetLang?: 'all' | 'it' | 'en';
+      targetSource?: 'all' | 'standalone' | 'order' | 'course';
+    };
+
+    const envParam = body.env === 'dev' ? 'dev' : 'prod';
+    const subject = typeof body.subject === 'string' ? body.subject.trim() : '';
+    const bodyText = typeof body.bodyText === 'string' ? body.bodyText.trim() : '';
+
+    if (!subject || !bodyText) {
+      res.status(400).json({ ok: false, error: 'Oggetto e testo obbligatori' });
+      return;
+    }
+
+    const db = getDbForEnv(envParam);
+    const [subsSnap, notifSnap] = await Promise.all([
+      db.collection('newsletter_subscribers').where('status', '==', 'subscribed').get(),
+      db.doc('app_config/notifications').get(),
+    ]);
+
+    const targets = subsSnap.docs
+      .map((d) => d.data() as { email: string; lang?: string; source?: string; unsubscribeToken?: string })
+      .filter((s) => (body.targetLang && body.targetLang !== 'all' ? s.lang === body.targetLang : true))
+      .filter((s) => (body.targetSource && body.targetSource !== 'all' ? s.source === body.targetSource : true));
+
+    const resendApiKey = process.env['RESEND_API_KEY'];
+    if (!resendApiKey) {
+      res.status(200).json({
+        ok: true,
+        emailSent: false,
+        recipientCount: targets.length,
+        reason: 'RESEND_API_KEY not configured yet',
+      });
+      return;
+    }
+
+    const fromEmail =
+      notifSnap.exists && typeof notifSnap.get('senderEmail') === 'string'
+        ? (notifSnap.get('senderEmail') as string)
+        : DEFAULT_FROM_EMAIL;
+    const baseUrl = envParam === 'dev' ? 'https://mea-astra-dev.web.app' : 'https://www.mea-astra.com';
+    const resend = new Resend(resendApiKey);
+    const safeHtmlBody = bodyText.replace(/\r?\n/g, '<br/>');
+
+    let sentCount = 0;
+    for (const sub of targets) {
+      const unsubUrl = `${baseUrl}/api/unsubscribe?env=${envParam}&token=${encodeURIComponent(sub.unsubscribeToken ?? '')}`;
+      await resend.emails.send({
+        from: fromEmail,
+        to: [sub.email],
+        subject,
+        html: `
+          <div style="font-family:Helvetica,Arial,sans-serif;max-width:600px;color:#000000;border:1px solid #000000;padding:24px;">
+            <p style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#555555;">MEA ASTRA · ROMA</p>
+            <h1 style="font-size:22px;margin:8px 0 16px;">${subject}</h1>
+            <div style="font-size:15px;line-height:1.6;">${safeHtmlBody}</div>
+            <hr style="margin:24px 0;border:none;border-top:1px solid #e2e2dd;" />
+            <p style="font-size:12px;color:#666666;">
+              MEA ASTRA · Via Giuseppe Cei 23, Roma · <a href="${baseUrl}">${baseUrl}</a><br/>
+              <a href="${unsubUrl}" style="color:#000000;">Disiscriviti dalla mailing list con 1 click</a>
+            </p>
+          </div>
+        `,
+      });
+      sentCount += 1;
+    }
+
+    res.status(200).json({ ok: true, emailSent: true, recipientCount: sentCount });
+  } catch (err) {
+    console.error('sendNewsletterCampaign error:', err);
+    res.status(500).json({ ok: false, error: 'Failed to send newsletter campaign' });
+  }
+});
+
+/**
+ * Staff-authenticated endpoint to email a customized Gift Card ticket draft via Resend.
+ */
+export const sendGiftCardTicket = onRequest({ region: REGION, cors: true }, async (req, res) => {
+  if (req.method !== 'POST') {
+    res.status(405).json({ ok: false, error: 'Method Not Allowed' });
+    return;
+  }
+
+  try {
+    const staff = await assertStaffBearer(req);
+    if (!staff) {
+      res.status(403).json({ ok: false, error: 'Forbidden' });
+      return;
+    }
+
+    const body = (req.body ?? {}) as { env?: string; giftCardId?: string; targetEmail?: string };
+    const envParam = body.env === 'dev' ? 'dev' : 'prod';
+    const giftCardId = typeof body.giftCardId === 'string' ? body.giftCardId.trim() : '';
+
+    if (!giftCardId) {
+      res.status(400).json({ ok: false, error: 'Missing giftCardId' });
+      return;
+    }
+
+    const db = getDbForEnv(envParam);
+    const [cardSnap, notifSnap] = await Promise.all([
+      db.doc(`gift_cards/${giftCardId}`).get(),
+      db.doc('app_config/notifications').get(),
+    ]);
+
+    if (!cardSnap.exists) {
+      res.status(404).json({ ok: false, error: 'Gift Card not found' });
+      return;
+    }
+
+    const card = cardSnap.data() as {
+      code: string;
+      experienceTitle: string;
+      amountEur: number;
+      recipientName: string;
+      recipientEmail?: string;
+      buyerEmail: string;
+      ticketDraftText?: string;
+    };
+
+    const toEmail =
+      (typeof body.targetEmail === 'string' && body.targetEmail.includes('@')
+        ? body.targetEmail.trim()
+        : card.recipientEmail && card.recipientEmail.includes('@')
+          ? card.recipientEmail.trim()
+          : card.buyerEmail);
+
+    const resendApiKey = process.env['RESEND_API_KEY'];
+    if (!resendApiKey) {
+      res.status(200).json({
+        ok: true,
+        emailSent: false,
+        targetEmail: toEmail,
+        reason: 'RESEND_API_KEY not configured yet',
+      });
+      return;
+    }
+
+    const fromEmail =
+      notifSnap.exists && typeof notifSnap.get('senderEmail') === 'string'
+        ? (notifSnap.get('senderEmail') as string)
+        : DEFAULT_FROM_EMAIL;
+    const resend = new Resend(resendApiKey);
+    const draftHtml = (card.ticketDraftText ?? `${card.experienceTitle} (${card.amountEur} €) — Codice: ${card.code}`).replace(
+      /\r?\n/g,
+      '<br/>',
+    );
+
+    await resend.emails.send({
+      from: fromEmail,
+      to: [toEmail],
+      subject: `MEA ASTRA — Buono Regalo ${card.code} per ${card.recipientName}`,
+      html: `
+        <div style="font-family:Helvetica,Arial,sans-serif;max-width:600px;color:#000000;border:2px solid #000000;padding:28px;background:#ffffff;">
+          <p style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#555555;">MEA ASTRA · BUONO REGALO</p>
+          <h1 style="font-size:24px;margin:8px 0 18px;">${card.experienceTitle}</h1>
+          <div style="padding:18px;background:#f3f3f3;border:1px solid #000000;font-size:15px;line-height:1.6;">
+            ${draftHtml}
+          </div>
+          <p style="margin-top:18px;font-size:13px;color:#555555;">
+            Studio MEA ASTRA · Via Giuseppe Cei 23, Roma · WhatsApp +39 389 551 9583
+          </p>
+        </div>
+      `,
+    });
+
+    await cardSnap.ref.update({
+      status: 'sent',
+      sentAt: new Date(),
+    });
+
+    res.status(200).json({ ok: true, emailSent: true, targetEmail: toEmail });
+  } catch (err) {
+    console.error('sendGiftCardTicket error:', err);
+    res.status(500).json({ ok: false, error: 'Failed to send gift card email' });
+  }
+});

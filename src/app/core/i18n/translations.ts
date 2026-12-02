@@ -9,6 +9,7 @@ export const TRANSLATIONS = {
   nav: {
     archive: { it: 'Archivio', en: 'Archive' },
     courses: { it: 'Corsi', en: 'Courses' },
+    giftCards: { it: 'Buoni Regalo', en: 'Gift Cards' },
     about: { it: 'Chi sono', en: 'About' },
     mission: { it: 'Missione', en: 'Mission' },
     privacy: { it: 'Privacy Policy', en: 'Privacy Policy' },
@@ -254,6 +255,8 @@ export const TRANSLATIONS = {
     catalog: { it: 'Catalogo & Photo Studio', en: 'Catalog & Photo Studio' },
     orders: { it: 'Ordini', en: 'Orders' },
     courses: { it: 'Corsi & Calendario', en: 'Courses & Calendar' },
+    promosGifts: { it: 'Promo & Buoni Regalo', en: 'Promos & Gift Cards' },
+    marketingFiscal: { it: 'Mailing List & Fiscale', en: 'Mailing List & Fiscal' },
     system: { it: 'Sistema & Versioni', en: 'System & Versions' },
     logout: { it: 'Esci', en: 'Sign out' },
     checkUpdates: { it: 'Verifica Aggiornamenti', en: 'Check for Updates' },
@@ -314,5 +317,35 @@ export const TRANSLATIONS = {
     orderRef: { it: 'Riferimento ordine', en: 'Order reference' },
     confirmWhatsapp: { it: 'Invia riepilogo su WhatsApp', en: 'Send summary on WhatsApp' },
     close: { it: 'Chiudi', en: 'Close' },
+  },
+  giftCards: {
+    eyebrow: { it: 'BUONI REGALO · ESPERIENZE & CERAMICHE', en: 'GIFT CARDS · WORKSHOPS & CERAMICS' },
+    title: { it: 'Regala un momento creativo a Roma', en: 'Gift a creative ceramic experience in Rome' },
+    subtitle: {
+      it: 'Scegli un workshop (come la Lezione di coppia con aperitivo) o un buono valore per lo shop. Ricevi un biglietto personalizzato pronto da donare.',
+      en: 'Choose a workshop (such as the Couple Session with aperitivo) or a studio gift value. Receive a personalized gift ticket ready to share.',
+    },
+    chooseExp: { it: '1. Scegli l’esperienza', en: '1. Choose experience' },
+    yourDetails: { it: '2. I tuoi dati e la dedica', en: '2. Your details & dedication' },
+    recipientName: { it: 'Nome di chi riceve il regalo *', en: 'Recipient name *' },
+    recipientEmail: { it: 'Email destinatario (opzionale)', en: 'Recipient email (optional)' },
+    recipientPhone: { it: 'WhatsApp destinatario (opzionale)', en: 'Recipient WhatsApp (optional)' },
+    dedication: { it: 'Dedica personale per il biglietto', en: 'Personal dedication message' },
+    previewLabel: { it: 'Anteprima bozza biglietto', en: 'Ticket draft preview' },
+    submit: { it: 'Richiedi Buono Regalo', en: 'Request Gift Card' },
+    confirmedTitle: { it: 'Buono Regalo registrato!', en: 'Gift Card request saved!' },
+    confirmedBody: {
+      it: 'Abbiamo generato il tuo codice buono. Invia la conferma su WhatsApp per ricevere le modalità di pagamento e il biglietto personalizzato.',
+      en: 'We generated your gift code. Message us on WhatsApp to arrange payment and receive your personalized gift ticket.',
+    },
+  },
+  promo: {
+    quickBtn: { it: 'Richiedi info / Prenota promo', en: 'Quick inquiry / Book offer' },
+    quickSuccess: {
+      it: 'Richiesta inviata! Barbara ti risponderà al più presto.',
+      en: 'Request sent! Barbara will reply shortly.',
+    },
+    endsIn: { it: 'Scade tra', en: 'Ends in' },
+    days: { it: 'giorni', en: 'days' },
   },
 } as const;

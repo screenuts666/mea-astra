@@ -80,13 +80,17 @@ import { VersionService } from '../../../core/services/version.service';
           <a routerLink="/admin/corsi" class="ma-btn ma-btn--sm">Apri Corsi &amp; Calendario</a>
         </article>
 
-        <article class="ma-card">
-          <span class="ma-pill">PIANIFICATO · M4</span>
+        <article class="ma-card ma-card--active">
+          <span class="ma-pill ma-pill--stone">ATTIVO · M4</span>
           <h2 class="ma-h3">Promo, Buoni Regalo, Mailing List &amp; Fiscale</h2>
           <p class="ma-body">
             Locandine promo con fallback, Buoni Regalo con biglietto modificabile, campagne Resend
             ed export CSV/Excel commercialista.
           </p>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+            <a routerLink="/admin/promo-regali" class="ma-btn ma-btn--sm">Promo &amp; Regali</a>
+            <a routerLink="/admin/marketing-fiscale" class="ma-btn ma-btn--outline ma-btn--sm">Mailing &amp; Fiscale</a>
+          </div>
         </article>
       </div>
     </section>

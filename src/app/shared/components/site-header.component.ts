@@ -31,6 +31,9 @@ import { environment } from '../../../environments/environment';
           <a routerLink="/corsi" routerLinkActive="is-active" class="ma-header__link">
             {{ i18n.pick(i18n.strings.nav.courses) }}
           </a>
+          <a routerLink="/buoni-regalo" routerLinkActive="is-active" class="ma-header__link">
+            {{ i18n.pick(i18n.strings.nav.giftCards) }}
+          </a>
           <a routerLink="/chi-sono" routerLinkActive="is-active" class="ma-header__link">
             {{ i18n.pick(i18n.strings.nav.about) }}
           </a>
@@ -100,6 +103,9 @@ import { environment } from '../../../environments/environment';
             </a>
             <a routerLink="/corsi" class="ma-drawer__link" (click)="closeMenu()">
               {{ i18n.pick(i18n.strings.nav.courses) }}
+            </a>
+            <a routerLink="/buoni-regalo" class="ma-drawer__link" (click)="closeMenu()">
+              {{ i18n.pick(i18n.strings.nav.giftCards) }}
             </a>
             <a routerLink="/chi-sono" class="ma-drawer__link" (click)="closeMenu()">
               {{ i18n.pick(i18n.strings.nav.about) }}

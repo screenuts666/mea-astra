@@ -15,6 +15,10 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/courses/courses.page').then((m) => m.CoursesPage),
   },
   {
+    path: 'buoni-regalo',
+    loadComponent: () => import('./pages/gift-cards/gift-cards.page').then((m) => m.GiftCardsPage),
+  },
+  {
     path: 'chi-sono',
     loadComponent: () => import('./pages/about/about.page').then((m) => m.AboutPage),
   },
@@ -64,6 +68,20 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./pages/admin/admin-courses/admin-courses.page').then(
             (m) => m.AdminCoursesPage,
+          ),
+      },
+      {
+        path: 'promo-regali',
+        loadComponent: () =>
+          import('./pages/admin/admin-promos-gifts/admin-promos-gifts.page').then(
+            (m) => m.AdminPromosGiftsPage,
+          ),
+      },
+      {
+        path: 'marketing-fiscale',
+        loadComponent: () =>
+          import('./pages/admin/admin-marketing-fiscal/admin-marketing-fiscal.page').then(
+            (m) => m.AdminMarketingFiscalPage,
           ),
       },
       {
