@@ -1,6 +1,12 @@
 import { CommonModule, DatePipe } from '@angular/common';
-import { Component, effect, inject } from '@angular/core';
+import { Component, effect, inject, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { AuthService } from '../../../core/services/auth.service';
+import {
+  DevSyncService,
+  SYNCABLE_COLLECTIONS,
+  SyncableCollection,
+} from '../../../core/services/dev-sync.service';
 import { I18nService } from '../../../core/services/i18n.service';
 import { SeoService } from '../../../core/services/seo.service';
 import { VersionService } from '../../../core/services/version.service';
@@ -8,7 +14,7 @@ import { VersionService } from '../../../core/services/version.service';
 @Component({
   selector: 'app-admin-system-page',
   standalone: true,
-  imports: [CommonModule, DatePipe],
+  imports: [CommonModule, DatePipe, FormsModule],
   template: `
     <section class="ma-sys">
       <div class="ma-sys__head">
@@ -75,7 +81,9 @@ import { VersionService } from '../../../core/services/version.service';
             </div>
             <div>
               <dt class="ma-mono">Service Worker PWA</dt>
-              <dd class="ma-mono">{{ versionService.swEnabled() ? 'ATTIVO' : 'DISATTIVO (serve/dev)' }}</dd>
+              <dd class="ma-mono">
+                {{ versionService.swEnabled() ? 'ATTIVO' : 'DISATTIVO (serve/dev)' }}
+              </dd>
             </div>
             <div>
               <dt class="ma-mono">Ultimo controllo</dt>
@@ -112,6 +120,126 @@ import { VersionService } from '../../../core/services/version.service';
           </div>
         </article>
       </div>
+
+      @if (versionService.envName === 'DEV' && auth.isSuperAdmin()) {
+        <article class="ma-sys__panel ma-clone-panel">
+          <div class="ma-clone-panel__head">
+            <div>
+              <span class="ma-pill ma-pill--dev">SOLO DEV · SUPER ADMIN</span>
+              <h2 class="ma-h3 ma-clone-panel__title">
+                Sincronizzazione DB: Clona PROD &rarr; DEV
+              </h2>
+            </div>
+            <div class="ma-clone-panel__presets">
+              <button type="button" class="ma-btn ma-btn--outline ma-btn--sm" (click)="selectAll()">
+                Seleziona tutte
+              </button>
+              <button
+                type="button"
+                class="ma-btn ma-btn--outline ma-btn--sm"
+                (click)="selectCatalogAndCourses()"
+              >
+                Solo Catalogo &amp; Corsi
+              </button>
+            </div>
+          </div>
+
+          <p class="ma-clone-banner">
+            Operazione unidirezionale sicura: legge in sola lettura da
+            <strong><code>(default)</code> (PROD)</strong> e scrive esclusivamente su
+            <strong><code>mea-astra-dev</code> (DEV)</strong> — mai il contrario. Il documento
+            <code>app_config/system</code> viene preservato per i log DEV.
+          </p>
+
+          <div class="ma-clone-collections">
+            @for (col of allCollections; track col) {
+              <label class="ma-check-chip">
+                <input
+                  type="checkbox"
+                  [checked]="isCollectionSelected(col)"
+                  [disabled]="devSync.syncing()"
+                  (change)="toggleCollection(col)"
+                />
+                <span class="ma-mono">{{ col }}</span>
+              </label>
+            }
+          </div>
+
+          <label class="ma-mirror-toggle">
+            <input
+              type="checkbox"
+              [(ngModel)]="mirrorDeleteExtraDevDocs"
+              [disabled]="devSync.syncing()"
+            />
+            <span>
+              <strong>Mirror esatto:</strong> rimuovi i documenti presenti solo in DEV (non
+              selezionato = upsert sicuro)
+            </span>
+          </label>
+
+          <div class="ma-clone-confirm-row">
+            <label class="ma-clone-confirm-field">
+              <span class="ma-mono">Digita CLONA DEV per abilitare l’operazione</span>
+              <input
+                type="text"
+                [(ngModel)]="confirmText"
+                placeholder="CLONA DEV"
+                class="ma-input-mono"
+                [disabled]="devSync.syncing()"
+              />
+            </label>
+            <button
+              type="button"
+              class="ma-btn"
+              [disabled]="!canRunClone()"
+              (click)="runCloneProdToDev()"
+            >
+              @if (devSync.syncing()) {
+                Clonazione in corso...
+              } @else {
+                Clona PROD &rarr; DEV
+              }
+            </button>
+          </div>
+
+          @if (devSync.syncing() || devSync.currentStep()) {
+            <p class="ma-mono ma-clone-step">{{ devSync.currentStep() }}</p>
+          }
+
+          @if (devSync.lastError(); as err) {
+            <p class="ma-clone-error" role="alert">{{ err }}</p>
+          }
+
+          @if (devSync.lastResult(); as res) {
+            @if (!res.error) {
+              <div class="ma-clone-report">
+                <p class="ma-mono">
+                  Completato ({{ res.completedAt | date: 'HH:mm:ss' }}):
+                  {{ res.totalCopied }} copiati · {{ res.totalDeleted }} rimossi
+                </p>
+                <table class="ma-clone-table">
+                  <thead>
+                    <tr>
+                      <th class="ma-mono">Collezione</th>
+                      <th class="ma-mono">Copiati</th>
+                      <th class="ma-mono">Rimossi</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    @for (r of res.reports; track r.collection) {
+                      <tr>
+                        <td class="ma-mono">{{ r.collection }}</td>
+                        <td class="ma-mono">{{ r.copied }}</td>
+                        <td class="ma-mono">{{ r.deleted }}</td>
+                      </tr>
+                    }
+                  </tbody>
+                </table>
+              </div>
+            }
+          }
+        </article>
+      }
     </section>
   `,
   styles: [
@@ -207,14 +335,146 @@ import { VersionService } from '../../../core/services/version.service';
         font-size: 0.92rem;
         color: var(--ma-muted);
       }
+
+      .ma-clone-panel {
+        margin-top: 1.25rem;
+        border: 2px solid #f59e0b;
+      }
+
+      .ma-clone-panel__head {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 1rem;
+        flex-wrap: wrap;
+        margin-bottom: 1rem;
+      }
+
+      .ma-clone-panel__title {
+        margin: 0.55rem 0 0;
+      }
+
+      .ma-clone-panel__presets {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+
+      .ma-clone-banner {
+        margin: 0 0 1.25rem;
+        padding: 0.85rem 1rem;
+        background: var(--ma-amber-bg);
+        color: #78350f;
+        border: 1px solid #f59e0b;
+        font-size: 0.94rem;
+        line-height: 1.5;
+      }
+
+      .ma-clone-collections {
+        display: grid;
+        gap: 0.55rem;
+        grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+        margin-bottom: 1.15rem;
+      }
+
+      .ma-check-chip {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.55rem 0.75rem;
+        border: 1px solid var(--ma-border);
+        background: var(--ma-gallery);
+        cursor: pointer;
+      }
+
+      .ma-mirror-toggle {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.6rem;
+        margin-bottom: 1.25rem;
+        font-size: 0.94rem;
+        cursor: pointer;
+
+        input {
+          margin-top: 0.2rem;
+        }
+      }
+
+      .ma-clone-confirm-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        gap: 0.85rem;
+      }
+
+      .ma-clone-confirm-field {
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+        flex: 1;
+        min-width: 220px;
+      }
+
+      .ma-input-mono {
+        padding: 0.8rem 0.9rem;
+        border: 1px solid var(--ma-black);
+        font-family: var(--ma-font-mono);
+        font-size: 0.9rem;
+        background: var(--ma-white);
+        color: var(--ma-black);
+      }
+
+      .ma-clone-step {
+        margin: 1rem 0 0;
+        color: var(--ma-muted);
+      }
+
+      .ma-clone-error {
+        margin: 1rem 0 0;
+        padding: 0.8rem 0.95rem;
+        background: var(--ma-danger-bg);
+        color: var(--ma-danger);
+        border: 1px solid var(--ma-danger);
+        font-size: 0.92rem;
+      }
+
+      .ma-clone-report {
+        margin-top: 1.15rem;
+        padding-top: 1rem;
+        border-top: 1px solid var(--ma-border);
+      }
+
+      .ma-clone-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 0.65rem;
+
+        th,
+        td {
+          text-align: left;
+          padding: 0.45rem 0.6rem;
+          border-bottom: 1px solid var(--ma-border);
+        }
+
+        th {
+          color: var(--ma-muted);
+        }
+      }
     `,
   ],
 })
 export class AdminSystemPage {
   readonly auth = inject(AuthService);
   readonly versionService = inject(VersionService);
+  readonly devSync = inject(DevSyncService);
   readonly i18n = inject(I18nService);
   private readonly seo = inject(SeoService);
+
+  readonly allCollections = SYNCABLE_COLLECTIONS;
+  readonly selectedCollections = signal<Set<SyncableCollection>>(new Set(SYNCABLE_COLLECTIONS));
+
+  mirrorDeleteExtraDevDocs = false;
+  confirmText = '';
 
   constructor() {
     effect(() => {
@@ -226,5 +486,46 @@ export class AdminSystemPage {
         noIndex: true,
       });
     });
+  }
+
+  isCollectionSelected(col: SyncableCollection): boolean {
+    return this.selectedCollections().has(col);
+  }
+
+  toggleCollection(col: SyncableCollection): void {
+    const next = new Set(this.selectedCollections());
+    if (next.has(col)) {
+      next.delete(col);
+    } else {
+      next.add(col);
+    }
+    this.selectedCollections.set(next);
+  }
+
+  selectAll(): void {
+    this.selectedCollections.set(new Set(SYNCABLE_COLLECTIONS));
+  }
+
+  selectCatalogAndCourses(): void {
+    this.selectedCollections.set(new Set(['categories', 'products', 'courses', 'course_slots', 'promos']));
+  }
+
+  canRunClone(): boolean {
+    return (
+      !this.devSync.syncing() &&
+      this.selectedCollections().size > 0 &&
+      this.confirmText.trim() === 'CLONA DEV'
+    );
+  }
+
+  async runCloneProdToDev(): Promise<void> {
+    if (!this.canRunClone()) {
+      return;
+    }
+    await this.devSync.cloneProdToDev({
+      collections: Array.from(this.selectedCollections()),
+      mirrorDeleteExtraDevDocs: this.mirrorDeleteExtraDevDocs,
+    });
+    this.confirmText = '';
   }
 }

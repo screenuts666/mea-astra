@@ -198,6 +198,7 @@ Le seguenti collezioni vivono in forma isolata sia su `(default)` (PROD) che su 
 - [x] Form **iscrizione Mailing List standalone** nel Footer / Home.
 - [x] SEO base (meta/OG dinamici IT/EN, `robots.txt`, `sitemap.xml`, JSON-LD `LocalBusiness`).
 - [x] Setup PWA (`@angular/pwa`) + sistema **Versionamento & Auto-Update** (`version.json` + Firestore + `SwUpdate`) + sezione tecnica **Super Admin** nel Backoffice (versione, ambiente, DB attivo, log Milestone).
+- [x] Utility Super Admin **DEV-only `Clona PROD → DEV`** (`v0.1.1`) in `/admin/sistema`: lettura da `(default)` PROD verso `mea-astra-dev` DEV con scelta collezioni, opzione mirror sicuro e conferma esplicita.
 
 ### Milestone 2 (`v0.2.0`) — Backoffice Catalogo Prodotti, Photo Studio AI & Carrello
 - [ ] Backoffice mobile-first: CRUD categorie/sottocategorie e prodotti con campi tecnici ceramica, gestione stock e stato `Pezzo unico – Venduto` / `Su ordinazione`.

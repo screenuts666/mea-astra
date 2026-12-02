@@ -33,4 +33,15 @@ export class FirebaseService {
     const clean = relativePath.replace(/^\/+/, '');
     return `${environment.storagePrefix}/${clean}`;
   }
+
+  /**
+   * Returns a handle to the `(default)` PROD Firestore database strictly for DEV-only
+   * Super Admin `PROD -> DEV` cloning. Throws if invoked outside DEV.
+   */
+  getProdFirestoreForDevClone(): Firestore {
+    if (environment.envName !== 'DEV' || environment.firestoreDatabaseId !== 'mea-astra-dev') {
+      throw new Error('getProdFirestoreForDevClone is only permitted in the DEV environment.');
+    }
+    return getFirestore(this.app);
+  }
 }
