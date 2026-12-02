@@ -1,5 +1,6 @@
 import { CommonModule } from '@angular/common';
-import { Component, effect, inject } from '@angular/core';
+import { Component, effect, inject, signal } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 import { IonContent } from '@ionic/angular';
 import { COURSES_SEED, CourseSeedItem } from '../../core/data/catalog-seed.data';
 import { I18nService } from '../../core/services/i18n.service';
@@ -44,7 +45,10 @@ import { UpdateBannerComponent } from '../../shared/components/update-banner.com
           <div class="ma-container">
             <div class="ma-courses-grid">
               @for (course of courses; track course.id) {
-                <article class="ma-course-card">
+                <article
+                  class="ma-course-card"
+                  [class.is-highlighted]="selectedSlug() === course.slug"
+                >
                   <div class="ma-course-card__head">
                     <span class="ma-pill ma-pill--stone">{{ i18n.pick(course.badge) }}</span>
                     <span class="ma-mono">{{ i18n.pick(course.duration) }}</span>
@@ -154,6 +158,12 @@ import { UpdateBannerComponent } from '../../shared/components/update-banner.com
         background: var(--ma-white);
         border: 1px solid var(--ma-border-strong);
         padding: 1.5rem;
+        transition: box-shadow 200ms ease, background-color 200ms ease;
+
+        &.is-highlighted {
+          box-shadow: 0 0 0 2px var(--ma-black);
+          background: #fafaf7;
+        }
       }
 
       .ma-course-card__head {
@@ -241,10 +251,16 @@ import { UpdateBannerComponent } from '../../shared/components/update-banner.com
 export class CoursesPage {
   readonly i18n = inject(I18nService);
   private readonly seo = inject(SeoService);
+  private readonly route = inject(ActivatedRoute);
 
   readonly courses = COURSES_SEED;
+  readonly selectedSlug = signal<string | null>(null);
 
   constructor() {
+    this.route.queryParamMap.subscribe((params) => {
+      this.selectedSlug.set(params.get('corso'));
+    });
+
     effect(() => {
       const lang = this.i18n.lang();
       this.seo.updatePage({

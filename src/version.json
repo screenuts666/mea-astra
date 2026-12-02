@@ -1,7 +1,7 @@
 {
-  "version": "0.1.2",
+  "version": "0.1.3",
   "milestone": "M1",
   "buildDate": "2026-12-02",
   "forceRefresh": false,
-  "notes": "Corrette foto prodotti 1:1 da mea-astra.com, prezzi uniformati su tutte le schede e sostituito Torpignattara con Roma in Homepage"
+  "notes": "Fix layout corsi in Homepage (2 colonne ordinate e cliccabili verso /corsi con evidenziazione)"
 }

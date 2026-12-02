@@ -105,11 +105,21 @@ import { UpdateBannerComponent } from '../../shared/components/update-banner.com
 
               <div class="ma-course-strip">
                 @for (course of courses; track course.id) {
-                  <div class="ma-course-strip__item">
-                    <span class="ma-mono">{{ i18n.pick(course.badge) }}</span>
-                    <strong>{{ i18n.pick(course.title) }}</strong>
-                    <span class="ma-mono">{{ i18n.pick(course.duration) }} · {{ course.priceEur }} €</span>
-                  </div>
+                  <a
+                    routerLink="/corsi"
+                    [queryParams]="{ corso: course.slug }"
+                    class="ma-course-strip__item"
+                  >
+                    <div class="ma-course-strip__left">
+                      <span class="ma-mono ma-course-strip__badge">{{ i18n.pick(course.badge) }}</span>
+                      <strong class="ma-course-strip__title">{{ i18n.pick(course.title) }}</strong>
+                    </div>
+                    <div class="ma-course-strip__right">
+                      <span class="ma-course-strip__price">{{ course.priceEur }} €</span>
+                      <span class="ma-mono ma-course-strip__meta">{{ i18n.pick(course.duration) }}</span>
+                    </div>
+                    <span class="ma-course-strip__arrow" aria-hidden="true">&rarr;</span>
+                  </a>
                 }
               </div>
 
@@ -235,18 +245,68 @@ import { UpdateBannerComponent } from '../../shared/components/update-banner.com
       }
 
       .ma-course-strip__item {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: space-between;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto auto;
         align-items: center;
-        gap: 0.5rem;
-        padding: 0.95rem 1.1rem;
+        gap: 0.75rem 1.15rem;
+        padding: 1rem 1.15rem;
         border: 1px solid var(--ma-border-strong);
         background: var(--ma-gallery);
+        color: var(--ma-black);
+        cursor: pointer;
+        transition: background-color 180ms ease, transform 180ms ease;
 
-        strong {
-          font-weight: 600;
+        &:hover {
+          background: var(--ma-white);
+
+          .ma-course-strip__arrow {
+            transform: translateX(3px);
+          }
         }
+      }
+
+      .ma-course-strip__left {
+        display: flex;
+        flex-direction: column;
+        gap: 0.2rem;
+        min-width: 0;
+      }
+
+      .ma-course-strip__badge {
+        font-size: 0.68rem;
+        color: var(--ma-muted);
+      }
+
+      .ma-course-strip__title {
+        font-weight: 600;
+        font-size: 1.02rem;
+        line-height: 1.25;
+      }
+
+      .ma-course-strip__right {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 0.2rem;
+        text-align: right;
+        white-space: nowrap;
+      }
+
+      .ma-course-strip__price {
+        font-weight: 600;
+        font-size: 1.05rem;
+        line-height: 1.2;
+      }
+
+      .ma-course-strip__meta {
+        font-size: 0.68rem;
+        color: var(--ma-muted);
+      }
+
+      .ma-course-strip__arrow {
+        font-family: var(--ma-font-mono);
+        font-size: 0.95rem;
+        transition: transform 180ms ease;
       }
 
       .ma-inclusive__inner {
