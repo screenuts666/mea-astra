@@ -49,7 +49,7 @@ export const PROJECT_MILESTONES: readonly MilestoneEntry[] = [
   {
     code: 'M3',
     version: '0.3.0',
-    status: 'planned',
+    status: 'completed',
     titleIt: 'Calendario Corsi Airbnb-Style, Ritiro Pezzi & Sync Calendari',
     titleEn: 'Airbnb-Style Course Calendar, Piece Pickup & Calendar Sync',
     summaryIt:

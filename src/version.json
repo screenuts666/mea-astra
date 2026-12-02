@@ -1,7 +1,7 @@
 {
-  "version": "0.2.1",
-  "milestone": "M2",
+  "version": "0.3.0",
+  "milestone": "M3",
   "buildDate": "2026-12-02",
-  "forceRefresh": true,
-  "notes": "Fix corrispondenza foto/etichette prodotti 1:1, foto reale Chi sono, card quadrate senza tagli e auto-refresh cache PWA"
+  "forceRefresh": false,
+  "notes": "Milestone 3: Calendario Corsi Airbnb-Style, Prenotazioni live, Pacchetto 4 lezioni, Stato Pronto per il ritiro, Resend & iCal Cloud Functions v2"
 }

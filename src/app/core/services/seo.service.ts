@@ -4,6 +4,7 @@ import { Meta, Title } from '@angular/platform-browser';
 import { environment } from '../../../environments/environment';
 import { AppLang } from '../i18n/translations';
 import { ProductDoc } from '../models/catalog.models';
+import { CourseDoc } from '../models/courses.models';
 
 export interface SeoPageConfig {
   readonly title: string;
@@ -149,5 +150,49 @@ export class SeoService {
     };
 
     script.textContent = JSON.stringify(payload);
+  }
+
+  /**
+   * Injects or clears Schema.org `Course` JSON-LD list on the Courses page.
+   */
+  upsertCoursesJsonLd(courses: readonly CourseDoc[], lang: AppLang): void {
+    const scriptId = 'ma-jsonld-courses';
+    const existing = this.document.getElementById(scriptId);
+    if (courses.length === 0) {
+      existing?.remove();
+      return;
+    }
+
+    let script = existing as HTMLScriptElement | null;
+    if (!script) {
+      script = this.document.createElement('script');
+      script.id = scriptId;
+      script.type = 'application/ld+json';
+      this.document.head.appendChild(script);
+    }
+
+    const graph = courses
+      .filter((c) => c.active)
+      .map((c) => ({
+        '@type': 'Course',
+        name: lang === 'en' ? c.title.en : c.title.it,
+        description: lang === 'en' ? c.description.en : c.description.it,
+        provider: {
+          '@type': 'Organization',
+          name: 'MEA ASTRA',
+          sameAs: 'https://www.mea-astra.com',
+        },
+        offers: {
+          '@type': 'Offer',
+          category: 'Pottery Workshop',
+          priceCurrency: 'EUR',
+          price: c.priceEur,
+        },
+      }));
+
+    script.textContent = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@graph': graph,
+    });
   }
 }

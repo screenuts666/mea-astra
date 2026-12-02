@@ -66,10 +66,12 @@ import { UpdateBannerComponent } from '../../../shared/components/update-banner.
           <a routerLink="/admin/ordini" routerLinkActive="is-active" class="ma-admin-nav__tab">
             {{ i18n.pick(i18n.strings.admin.orders) }}
           </a>
+          <a routerLink="/admin/corsi" routerLinkActive="is-active" class="ma-admin-nav__tab">
+            {{ i18n.pick(i18n.strings.admin.courses) }}
+          </a>
           <a routerLink="/admin/sistema" routerLinkActive="is-active" class="ma-admin-nav__tab">
             {{ i18n.pick(i18n.strings.admin.system) }}
           </a>
-          <span class="ma-admin-nav__soon ma-mono">Calendario Corsi (M3)</span>
           <span class="ma-admin-nav__soon ma-mono">Promo · Gift Card · Fiscale (M4)</span>
         </nav>
       </header>

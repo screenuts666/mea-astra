@@ -209,11 +209,11 @@ Le seguenti collezioni vivono in forma isolata sia su `(default)` (PROD) che su 
 - [x] **Seed 1-click DB & Storage** + **Gestione Ordini Backoffice** con reply WhatsApp one-tap.
 
 ### Milestone 3 (`v0.3.0`) — Calendario Corsi Airbnb-Style, Prenotazioni, Ritiro Pezzi & Sync Calendari
-- [ ] Backoffice Catalogo Corsi dinamico (durate, prezzi, lingue IT/EN, flag aperitivo/allergie, lezioni incluse).
-- [ ] **Calendario Backoffice Airbnb-Style** (mobile-first): apertura/chiusura giorni, slot orari, capienza massima, blocco slot, assegnazione manuale delle 3 date successive per *Pacchetto 4 lezioni*.
-- [ ] Front Office Prenotazione Corsi: vista slot disponibili live, campo allergie/intolleranze (se aperitivo), checkbox opt-in Mailing List, JSON-LD `Course`.
-- [ ] **Workflow Allievi — Stato `Pronto per il ritiro`**: tracciamento avanzamento ceramica (`In lavorazione` → `In cottura` → `Pronto per il ritiro` → `Ritirato`) con invio notifica one-tap Email/WhatsApp.
-- [ ] **Cloud Functions v2**:
+- [x] Backoffice Catalogo Corsi dinamico (durate, prezzi, lingue IT/EN, flag aperitivo/allergie, lezioni incluse).
+- [x] **Calendario Backoffice Airbnb-Style** (mobile-first): apertura/chiusura giorni, slot orari, capienza massima, blocco slot, assegnazione manuale delle 3 date successive per *Pacchetto 4 lezioni*.
+- [x] Front Office Prenotazione Corsi: vista slot disponibili live, campo allergie/intolleranze (se aperitivo), checkbox opt-in Mailing List, JSON-LD `Course`.
+- [x] **Workflow Allievi — Stato `Pronto per il ritiro`**: tracciamento avanzamento ceramica (`In lavorazione` → `In cottura` → `Pronto per il ritiro` → `Ritirato`) con invio notifica one-tap Email/WhatsApp.
+- [x] **Cloud Functions v2**:
   * Invio email transazionali via **Resend** (conferma cliente + multi-destinatario admin configurabile da Backoffice).
   * Generazione **allegato `.ics`** nelle email + **Feed iCal privato tokenizzato** per sincronizzazione **Apple Calendar** e **Google Calendar**.
   * Generazione smart link **`wa.me`** precompilati (lato cliente al checkout e one-tap lato Backoffice).

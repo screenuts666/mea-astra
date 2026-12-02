@@ -60,6 +60,13 @@ export const routes: Routes = [
           ),
       },
       {
+        path: 'corsi',
+        loadComponent: () =>
+          import('./pages/admin/admin-courses/admin-courses.page').then(
+            (m) => m.AdminCoursesPage,
+          ),
+      },
+      {
         path: 'sistema',
         loadComponent: () =>
           import('./pages/admin/admin-system/admin-system.page').then((m) => m.AdminSystemPage),

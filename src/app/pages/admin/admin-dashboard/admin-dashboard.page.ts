@@ -70,13 +70,14 @@ import { VersionService } from '../../../core/services/version.service';
           </div>
         </article>
 
-        <article class="ma-card">
-          <span class="ma-pill">PIANIFICATO · M3</span>
+        <article class="ma-card ma-card--active">
+          <span class="ma-pill ma-pill--stone">ATTIVO · M3</span>
           <h2 class="ma-h3">Calendario Corsi Airbnb-Style &amp; Ritiro Pezzi</h2>
           <p class="ma-body">
             Gestione slot, pacchetti 4 lezioni, stato “Pronto per il ritiro”, email Resend con .ics
             e sync Apple/Google Calendar.
           </p>
+          <a routerLink="/admin/corsi" class="ma-btn ma-btn--sm">Apri Corsi &amp; Calendario</a>
         </article>
 
         <article class="ma-card">

@@ -14,6 +14,18 @@
   "storage": {
     "rules": "storage.rules"
   },
+  "functions": [
+    {
+      "source": "functions",
+      "codebase": "default",
+      "ignore": [
+        "node_modules",
+        ".git",
+        "firebase-debug.log",
+        "firebase-debug.*.log"
+      ]
+    }
+  ],
   "hosting": [
     {
       "target": "prod",
@@ -40,6 +52,27 @@
         }
       ],
       "rewrites": [
+        {
+          "source": "/api/ical",
+          "function": {
+            "functionId": "icalFeed",
+            "region": "europe-west8"
+          }
+        },
+        {
+          "source": "/api/notify-booking",
+          "function": {
+            "functionId": "notifyBooking",
+            "region": "europe-west8"
+          }
+        },
+        {
+          "source": "/api/notify-pickup",
+          "function": {
+            "functionId": "notifyPiecePickup",
+            "region": "europe-west8"
+          }
+        },
         {
           "source": "**",
           "destination": "/index.html"
@@ -71,6 +104,27 @@
         }
       ],
       "rewrites": [
+        {
+          "source": "/api/ical",
+          "function": {
+            "functionId": "icalFeed",
+            "region": "europe-west8"
+          }
+        },
+        {
+          "source": "/api/notify-booking",
+          "function": {
+            "functionId": "notifyBooking",
+            "region": "europe-west8"
+          }
+        },
+        {
+          "source": "/api/notify-pickup",
+          "function": {
+            "functionId": "notifyPiecePickup",
+            "region": "europe-west8"
+          }
+        },
         {
           "source": "**",
           "destination": "/index.html"

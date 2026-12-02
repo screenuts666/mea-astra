@@ -36,7 +36,7 @@ service cloud.firestore {
       allow write: if isSuperAdmin();
     }
 
-    // Other admin configuration documents
+    // Other admin configuration documents (notifications, ical token, etc.)
     match /app_config/{docId} {
       allow read, write: if isAdmin();
     }
@@ -63,6 +63,7 @@ service cloud.firestore {
       );
     }
 
+    // Courses & Airbnb-style Calendar Slots
     match /courses/{courseId} {
       allow read: if true;
       allow write: if isAdmin();
@@ -70,7 +71,14 @@ service cloud.firestore {
 
     match /course_slots/{slotId} {
       allow read: if true;
-      allow write: if isAdmin();
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin() || (
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['bookedCount', 'updatedAt'])
+        && resource.data.status == 'open'
+        && request.resource.data.bookedCount is int
+        && request.resource.data.bookedCount > resource.data.bookedCount
+        && request.resource.data.bookedCount <= resource.data.maxCapacity
+      );
     }
 
     match /promos/{promoId} {
@@ -130,8 +138,40 @@ service cloud.firestore {
       allow read, update, delete: if isAdmin();
     }
 
+    // Course Bookings: validated public booking creation, admin-only read/update/delete
     match /bookings/{bookingId} {
-      allow read, write: if isAdmin();
+      allow create: if request.resource.data.keys().hasAll([
+          'bookingCode',
+          'courseId',
+          'slotId',
+          'dateIso',
+          'startTime',
+          'endTime',
+          'seats',
+          'totalEur',
+          'paymentStatus',
+          'bookingStatus',
+          'pieceStatus',
+          'customer',
+          'createdAt'
+        ])
+        && request.resource.data.bookingCode is string
+        && request.resource.data.courseId is string
+        && request.resource.data.slotId is string
+        && request.resource.data.dateIso is string
+        && request.resource.data.seats is int
+        && request.resource.data.seats >= 1
+        && request.resource.data.totalEur is number
+        && request.resource.data.totalEur > 0
+        && request.resource.data.paymentStatus == 'pending'
+        && request.resource.data.bookingStatus == 'pending'
+        && request.resource.data.pieceStatus == 'working'
+        && request.resource.data.customer is map
+        && request.resource.data.customer.fullName is string
+        && request.resource.data.customer.fullName.size() >= 2
+        && isValidEmail(request.resource.data.customer.email);
+
+      allow read, update, delete: if isAdmin();
     }
 
     match /gift_cards/{giftCardId} {

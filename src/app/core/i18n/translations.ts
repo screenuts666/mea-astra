@@ -94,12 +94,40 @@ export const TRANSLATIONS = {
       en: 'At our studio in Via Giuseppe Cei 23, Torpignattara — Rome. All clay, glazes, and kiln firings are included.',
     },
     materialsIncluded: { it: 'Materiali e cotture inclusi', en: 'Materials & firings included' },
-    bookNow: { it: 'Richiedi prenotazione', en: 'Request booking' },
+    bookNow: { it: 'Scegli data e prenota', en: 'Choose date & book' },
     bookWhatsapp: { it: 'Prenota via WhatsApp', en: 'Book via WhatsApp' },
     bookEmail: { it: 'Richiedi via Email', en: 'Inquire via Email' },
+    slotsAvailableLabel: { it: 'date disponibili', en: 'dates available' },
+    noSlotsYet: {
+      it: 'Nessuna data aperta in calendario al momento per questo corso: scrivici su WhatsApp o Email per concordare una sessione.',
+      en: 'No open dates in calendar right now for this course: message us via WhatsApp or Email to schedule a session.',
+    },
+    selectDateTitle: { it: '1. Seleziona una data disponibile', en: '1. Select an available date' },
+    seatsLeft: { it: 'posti liberi', en: 'seats left' },
+    seatsLabel: { it: 'Numero partecipanti', en: 'Number of participants' },
+    allergiesPlaceholder: {
+      it: 'Allergie o intolleranze alimentari per l’aperitivo (opzionale)',
+      en: 'Food allergies or intolerances for the aperitivo (optional)',
+    },
+    packFourNote: {
+      it: 'Pacchetto 4 lezioni: prenoti ora la 1ª data e concorderai le 3 date successive direttamente in studio con Barbara.',
+      en: '4-Session Pack: you book your 1st date now and arrange the remaining 3 sessions directly with Barbara at the studio.',
+    },
+    confirmBookingBtn: { it: 'Conferma richiesta prenotazione', en: 'Confirm booking request' },
+    bookingSubmitting: { it: 'Prenotazione in corso...', en: 'Booking...' },
+    bookingConfirmedTitle: { it: 'Prenotazione registrata!', en: 'Booking registered!' },
+    bookingConfirmedBody: {
+      it: 'Il tuo posto è stato riservato. Aggiungi subito la data al tuo calendario o invia il riepilogo su WhatsApp allo studio.',
+      en: 'Your spot is reserved. Add the date to your calendar or send the summary on WhatsApp to the studio.',
+    },
+    downloadIcs: { it: 'Aggiungi a Apple / Google Calendar (.ics)', en: 'Add to Apple / Google Calendar (.ics)' },
+    errSlotFull: {
+      it: 'Spiacenti, questo orario si è appena riempito. Scegli un’altra data disponibile.',
+      en: 'Sorry, this slot just filled up. Please pick another available date.',
+    },
     allergyNote: {
-      it: 'L’aperitivo è servito durante la lezione: in caso di allergie o intolleranze segnalalo al momento della richiesta.',
-      en: 'Aperitivo is served during the session: please let us know of any allergies or intolerances when booking.',
+      it: 'L’aperitivo è servito durante la lezione: in caso di allergie o intolleranze segnalalo nel modulo di prenotazione.',
+      en: 'Aperitivo is served during the session: please let us know of any allergies or intolerances in the booking form.',
     },
     stepsTitle: { it: 'Creare con le mani', en: 'Creating with your hands' },
     step1Title: { it: '01 · Conoscere il materiale', en: '01 · Meet the clay' },
@@ -116,10 +144,6 @@ export const TRANSLATIONS = {
     step3Body: {
       it: 'Rifinitura, smaltatura e doppia cottura in forno fino al ritiro del tuo pezzo finito.',
       en: 'Finishing, glazing, and double kiln firing until your finished piece is ready for pickup.',
-    },
-    m3CalendarNote: {
-      it: 'Il calendario interattivo con slot live in tempo reale e stato “Pronto per il ritiro” sarà attivo in Milestone 3.',
-      en: 'Interactive live slot calendar and “Ready for pickup” piece tracking will launch in Milestone 3.',
     },
   },
   about: {
@@ -229,6 +253,7 @@ export const TRANSLATIONS = {
     dashboard: { it: 'Panoramica', en: 'Dashboard' },
     catalog: { it: 'Catalogo & Photo Studio', en: 'Catalog & Photo Studio' },
     orders: { it: 'Ordini', en: 'Orders' },
+    courses: { it: 'Corsi & Calendario', en: 'Courses & Calendar' },
     system: { it: 'Sistema & Versioni', en: 'System & Versions' },
     logout: { it: 'Esci', en: 'Sign out' },
     checkUpdates: { it: 'Verifica Aggiornamenti', en: 'Check for Updates' },
