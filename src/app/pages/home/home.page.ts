@@ -352,20 +352,7 @@ import { RevealOnScrollDirective } from '../../shared/directives/reveal-on-scrol
           </div>
         </section>
 
-        <!-- BAND 8: BUONI REGALO & SPAZIO SICURO E INCLUSIVO -->
-        <section class="ma-section ma-gift-cta-band">
-          <div class="ma-container ma-gift-cta__inner" appReveal>
-            <div>
-              <p class="ma-eyebrow">{{ i18n.pick(i18n.strings.giftCards.eyebrow) }}</p>
-              <h2 class="ma-h2">{{ i18n.pick(i18n.strings.home.giftCardTitle) }}</h2>
-              <p class="ma-lead">{{ i18n.pick(i18n.strings.home.giftCardSubtitle) }}</p>
-            </div>
-            <a routerLink="/buoni-regalo" class="ma-btn">
-              {{ i18n.pick(i18n.strings.nav.giftCards) }}
-            </a>
-          </div>
-        </section>
-
+        <!-- BAND 8: SPAZIO SICURO E INCLUSIVO -->
         <section class="ma-section ma-section--dark ma-inclusive">
           <div class="ma-container ma-inclusive__inner" appReveal revealVariant="fade">
             <p class="ma-eyebrow">MEA ASTRA · ROMA</p>
@@ -732,6 +719,10 @@ import { RevealOnScrollDirective } from '../../shared/directives/reveal-on-scrol
       .ma-promo__poster {
         aspect-ratio: 4 / 3;
         border: 1px solid var(--ma-black);
+
+        img {
+          object-position: center 20%;
+        }
       }
 
       .ma-promo__top-pills {
@@ -914,15 +905,7 @@ import { RevealOnScrollDirective } from '../../shared/directives/reveal-on-scrol
         transition: transform 180ms ease;
       }
 
-      /* GIFT CARDS + INCLUSIVE */
-      .ma-gift-cta__inner {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        align-items: center;
-        gap: 1.5rem 2.5rem;
-      }
-
+      /* INCLUSIVE */
       .ma-inclusive__inner {
         text-align: center;
         max-width: 780px;

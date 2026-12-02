@@ -1,7 +1,7 @@
 {
-  "version": "0.4.1",
+  "version": "0.4.2",
   "milestone": "M4",
   "buildDate": "2026-12-02",
   "forceRefresh": true,
-  "notes": "v0.4.1: Home lookbook editoriale fedele a mea-astra.com, animazioni scroll-reveal reali su tutto il sito, tipografia bottoni ampliata"
+  "notes": "v0.4.2: Rimossa duplicazione foto/testo tra fallback promo, corsi e buoni regalo in Home"
 }

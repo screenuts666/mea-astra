@@ -19,18 +19,18 @@ import { PhotoStudioService } from './photo-studio.service';
 
 const DEFAULT_FALLBACK_PROMO: PromoDoc = {
   id: 'default-fallback',
-  badge: { it: 'ESPERIENZA IN STUDIO', en: 'STUDIO EXPERIENCE' },
+  badge: { it: 'BUONI REGALO & SU MISURA', en: 'GIFT CARDS & BESPOKE' },
   title: {
-    it: 'Regala o vivi una sessione di ceramica a Roma',
-    en: 'Gift or experience a pottery session in Rome',
+    it: 'Regala la materia o richiedi un pezzo su misura',
+    en: 'Gift ceramic art or request a bespoke piece',
   },
   subtitle: {
-    it: 'Lezioni singole, pacchetti creativi e serate di coppia con aperitivo in Via Giuseppe Cei 23. Materiali e cotture sempre inclusi.',
-    en: 'Single sessions, 4-session packs and couple workshops with aperitivo at Via Giuseppe Cei 23. All materials and kiln firings included.',
+    it: 'Buoni regalo personalizzabili per esperienze in studio o ceramiche artigianali, e commissioni realizzate a mano in atelier.',
+    en: 'Custom gift cards for studio workshops or handcrafted ceramics, plus bespoke commissions made by hand in our Rome studio.',
   },
-  ctaLabel: { it: 'Scopri i corsi o richiedi info', en: 'Explore courses or inquire' },
-  ctaRoute: '/corsi',
-  imageUrl: 'assets/images/corsi-ceramica-roma-studio.jpg',
+  ctaLabel: { it: 'Configura un buono regalo', en: 'Create a gift card' },
+  ctaRoute: '/buoni-regalo',
+  imageUrl: 'assets/images/barbara-muratori-atelier.png',
   startDateIso: '2024-01-01',
   endDateIso: '2030-12-31',
   showCountdown: false,
