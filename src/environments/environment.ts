@@ -3,8 +3,8 @@ import type { AppEnvironment } from './environment.model';
 export const environment: AppEnvironment = {
   production: false,
   envName: 'DEV',
-  appVersion: '0.1.3',
-  milestone: 'M1',
+  appVersion: '0.2.0',
+  milestone: 'M2',
   region: 'europe-west8',
   siteUrl: 'https://mea-astra-dev.web.app',
   firestoreDatabaseId: 'mea-astra-dev',

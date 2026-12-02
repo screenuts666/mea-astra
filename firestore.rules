@@ -24,7 +24,7 @@ service cloud.firestore {
         && val.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$');
     }
 
-    // Public configuration (versioning, non-sensitive store settings)
+    // Public configuration (versioning, shipping rates, newsletter default opt-in)
     match /app_config/public {
       allow read: if true;
       allow write: if isAdmin();
@@ -41,7 +41,7 @@ service cloud.firestore {
       allow read, write: if isAdmin();
     }
 
-    // Catalog & storefront collections (public read, admin write)
+    // Categories & Products
     match /categories/{categoryId} {
       allow read: if true;
       allow write: if isAdmin();
@@ -49,7 +49,18 @@ service cloud.firestore {
 
     match /products/{productId} {
       allow read: if true;
-      allow write: if isAdmin();
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin() || (
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['stock', 'status', 'updatedAt'])
+        && resource.data.status in ['available', 'unique_available']
+        && request.resource.data.stock is int
+        && request.resource.data.stock >= 0
+        && request.resource.data.stock < resource.data.stock
+        && (
+          (request.resource.data.stock == 0 && request.resource.data.status == 'sold')
+          || (request.resource.data.stock > 0 && request.resource.data.status == resource.data.status)
+        )
+      );
     }
 
     match /courses/{courseId} {
@@ -87,9 +98,36 @@ service cloud.firestore {
       allow read, update, delete: if isAdmin();
     }
 
-    // Transactional records (M2/M3/M4): locked to Admin until public order/booking rules in M2/M3
+    // Orders: validated public Order Request creation, admin-only read/update/delete
     match /orders/{orderId} {
-      allow read, write: if isAdmin();
+      allow create: if request.resource.data.keys().hasAll([
+          'orderNumber',
+          'items',
+          'subtotalEur',
+          'shippingEur',
+          'totalEur',
+          'deliveryMethod',
+          'paymentMethod',
+          'paymentStatus',
+          'orderStatus',
+          'customer',
+          'createdAt'
+        ])
+        && request.resource.data.orderNumber is string
+        && request.resource.data.items is list
+        && request.resource.data.items.size() >= 1
+        && request.resource.data.totalEur is number
+        && request.resource.data.totalEur > 0
+        && request.resource.data.deliveryMethod in ['pickup_roma', 'shipping_it', 'shipping_eu']
+        && request.resource.data.paymentMethod in ['in_studio', 'bank_transfer', 'satispay']
+        && request.resource.data.paymentStatus == 'pending'
+        && request.resource.data.orderStatus == 'new'
+        && request.resource.data.customer is map
+        && request.resource.data.customer.fullName is string
+        && request.resource.data.customer.fullName.size() >= 2
+        && isValidEmail(request.resource.data.customer.email);
+
+      allow read, update, delete: if isAdmin();
     }
 
     match /bookings/{bookingId} {

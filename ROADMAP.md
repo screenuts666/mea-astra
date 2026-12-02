@@ -201,11 +201,12 @@ Le seguenti collezioni vivono in forma isolata sia su `(default)` (PROD) che su 
 - [x] Utility Super Admin **DEV-only `Clona PROD → DEV`** (`v0.1.1`) in `/admin/sistema`: lettura da `(default)` PROD verso `mea-astra-dev` DEV con scelta collezioni, opzione mirror sicuro e conferma esplicita.
 
 ### Milestone 2 (`v0.2.0`) — Backoffice Catalogo Prodotti, Photo Studio AI & Carrello
-- [ ] Backoffice mobile-first: CRUD categorie/sottocategorie e prodotti con campi tecnici ceramica, gestione stock e stato `Pezzo unico – Venduto` / `Su ordinazione`.
-- [ ] **Photo Studio integrato**: rimozione sfondo client-side (`@imgly/background-removal` WASM/ONNX) + Auto White Balance & Esposizione su Canvas + preset sfondi brand (`#F3F3F3`, `#FFFFFF`, `#D5D5C3`, custom) + slider Prima/Dopo + export WebP.
-- [ ] Validazione SEO immagini in upload (filename semantico, `alt` IT/EN, `title`) e salvataggio isolato su Firebase Storage (`dev/` o `prod/`).
-- [ ] Front Office Catalogo & Schede Prodotto: filtri categoria/disponibilità, archivio SEO per pezzi venduti, JSON-LD `Product`.
-- [ ] **Carrello "Richiesta d'ordine"**: scelta Ritiro gratuito in studio Roma o Spedizione IT/UE (tariffe da Backoffice), checkbox opt-in Mailing List (default configurabile), blocco atomico stock/pezzo unico via transazione Firestore.
+- [x] Backoffice mobile-first: CRUD categorie/sottocategorie e prodotti con campi tecnici ceramica, gestione stock e stato `Pezzo unico – Venduto` / `Su ordinazione`.
+- [x] **Photo Studio integrato**: rimozione sfondo client-side (`@imgly/background-removal` WASM/ONNX) + Auto White Balance & Esposizione su Canvas + preset sfondi brand (`#F3F3F3`, `#FFFFFF`, `#D5D5C3`, custom) + slider Prima/Dopo + export WebP.
+- [x] Validazione SEO immagini in upload (filename semantico, `alt` IT/EN, `title`) e salvataggio isolato su Firebase Storage (`dev/` o `prod/`).
+- [x] Front Office Catalogo & Schede Prodotto: filtri categoria/disponibilità, archivio SEO per pezzi venduti, JSON-LD `Product`.
+- [x] **Carrello "Richiesta d'ordine"**: scelta Ritiro gratuito in studio Roma o Spedizione IT/UE (tariffe da Backoffice), checkbox opt-in Mailing List (default configurabile), blocco atomico stock/pezzo unico via transazione Firestore.
+- [x] **Seed 1-click DB & Storage** + **Gestione Ordini Backoffice** con reply WhatsApp one-tap.
 
 ### Milestone 3 (`v0.3.0`) — Calendario Corsi Airbnb-Style, Prenotazioni, Ritiro Pezzi & Sync Calendari
 - [ ] Backoffice Catalogo Corsi dinamico (durate, prezzi, lingue IT/EN, flag aperitivo/allergie, lezioni incluse).

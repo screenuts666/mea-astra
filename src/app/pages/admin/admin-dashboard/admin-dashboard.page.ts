@@ -57,13 +57,17 @@ import { VersionService } from '../../../core/services/version.service';
           <a routerLink="/admin/sistema" class="ma-btn ma-btn--sm">Apri Sistema &amp; Versioni</a>
         </article>
 
-        <article class="ma-card">
-          <span class="ma-pill">PIANIFICATO · M2</span>
+        <article class="ma-card ma-card--active">
+          <span class="ma-pill ma-pill--stone">ATTIVO · M2</span>
           <h2 class="ma-h3">Catalogo Prodotti &amp; Photo Studio AI</h2>
           <p class="ma-body">
             Upload prodotti da smartphone/Mac con scontorno client-side, auto bilanciamento del
-            bianco, preview Prima/Dopo, WebP e SEO immagini.
+            bianco, preview Prima/Dopo, WebP, seed DB e gestione ordini.
           </p>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+            <a routerLink="/admin/catalogo" class="ma-btn ma-btn--sm">Apri Catalogo</a>
+            <a routerLink="/admin/ordini" class="ma-btn ma-btn--outline ma-btn--sm">Apri Ordini</a>
+          </div>
         </article>
 
         <article class="ma-card">

@@ -1,7 +1,7 @@
 {
-  "version": "0.1.3",
-  "milestone": "M1",
+  "version": "0.2.0",
+  "milestone": "M2",
   "buildDate": "2026-12-02",
   "forceRefresh": false,
-  "notes": "Fix layout corsi in Homepage (2 colonne ordinate e cliccabili verso /corsi con evidenziazione)"
+  "notes": "Milestone 2: Catalogo Prodotti Firestore + Seed DB/Storage, Photo Studio AI client-side, Carrello Richiesta d'ordine & Gestione Ordini"
 }

@@ -1,8 +1,9 @@
 import { CommonModule } from '@angular/common';
-import { Component, effect, inject } from '@angular/core';
+import { Component, computed, effect, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { IonContent } from '@ionic/angular';
-import { CATALOG_SEED, COURSES_SEED } from '../../core/data/catalog-seed.data';
+import { COURSES_SEED } from '../../core/data/catalog-seed.data';
+import { CatalogService } from '../../core/services/catalog.service';
 import { I18nService } from '../../core/services/i18n.service';
 import { SeoService } from '../../core/services/seo.service';
 import { SiteFooterComponent } from '../../shared/components/site-footer.component';
@@ -75,10 +76,14 @@ import { UpdateBannerComponent } from '../../shared/components/update-banner.com
               <p class="ma-lead">{{ i18n.pick(i18n.strings.home.featuredBody) }}</p>
 
               <div class="ma-preview-grid">
-                @for (item of featuredPieces; track item.id) {
+                @for (item of featuredPieces(); track item.id) {
                   <a routerLink="/archivio" class="ma-preview-card">
                     <div class="ma-img-frame ma-preview-card__img">
-                      <img [src]="item.image" [alt]="i18n.pick(item.alt)" loading="lazy" />
+                      <img
+                        [src]="catalog.getPrimaryImageUrl(item)"
+                        [alt]="i18n.pick(catalog.getPrimaryAlt(item))"
+                        loading="lazy"
+                      />
                     </div>
                     <div class="ma-preview-card__meta">
                       <span class="ma-preview-card__name">{{ item.name }}</span>
@@ -323,9 +328,14 @@ import { UpdateBannerComponent } from '../../shared/components/update-banner.com
 })
 export class HomePage {
   readonly i18n = inject(I18nService);
+  readonly catalog = inject(CatalogService);
   private readonly seo = inject(SeoService);
 
-  readonly featuredPieces = CATALOG_SEED.slice(0, 2);
+  readonly featuredPieces = computed(() => {
+    const all = this.catalog.products();
+    const flagged = all.filter((p) => p.featured);
+    return (flagged.length >= 2 ? flagged : all).slice(0, 2);
+  });
   readonly courses = COURSES_SEED;
 
   constructor() {

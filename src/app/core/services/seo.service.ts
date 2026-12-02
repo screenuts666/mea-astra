@@ -3,6 +3,7 @@ import { Injectable, inject } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { environment } from '../../../environments/environment';
 import { AppLang } from '../i18n/translations';
+import { ProductDoc } from '../models/catalog.models';
 
 export interface SeoPageConfig {
   readonly title: string;
@@ -91,6 +92,60 @@ export class SeoService {
         addressCountry: 'IT',
       },
       sameAs: ['https://www.instagram.com/mea.astra/'],
+    };
+
+    script.textContent = JSON.stringify(payload);
+  }
+
+  /**
+   * Injects or clears `Product` Schema.org JSON-LD when inspecting an archive piece.
+   */
+  upsertProductJsonLd(product: ProductDoc | null, lang: AppLang): void {
+    const scriptId = 'ma-jsonld-product';
+    const existing = this.document.getElementById(scriptId);
+    if (!product) {
+      existing?.remove();
+      return;
+    }
+
+    let script = existing as HTMLScriptElement | null;
+    if (!script) {
+      script = this.document.createElement('script');
+      script.id = scriptId;
+      script.type = 'application/ld+json';
+      this.document.head.appendChild(script);
+    }
+
+    const primaryMedia = product.media.find((m) => m.isPrimary) ?? product.media[0];
+    const imageUrl = primaryMedia?.url.startsWith('http')
+      ? primaryMedia.url
+      : `${environment.siteUrl}/${primaryMedia?.url ?? 'assets/images/mea-astra-hero-ceramics.jpg'}`;
+
+    const availability =
+      product.status === 'sold'
+        ? 'https://schema.org/SoldOut'
+        : product.status === 'made_to_order'
+          ? 'https://schema.org/PreOrder'
+          : 'https://schema.org/InStock';
+
+    const payload = {
+      '@context': 'https://schema.org',
+      '@type': 'Product',
+      name: product.name,
+      description: lang === 'en' ? product.description.en : product.description.it,
+      image: [imageUrl],
+      material: lang === 'en' ? product.specs.materials.en : product.specs.materials.it,
+      brand: {
+        '@type': 'Brand',
+        name: 'MEA ASTRA',
+      },
+      offers: {
+        '@type': 'Offer',
+        priceCurrency: 'EUR',
+        price: product.priceEur,
+        availability,
+        url: `${environment.siteUrl}/archivio`,
+      },
     };
 
     script.textContent = JSON.stringify(payload);

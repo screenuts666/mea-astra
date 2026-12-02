@@ -1,18 +1,14 @@
 import { CommonModule } from '@angular/common';
 import { Component, computed, effect, inject, signal } from '@angular/core';
 import { IonContent } from '@ionic/angular';
-import {
-  CATALOG_SEED,
-  CeramicCategory,
-  CeramicCatalogItem,
-} from '../../core/data/catalog-seed.data';
+import { ProductDoc } from '../../core/models/catalog.models';
+import { CartService } from '../../core/services/cart.service';
+import { CatalogService } from '../../core/services/catalog.service';
 import { I18nService } from '../../core/services/i18n.service';
 import { SeoService } from '../../core/services/seo.service';
 import { SiteFooterComponent } from '../../shared/components/site-footer.component';
 import { SiteHeaderComponent } from '../../shared/components/site-header.component';
 import { UpdateBannerComponent } from '../../shared/components/update-banner.component';
-
-type ArchiveFilter = 'all' | CeramicCategory;
 
 @Component({
   selector: 'app-archive-page',
@@ -40,37 +36,25 @@ type ArchiveFilter = 'all' | CeramicCategory;
               <button
                 type="button"
                 class="ma-filter-btn"
-                [class.is-active]="activeFilter() === 'all'"
-                (click)="activeFilter.set('all')"
+                [class.is-active]="activeCategoryId() === 'all'"
+                (click)="activeCategoryId.set('all')"
               >
-                {{ i18n.pick(i18n.strings.archive.filterAll) }} ({{ items.length }})
+                {{ i18n.pick(i18n.strings.archive.filterAll) }} ({{ catalog.products().length }})
               </button>
-              <button
-                type="button"
-                class="ma-filter-btn"
-                [class.is-active]="activeFilter() === 'domestic'"
-                (click)="activeFilter.set('domestic')"
-              >
-                {{ i18n.pick(i18n.strings.archive.filterDomestic) }}
-              </button>
-              <button
-                type="button"
-                class="ma-filter-btn"
-                [class.is-active]="activeFilter() === 'sculpture'"
-                (click)="activeFilter.set('sculpture')"
-              >
-                {{ i18n.pick(i18n.strings.archive.filterSculptures) }}
-              </button>
+              @for (cat of rootCategories(); track cat.id) {
+                <button
+                  type="button"
+                  class="ma-filter-btn"
+                  [class.is-active]="activeCategoryId() === cat.id"
+                  (click)="activeCategoryId.set(cat.id)"
+                >
+                  {{ i18n.pick(cat.name) }}
+                </button>
+              }
             </div>
 
-            @if (activeFilter() === 'domestic') {
-              <p class="ma-body ma-category-intro">
-                {{ i18n.pick(i18n.strings.archive.domesticDesc) }}
-              </p>
-            } @else if (activeFilter() === 'sculpture') {
-              <p class="ma-body ma-category-intro">
-                {{ i18n.pick(i18n.strings.archive.sculptureDesc) }}
-              </p>
+            @if (activeCategory(); as cat) {
+              <p class="ma-body ma-category-intro">{{ i18n.pick(cat.description) }}</p>
             }
 
             <div class="ma-catalog-grid">
@@ -79,28 +63,25 @@ type ArchiveFilter = 'all' | CeramicCategory;
                   <button
                     type="button"
                     class="ma-product-card__media ma-img-frame"
-                    (click)="selectedItem.set(item)"
+                    (click)="openDetail(item)"
                   >
-                    <img [src]="item.image" [alt]="i18n.pick(item.alt)" loading="lazy" />
+                    <img
+                      [src]="catalog.getPrimaryImageUrl(item)"
+                      [alt]="i18n.pick(catalog.getPrimaryAlt(item))"
+                      loading="lazy"
+                    />
                   </button>
 
                   <div class="ma-product-card__body">
                     <div class="ma-product-card__top">
                       <span class="ma-mono ma-product-card__cat">
-                        @if (item.category === 'domestic') {
-                          {{ i18n.pick(i18n.strings.archive.filterDomestic) }}
-                        } @else {
-                          {{ i18n.pick(i18n.strings.archive.filterSculptures) }}
-                        }
+                        {{ categoryLabel(item.categoryId) }}
                       </span>
-                      <span class="ma-pill ma-pill--stone">
-                        @if (item.availability === 'available') {
-                          {{ i18n.pick(i18n.strings.archive.statusAvailable) }}
-                        } @else if (item.availability === 'sold') {
-                          {{ i18n.pick(i18n.strings.archive.statusSold) }}
-                        } @else {
-                          {{ i18n.pick(i18n.strings.archive.statusUnique) }}
-                        }
+                      <span
+                        class="ma-pill"
+                        [class.ma-pill--stone]="item.status !== 'sold'"
+                      >
+                        {{ statusLabel(item) }}
                       </span>
                     </div>
 
@@ -109,28 +90,40 @@ type ArchiveFilter = 'all' | CeramicCategory;
 
                     <div class="ma-product-card__footer">
                       <span class="ma-mono">{{ i18n.pick(item.priceShort) }}</span>
-                      <button
-                        type="button"
-                        class="ma-btn ma-btn--outline ma-btn--sm"
-                        (click)="selectedItem.set(item)"
-                      >
-                        {{ i18n.pick(i18n.strings.archive.inquireBtn) }}
-                      </button>
+                      <div class="ma-product-card__btns">
+                        @if (item.status !== 'sold' && item.stock > 0) {
+                          <button
+                            type="button"
+                            class="ma-btn ma-btn--sm"
+                            (click)="cart.addItem(item)"
+                          >
+                            @if (cart.isInCart(item.id)) {
+                              {{ i18n.pick(i18n.strings.archive.inCart) }}
+                            } @else {
+                              {{ i18n.pick(i18n.strings.archive.addToCart) }}
+                            }
+                          </button>
+                        } @else {
+                          <button
+                            type="button"
+                            class="ma-btn ma-btn--outline ma-btn--sm"
+                            (click)="openDetail(item)"
+                          >
+                            {{ i18n.pick(i18n.strings.archive.inquireBtn) }}
+                          </button>
+                        }
+                      </div>
                     </div>
                   </div>
                 </article>
               }
             </div>
-
-            <aside class="ma-note-box ma-mono">
-              {{ i18n.pick(i18n.strings.archive.m2Note) }}
-            </aside>
           </div>
         </section>
       </main>
 
       @if (selectedItem(); as piece) {
-        <div class="ma-modal-backdrop" (click)="selectedItem.set(null)">
+        <div class="ma-modal-backdrop" (click)="closeDetail()">
           <article
             class="ma-modal"
             role="dialog"
@@ -139,18 +132,24 @@ type ArchiveFilter = 'all' | CeramicCategory;
           >
             <div class="ma-modal__header">
               <span class="ma-mono">{{ piece.name }}</span>
-              <button type="button" class="ma-btn ma-btn--outline ma-btn--sm" (click)="selectedItem.set(null)">
+              <button type="button" class="ma-btn ma-btn--outline ma-btn--sm" (click)="closeDetail()">
                 {{ i18n.pick(i18n.strings.archive.closeDetail) }}
               </button>
             </div>
 
             <div class="ma-modal__grid">
               <div class="ma-img-frame ma-modal__img">
-                <img [src]="piece.image" [alt]="i18n.pick(piece.alt)" />
+                <img
+                  [src]="catalog.getPrimaryImageUrl(piece)"
+                  [alt]="i18n.pick(catalog.getPrimaryAlt(piece))"
+                />
               </div>
 
               <div class="ma-modal__info">
-                <h2 class="ma-h2">{{ piece.name }}</h2>
+                <span class="ma-pill" [class.ma-pill--stone]="piece.status !== 'sold'">
+                  {{ statusLabel(piece) }}
+                </span>
+                <h2 class="ma-h2 ma-modal__title">{{ piece.name }}</h2>
                 <p class="ma-body">{{ i18n.pick(piece.description) }}</p>
 
                 <dl class="ma-specs">
@@ -160,24 +159,45 @@ type ArchiveFilter = 'all' | CeramicCategory;
                   </div>
                   <div>
                     <dt class="ma-mono">{{ i18n.pick(i18n.strings.archive.specsDimensions) }}</dt>
-                    <dd>{{ i18n.pick(piece.dimensions) }}</dd>
+                    <dd>{{ i18n.pick(piece.specs.dimensions) }}</dd>
                   </div>
                   <div>
                     <dt class="ma-mono">{{ i18n.pick(i18n.strings.archive.specsMaterials) }}</dt>
-                    <dd>{{ i18n.pick(piece.materials) }}</dd>
+                    <dd>{{ i18n.pick(piece.specs.materials) }}</dd>
                   </div>
+                  @if (piece.specs.glaze && i18n.pick(piece.specs.glaze)) {
+                    <div>
+                      <dt class="ma-mono">{{ i18n.pick(i18n.strings.archive.specsGlaze) }}</dt>
+                      <dd>{{ i18n.pick(piece.specs.glaze) }}</dd>
+                    </div>
+                  }
                   <div>
                     <dt class="ma-mono">{{ i18n.pick(i18n.strings.archive.specsTechnique) }}</dt>
-                    <dd>{{ i18n.pick(piece.technique) }}</dd>
+                    <dd>{{ i18n.pick(piece.specs.technique) }}</dd>
                   </div>
+                  @if (piece.specs.careNote && i18n.pick(piece.specs.careNote)) {
+                    <div>
+                      <dt class="ma-mono">{{ i18n.pick(i18n.strings.archive.specsCare) }}</dt>
+                      <dd>{{ i18n.pick(piece.specs.careNote) }}</dd>
+                    </div>
+                  }
                 </dl>
 
+                @if (piece.status === 'sold') {
+                  <p class="ma-sold-note">{{ i18n.pick(i18n.strings.archive.soldArchiveNote) }}</p>
+                }
+
                 <div class="ma-modal__actions">
+                  @if (piece.status !== 'sold' && piece.stock > 0) {
+                    <button type="button" class="ma-btn" (click)="addAndCloseDetail(piece)">
+                      {{ i18n.pick(i18n.strings.archive.addToCart) }}
+                    </button>
+                  }
                   <a
                     [href]="buildWhatsappLink(piece)"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="ma-btn"
+                    class="ma-btn ma-btn--outline"
                   >
                     {{ i18n.pick(i18n.strings.archive.whatsappCta) }}
                   </a>
@@ -295,12 +315,9 @@ type ArchiveFilter = 'all' | CeramicCategory;
         border-top: 1px solid var(--ma-border);
       }
 
-      .ma-note-box {
-        margin-top: 2.25rem;
-        padding: 1rem 1.2rem;
-        border: 1px solid var(--ma-border-strong);
-        background: var(--ma-gallery);
-        color: var(--ma-muted);
+      .ma-product-card__btns {
+        display: flex;
+        gap: 0.5rem;
       }
 
       .ma-modal-backdrop {
@@ -318,7 +335,7 @@ type ArchiveFilter = 'all' | CeramicCategory;
         background: var(--ma-white);
         border: 1px solid var(--ma-black);
         width: 100%;
-        max-width: 900px;
+        max-width: 920px;
         max-height: 90vh;
         overflow-y: auto;
         padding: 1.25rem;
@@ -346,6 +363,10 @@ type ArchiveFilter = 'all' | CeramicCategory;
         aspect-ratio: 4 / 5;
       }
 
+      .ma-modal__title {
+        margin-top: 0.75rem;
+      }
+
       .ma-specs {
         margin: 1.25rem 0;
         border-top: 1px solid var(--ma-border);
@@ -368,6 +389,14 @@ type ArchiveFilter = 'all' | CeramicCategory;
         }
       }
 
+      .ma-sold-note {
+        padding: 0.75rem 0.95rem;
+        background: var(--ma-gallery);
+        border-left: 2px solid var(--ma-black);
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+      }
+
       .ma-modal__actions {
         display: flex;
         flex-wrap: wrap;
@@ -378,15 +407,26 @@ type ArchiveFilter = 'all' | CeramicCategory;
 })
 export class ArchivePage {
   readonly i18n = inject(I18nService);
+  readonly catalog = inject(CatalogService);
+  readonly cart = inject(CartService);
   private readonly seo = inject(SeoService);
 
-  readonly items = CATALOG_SEED;
-  readonly activeFilter = signal<ArchiveFilter>('all');
-  readonly selectedItem = signal<CeramicCatalogItem | null>(null);
+  readonly activeCategoryId = signal<string>('all');
+  readonly selectedItem = signal<ProductDoc | null>(null);
 
-  readonly filteredItems = computed<readonly CeramicCatalogItem[]>(() => {
-    const filter = this.activeFilter();
-    return filter === 'all' ? this.items : this.items.filter((item) => item.category === filter);
+  readonly rootCategories = computed(() =>
+    this.catalog.categories().filter((c) => c.parentId === null),
+  );
+
+  readonly activeCategory = computed(() => {
+    const id = this.activeCategoryId();
+    return id === 'all' ? null : (this.catalog.categories().find((c) => c.id === id) ?? null);
+  });
+
+  readonly filteredItems = computed<readonly ProductDoc[]>(() => {
+    const catId = this.activeCategoryId();
+    const list = this.catalog.products();
+    return catId === 'all' ? list : list.filter((item) => item.categoryId === catId);
   });
 
   constructor() {
@@ -401,18 +441,51 @@ export class ArchivePage {
         path: '/archivio',
         lang,
       });
+      this.seo.upsertProductJsonLd(this.selectedItem(), lang);
     });
   }
 
-  buildWhatsappLink(piece: CeramicCatalogItem): string {
+  openDetail(piece: ProductDoc): void {
+    this.selectedItem.set(piece);
+  }
+
+  closeDetail(): void {
+    this.selectedItem.set(null);
+    this.seo.upsertProductJsonLd(null, this.i18n.lang());
+  }
+
+  addAndCloseDetail(piece: ProductDoc): void {
+    this.cart.addItem(piece);
+    this.closeDetail();
+  }
+
+  categoryLabel(categoryId: string): string {
+    const found = this.catalog.categories().find((c) => c.id === categoryId);
+    return found ? this.i18n.pick(found.name) : categoryId;
+  }
+
+  statusLabel(piece: ProductDoc): string {
+    if (piece.status === 'sold') {
+      return this.i18n.pick(this.i18n.strings.archive.statusSold);
+    }
+    if (piece.status === 'made_to_order') {
+      return this.i18n.pick(this.i18n.strings.archive.statusMadeToOrder);
+    }
+    if (piece.status === 'available' && !piece.isUniquePiece) {
+      return this.i18n.pick(this.i18n.strings.archive.statusAvailable);
+    }
+    return this.i18n.pick(this.i18n.strings.archive.statusUnique);
+  }
+
+  buildWhatsappLink(piece: ProductDoc): string {
     const msg =
       this.i18n.lang() === 'en'
-        ? `Hi MEA ASTRA! I would like info/to purchase "${piece.name}".`
-        : `Ciao MEA ASTRA! Vorrei informazioni o acquistare "${piece.name}".`;
+        ? `Hi MEA ASTRA! I would like info about "${piece.name}".`
+        : `Ciao MEA ASTRA! Vorrei informazioni su "${piece.name}".`;
     return `https://wa.me/393895519583?text=${encodeURIComponent(msg)}`;
   }
 
-  buildMailtoLink(piece: CeramicCatalogItem): string {
+  buildMailtoLink(piece: ProductDoc): string {
     const subject = `MEA ASTRA — ${piece.name}`;
     const body =
       this.i18n.lang() === 'en'

@@ -38,7 +38,7 @@ export const PROJECT_MILESTONES: readonly MilestoneEntry[] = [
   {
     code: 'M2',
     version: '0.2.0',
-    status: 'planned',
+    status: 'completed',
     titleIt: 'Catalogo Prodotti, Photo Studio AI & Carrello',
     titleEn: 'Product Catalog, AI Photo Studio & Cart',
     summaryIt:

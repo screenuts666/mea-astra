@@ -2,6 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, inject, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { AuthService } from '../../core/services/auth.service';
+import { CartService } from '../../core/services/cart.service';
 import { I18nService } from '../../core/services/i18n.service';
 import { environment } from '../../../environments/environment';
 
@@ -63,6 +64,14 @@ import { environment } from '../../../environments/environment';
               EN
             </button>
           </div>
+
+          <button
+            type="button"
+            class="ma-cart-btn"
+            (click)="cart.openDrawer()"
+          >
+            <span class="ma-mono">{{ i18n.pick(i18n.strings.cart.buttonLabel) }} ({{ cart.itemCount() }})</span>
+          </button>
 
           <button
             type="button"
@@ -222,6 +231,20 @@ import { environment } from '../../../environments/environment';
         }
       }
 
+      .ma-cart-btn {
+        background: var(--ma-white);
+        color: var(--ma-black);
+        border: 1px solid var(--ma-black);
+        padding: 0.45rem 0.8rem;
+        cursor: pointer;
+        transition: background-color 180ms ease, color 180ms ease;
+
+        &:hover {
+          background: var(--ma-black);
+          color: var(--ma-white);
+        }
+      }
+
       .ma-drawer {
         border-top: 1px solid var(--ma-border);
         background: var(--ma-white);
@@ -254,6 +277,7 @@ import { environment } from '../../../environments/environment';
 export class SiteHeaderComponent {
   readonly i18n = inject(I18nService);
   readonly auth = inject(AuthService);
+  readonly cart = inject(CartService);
   readonly isDev = environment.envName === 'DEV';
   readonly menuOpen = signal<boolean>(false);
 

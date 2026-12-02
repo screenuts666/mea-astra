@@ -46,6 +46,20 @@ export const routes: Routes = [
           ),
       },
       {
+        path: 'catalogo',
+        loadComponent: () =>
+          import('./pages/admin/admin-catalog/admin-catalog.page').then(
+            (m) => m.AdminCatalogPage,
+          ),
+      },
+      {
+        path: 'ordini',
+        loadComponent: () =>
+          import('./pages/admin/admin-orders/admin-orders.page').then(
+            (m) => m.AdminOrdersPage,
+          ),
+      },
+      {
         path: 'sistema',
         loadComponent: () =>
           import('./pages/admin/admin-system/admin-system.page').then((m) => m.AdminSystemPage),
