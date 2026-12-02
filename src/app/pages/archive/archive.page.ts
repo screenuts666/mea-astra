@@ -269,11 +269,16 @@ import { UpdateBannerComponent } from '../../shared/components/update-banner.com
       }
 
       .ma-product-card__media {
-        aspect-ratio: 4 / 5;
+        aspect-ratio: 1 / 1;
         border: none;
         padding: 0;
         cursor: pointer;
         width: 100%;
+        background: #f6f6f4;
+
+        img {
+          object-fit: contain;
+        }
 
         &:hover img {
           transform: scale(1.03);

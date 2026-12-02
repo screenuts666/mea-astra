@@ -1,7 +1,7 @@
 {
-  "version": "0.2.0",
+  "version": "0.2.1",
   "milestone": "M2",
   "buildDate": "2026-12-02",
-  "forceRefresh": false,
-  "notes": "Milestone 2: Catalogo Prodotti Firestore + Seed DB/Storage, Photo Studio AI client-side, Carrello Richiesta d'ordine & Gestione Ordini"
+  "forceRefresh": true,
+  "notes": "Fix corrispondenza foto/etichette prodotti 1:1, foto reale Chi sono, card quadrate senza tagli e auto-refresh cache PWA"
 }

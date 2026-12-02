@@ -35,7 +35,7 @@ import { UpdateBannerComponent } from '../../shared/components/update-banner.com
 
             <div class="ma-img-frame ma-about-grid__img">
               <img
-                src="assets/images/barbara-muratori-atelier.jpg"
+                src="assets/images/barbara-muratori-atelier.png"
                 alt="Barbara Muratori — Fondatrice MEA ASTRA studio di ceramica a Roma"
               />
             </div>

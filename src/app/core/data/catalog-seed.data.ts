@@ -34,28 +34,6 @@ export interface CourseSeedItem {
 
 export const CATALOG_SEED: readonly CeramicCatalogItem[] = [
   {
-    id: 'angel-thorns-mug',
-    slug: 'angelthornsmug',
-    category: 'domestic',
-    name: 'Angel Thorns Mug',
-    priceEur: 35,
-    priceShort: { it: '35 €', en: '35 €' },
-    priceDetail: { it: '35 €', en: '35 €' },
-    availability: 'unique',
-    image: 'assets/images/products/angel-thorns-mug.jpg',
-    alt: {
-      it: 'Angel Thorns Mug — tazza scultorea in ceramica smaltata bianca fatta a mano da MEA ASTRA',
-      en: 'Angel Thorns Mug — handmade white glazed sculptural ceramic mug by MEA ASTRA',
-    },
-    description: {
-      it: 'Unisce un’eleganza eterea a un tocco di provocazione scultorea. Realizzata in ceramica smaltata con finitura bianco crema morbida e lattiginosa e due spine affilate al posto del manico tradizionale.',
-      en: 'Ethereal elegance meets sculptural provocation. Finished in a soft milky cream glaze with two sharp thorns replacing the traditional handle.',
-    },
-    dimensions: { it: '10 cm altezza · 8 cm larghezza', en: '10 cm height · 8 cm width' },
-    materials: { it: 'Terracotta e smalto bianco', en: 'Terracotta and white glaze' },
-    technique: { it: 'Lavorazione tornio e modellazione manuale', en: 'Wheel-throwing and hand-building' },
-  },
-  {
     id: 'im-thorn-espresso-cup',
     slug: 'thornespresso-mug',
     category: 'domestic',
@@ -76,6 +54,28 @@ export const CATALOG_SEED: readonly CeramicCatalogItem[] = [
     dimensions: { it: '5 cm diametro', en: '5 cm diameter' },
     materials: { it: 'Terracotta e smalto nero lucido', en: 'Terracotta and glossy black glaze' },
     technique: { it: 'Lavorazione manuale', en: 'Hand-building' },
+  },
+  {
+    id: 'angel-thorns-mug',
+    slug: 'angelthornsmug',
+    category: 'domestic',
+    name: 'Angel Thorns Mug',
+    priceEur: 35,
+    priceShort: { it: '35 €', en: '35 €' },
+    priceDetail: { it: '35 €', en: '35 €' },
+    availability: 'unique',
+    image: 'assets/images/products/angel-thorns-mug.jpg',
+    alt: {
+      it: 'Angel Thorns Mug — tazza scultorea in ceramica smaltata bianca fatta a mano da MEA ASTRA',
+      en: 'Angel Thorns Mug — handmade white glazed sculptural ceramic mug by MEA ASTRA',
+    },
+    description: {
+      it: 'Unisce un’eleganza eterea a un tocco di provocazione scultorea. Realizzata in ceramica smaltata con finitura bianco crema morbida e lattiginosa e due spine affilate al posto del manico tradizionale.',
+      en: 'Ethereal elegance meets sculptural provocation. Finished in a soft milky cream glaze with two sharp thorns replacing the traditional handle.',
+    },
+    dimensions: { it: '10 cm altezza · 8 cm larghezza', en: '10 cm height · 8 cm width' },
+    materials: { it: 'Terracotta e smalto bianco', en: 'Terracotta and white glaze' },
+    technique: { it: 'Lavorazione tornio e modellazione manuale', en: 'Wheel-throwing and hand-building' },
   },
   {
     id: 'nocturne-bloom-cups',

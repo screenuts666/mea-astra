@@ -225,6 +225,11 @@ import { UpdateBannerComponent } from '../../shared/components/update-banner.com
 
       .ma-preview-card__img {
         aspect-ratio: 1 / 1;
+        background: #f6f6f4;
+
+        img {
+          object-fit: contain;
+        }
       }
 
       .ma-preview-card__meta {

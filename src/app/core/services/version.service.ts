@@ -127,6 +127,7 @@ export class VersionService {
     this.swUpdate.versionUpdates.subscribe((event) => {
       if (event.type === 'VERSION_READY') {
         this.updateAvailable.set(true);
+        void this.applyUpdateOnce(this.remoteVersion());
       }
     });
   }
@@ -156,6 +157,8 @@ export class VersionService {
             this.updateAvailable.set(true);
             if (manifest.forceRefresh === true) {
               this.forceRefresh.set(true);
+              await this.applyUpdateOnce(manifest.version);
+              return;
             }
           }
         }
@@ -185,6 +188,19 @@ export class VersionService {
     } finally {
       this.checking.set(false);
     }
+  }
+
+  private async applyUpdateOnce(targetVersion: string): Promise<void> {
+    const key = 'ma_reloaded_to_version';
+    try {
+      if (sessionStorage.getItem(key) === targetVersion) {
+        return;
+      }
+      sessionStorage.setItem(key, targetVersion);
+    } catch {
+      return;
+    }
+    await this.applyUpdate();
   }
 
   async applyUpdate(): Promise<void> {
