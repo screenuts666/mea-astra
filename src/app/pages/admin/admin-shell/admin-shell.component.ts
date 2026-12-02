@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { IonContent } from '@ionic/angular';
 import { AuthService } from '../../../core/services/auth.service';
@@ -22,79 +22,11 @@ import { UpdateBannerComponent } from '../../../shared/components/update-banner.
     <ion-content>
       <app-update-banner />
       <div class="ma-admin-shell">
-        <!-- DESKTOP SIDEBAR (solo >= 1024px) -->
-        <aside class="ma-admin-side" aria-label="Menu Backoffice">
-          <div class="ma-admin-side__top">
-            <a routerLink="/" class="ma-admin-side__brand" title="Torna al sito pubblico">
-              <img src="assets/brand/mea-astra-logo-black.png" alt="MEA ASTRA" />
-            </a>
-            <div class="ma-admin-side__env-row">
-              <span
-                class="ma-pill"
-                [class.ma-pill--dev]="versionService.envName === 'DEV'"
-                [class.ma-pill--prod]="versionService.envName === 'PROD'"
-              >
-                {{ versionService.envName }} · {{ versionService.databaseId }}
-              </span>
-              <a routerLink="/" class="ma-admin-side__frontlink">Vedi sito &rarr;</a>
-            </div>
-          </div>
-
-          <nav class="ma-admin-side__nav" aria-label="Sezioni Backoffice">
-            <a
-              routerLink="/admin"
-              routerLinkActive="is-active"
-              [routerLinkActiveOptions]="{ exact: true }"
-              class="ma-admin-side__item"
-            >
-              {{ i18n.pick(i18n.strings.admin.dashboard) }}
-            </a>
-            <a routerLink="/admin/catalogo" routerLinkActive="is-active" class="ma-admin-side__item">
-              {{ i18n.pick(i18n.strings.admin.catalog) }}
-            </a>
-            <a routerLink="/admin/ordini" routerLinkActive="is-active" class="ma-admin-side__item">
-              {{ i18n.pick(i18n.strings.admin.orders) }}
-            </a>
-            <a routerLink="/admin/corsi" routerLinkActive="is-active" class="ma-admin-side__item">
-              {{ i18n.pick(i18n.strings.admin.courses) }}
-            </a>
-            <a routerLink="/admin/promo-regali" routerLinkActive="is-active" class="ma-admin-side__item">
-              {{ i18n.pick(i18n.strings.admin.promosGifts) }}
-            </a>
-            <a
-              routerLink="/admin/marketing-fiscale"
-              routerLinkActive="is-active"
-              class="ma-admin-side__item"
-            >
-              {{ i18n.pick(i18n.strings.admin.marketingFiscal) }}
-            </a>
-            <a routerLink="/admin/sistema" routerLinkActive="is-active" class="ma-admin-side__item">
-              {{ i18n.pick(i18n.strings.admin.system) }}
-            </a>
-          </nav>
-
-          <div class="ma-admin-side__foot">
-            <div class="ma-admin-side__user">
-              <span class="ma-pill ma-pill--stone">
-                @if (auth.isSuperAdmin()) {
-                  Super Admin
-                } @else {
-                  Admin
-                }
-              </span>
-              <span class="ma-admin-side__email">{{ auth.user()?.email }}</span>
-            </div>
-            <button type="button" class="ma-btn ma-btn--outline ma-btn--sm" (click)="logout()">
-              {{ i18n.pick(i18n.strings.admin.logout) }}
-            </button>
-          </div>
-        </aside>
-
-        <!-- MOBILE / TABLET HEADER (< 1024px) -->
-        <header class="ma-admin-mobile-top">
-          <div class="ma-admin-mobile-top__bar">
-            <div class="ma-admin-mobile-top__left">
-              <a routerLink="/" class="ma-admin-side__brand">
+        <header class="ma-admin-topbar">
+          <!-- RIGA 1: Brand, Ambiente, Utility Utente & Toggle Mobile -->
+          <div class="ma-admin-topbar__row">
+            <div class="ma-admin-topbar__left">
+              <a routerLink="/admin" class="ma-admin-topbar__brand" (click)="closeMenu()">
                 <img src="assets/brand/mea-astra-logo-black.png" alt="MEA ASTRA" />
               </a>
               <span
@@ -102,57 +34,189 @@ import { UpdateBannerComponent } from '../../../shared/components/update-banner.
                 [class.ma-pill--dev]="versionService.envName === 'DEV'"
                 [class.ma-pill--prod]="versionService.envName === 'PROD'"
               >
-                {{ versionService.envName }}
+                {{ versionService.envName }} · {{ versionService.databaseId }}
               </span>
             </div>
 
-            <div class="ma-admin-mobile-top__right">
-              <a routerLink="/" class="ma-btn ma-btn--outline ma-btn--sm">Sito</a>
-              <button type="button" class="ma-btn ma-btn--outline ma-btn--sm" (click)="logout()">
+            <div class="ma-admin-topbar__right">
+              <a routerLink="/" class="ma-admin-topbar__frontlink">Vedi sito &rarr;</a>
+
+              <div class="ma-admin-topbar__account">
+                <span class="ma-pill ma-pill--stone">
+                  @if (auth.isSuperAdmin()) {
+                    Super Admin
+                  } @else {
+                    Admin
+                  }
+                </span>
+                <span class="ma-admin-topbar__email">{{ auth.user()?.email }}</span>
+              </div>
+
+              <button
+                type="button"
+                class="ma-btn ma-btn--outline ma-btn--sm ma-admin-topbar__logout"
+                (click)="logout()"
+              >
                 {{ i18n.pick(i18n.strings.admin.logout) }}
+              </button>
+
+              <button
+                type="button"
+                class="ma-btn ma-btn--outline ma-btn--sm ma-admin-topbar__burger"
+                [attr.aria-expanded]="menuOpen()"
+                (click)="toggleMenu()"
+              >
+                @if (menuOpen()) {
+                  {{ i18n.pick(i18n.strings.nav.closeMenu) }}
+                } @else {
+                  Menu
+                }
               </button>
             </div>
           </div>
 
-          <nav class="ma-admin-mobile-nav" aria-label="Navigazione Backoffice Mobile">
+          <!-- RIGA 2 DESKTOP (>= 1024px): Menu Orizzontale Flessibile senza scroll tagliato -->
+          <nav class="ma-admin-desktop-nav" aria-label="Navigazione Backoffice">
             <a
               routerLink="/admin"
               routerLinkActive="is-active"
               [routerLinkActiveOptions]="{ exact: true }"
-              class="ma-admin-mobile-nav__pill"
+              class="ma-admin-desktop-nav__link"
             >
-              {{ i18n.pick(i18n.strings.admin.dashboard) }}
+              Panoramica
             </a>
-            <a routerLink="/admin/catalogo" routerLinkActive="is-active" class="ma-admin-mobile-nav__pill">
-              {{ i18n.pick(i18n.strings.admin.catalog) }}
+            <a
+              routerLink="/admin/catalogo"
+              routerLinkActive="is-active"
+              class="ma-admin-desktop-nav__link"
+            >
+              Catalogo &amp; Foto
             </a>
-            <a routerLink="/admin/ordini" routerLinkActive="is-active" class="ma-admin-mobile-nav__pill">
-              {{ i18n.pick(i18n.strings.admin.orders) }}
+            <a
+              routerLink="/admin/ordini"
+              routerLinkActive="is-active"
+              class="ma-admin-desktop-nav__link"
+            >
+              Ordini
             </a>
-            <a routerLink="/admin/corsi" routerLinkActive="is-active" class="ma-admin-mobile-nav__pill">
-              {{ i18n.pick(i18n.strings.admin.courses) }}
+            <a
+              routerLink="/admin/corsi"
+              routerLinkActive="is-active"
+              class="ma-admin-desktop-nav__link"
+            >
+              Corsi &amp; Calendario
             </a>
             <a
               routerLink="/admin/promo-regali"
               routerLinkActive="is-active"
-              class="ma-admin-mobile-nav__pill"
+              class="ma-admin-desktop-nav__link"
             >
-              {{ i18n.pick(i18n.strings.admin.promosGifts) }}
+              Promo &amp; Regali
             </a>
             <a
               routerLink="/admin/marketing-fiscale"
               routerLinkActive="is-active"
-              class="ma-admin-mobile-nav__pill"
+              class="ma-admin-desktop-nav__link"
             >
-              {{ i18n.pick(i18n.strings.admin.marketingFiscal) }}
+              Mailing &amp; Fiscale
             </a>
-            <a routerLink="/admin/sistema" routerLinkActive="is-active" class="ma-admin-mobile-nav__pill">
-              {{ i18n.pick(i18n.strings.admin.system) }}
+            <a
+              routerLink="/admin/sistema"
+              routerLinkActive="is-active"
+              class="ma-admin-desktop-nav__link"
+            >
+              Sistema
             </a>
           </nav>
+
+          <!-- DRAWER MOBILE / TABLET (< 1024px) -->
+          @if (menuOpen()) {
+            <div class="ma-admin-drawer">
+              <nav class="ma-admin-drawer__nav" aria-label="Menu Mobile Backoffice">
+                <a
+                  routerLink="/admin"
+                  routerLinkActive="is-active"
+                  [routerLinkActiveOptions]="{ exact: true }"
+                  class="ma-admin-drawer__link"
+                  (click)="closeMenu()"
+                >
+                  Panoramica
+                </a>
+                <a
+                  routerLink="/admin/catalogo"
+                  routerLinkActive="is-active"
+                  class="ma-admin-drawer__link"
+                  (click)="closeMenu()"
+                >
+                  Catalogo &amp; Foto
+                </a>
+                <a
+                  routerLink="/admin/ordini"
+                  routerLinkActive="is-active"
+                  class="ma-admin-drawer__link"
+                  (click)="closeMenu()"
+                >
+                  Ordini
+                </a>
+                <a
+                  routerLink="/admin/corsi"
+                  routerLinkActive="is-active"
+                  class="ma-admin-drawer__link"
+                  (click)="closeMenu()"
+                >
+                  Corsi &amp; Calendario
+                </a>
+                <a
+                  routerLink="/admin/promo-regali"
+                  routerLinkActive="is-active"
+                  class="ma-admin-drawer__link"
+                  (click)="closeMenu()"
+                >
+                  Promo &amp; Regali
+                </a>
+                <a
+                  routerLink="/admin/marketing-fiscale"
+                  routerLinkActive="is-active"
+                  class="ma-admin-drawer__link"
+                  (click)="closeMenu()"
+                >
+                  Mailing &amp; Fiscale
+                </a>
+                <a
+                  routerLink="/admin/sistema"
+                  routerLinkActive="is-active"
+                  class="ma-admin-drawer__link"
+                  (click)="closeMenu()"
+                >
+                  Sistema
+                </a>
+              </nav>
+
+              <div class="ma-admin-drawer__foot">
+                <div class="ma-admin-drawer__user">
+                  <span class="ma-pill ma-pill--stone">
+                    @if (auth.isSuperAdmin()) {
+                      Super Admin
+                    } @else {
+                      Admin
+                    }
+                  </span>
+                  <span class="ma-admin-topbar__email">{{ auth.user()?.email }}</span>
+                </div>
+                <div class="ma-admin-drawer__actions">
+                  <a routerLink="/" class="ma-btn ma-btn--outline ma-btn--sm" (click)="closeMenu()">
+                    Vedi sito
+                  </a>
+                  <button type="button" class="ma-btn ma-btn--sm" (click)="logout()">
+                    {{ i18n.pick(i18n.strings.admin.logout) }}
+                  </button>
+                </div>
+              </div>
+            </div>
+          }
         </header>
 
-        <!-- WORKSPACE CONTENT -->
+        <!-- WORKSPACE CONTENT CENTRATO -->
         <main class="ma-admin-main">
           <div class="ma-admin-workspace">
             <router-outlet />
@@ -169,169 +233,155 @@ import { UpdateBannerComponent } from '../../../shared/components/update-banner.
         color: #1c1c1a;
         display: flex;
         flex-direction: column;
-
-        @media (min-width: 1024px) {
-          display: grid;
-          grid-template-columns: 260px minmax(0, 1fr);
-          align-items: start;
-        }
       }
 
-      /* DESKTOP SIDEBAR */
-      .ma-admin-side {
-        display: none;
-
-        @media (min-width: 1024px) {
-          display: flex;
-          flex-direction: column;
-          justify-content: space-between;
-          position: sticky;
-          top: 0;
-          height: 100vh;
-          background: #ffffff;
-          border-right: 1px solid #e6e6e0;
-          padding: 1.5rem 1.15rem;
-          gap: 1.5rem;
-          overflow-y: auto;
-        }
-      }
-
-      .ma-admin-side__top {
-        display: flex;
-        flex-direction: column;
-        gap: 0.9rem;
-      }
-
-      .ma-admin-side__brand img {
-        height: 17px;
-        width: auto;
-      }
-
-      .ma-admin-side__env-row {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 0.5rem;
-        flex-wrap: wrap;
-      }
-
-      .ma-admin-side__frontlink {
-        font-size: 0.84rem;
-        color: #6b6b63;
-        font-weight: 500;
-        transition: color 150ms ease;
-
-        &:hover {
-          color: #1c1c1a;
-        }
-      }
-
-      .ma-admin-side__nav {
-        display: flex;
-        flex-direction: column;
-        gap: 0.25rem;
-        flex: 1;
-      }
-
-      .ma-admin-side__item {
-        display: flex;
-        align-items: center;
-        padding: 0.68rem 0.9rem;
-        border-radius: 8px;
-        font-family: var(--ma-font-sans);
-        font-size: 0.94rem;
-        font-weight: 500;
-        color: #55554e;
-        transition: background-color 150ms ease, color 150ms ease;
-
-        &:hover {
-          background: #f5f4ef;
-          color: #1c1c1a;
-        }
-
-        &.is-active {
-          background: #efeee8;
-          color: #181816;
-          font-weight: 600;
-        }
-      }
-
-      .ma-admin-side__foot {
-        padding-top: 1rem;
-        border-top: 1px solid #ecece6;
-        display: flex;
-        flex-direction: column;
-        gap: 0.85rem;
-
-        button {
-          width: 100%;
-        }
-      }
-
-      .ma-admin-side__user {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 0.35rem;
-      }
-
-      .ma-admin-side__email {
-        font-size: 0.82rem;
-        color: #6d6d65;
-        word-break: break-all;
-      }
-
-      /* MOBILE HEADER (< 1024px) */
-      .ma-admin-mobile-top {
+      /* TOPBAR */
+      .ma-admin-topbar {
         background: #ffffff;
         border-bottom: 1px solid #e6e6e0;
         position: sticky;
         top: 0;
         z-index: 40;
+      }
+
+      .ma-admin-topbar__row,
+      .ma-admin-desktop-nav {
+        width: 100%;
+        max-width: 1240px;
+        margin-inline: auto;
+        padding-inline: clamp(1rem, 3vw, 2rem);
+      }
+
+      .ma-admin-topbar__row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.75rem;
+        padding-block: 0.8rem;
+      }
+
+      .ma-admin-topbar__left,
+      .ma-admin-topbar__right {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+      }
+
+      .ma-admin-topbar__brand img {
+        height: 17px;
+        width: auto;
+      }
+
+      .ma-admin-topbar__frontlink {
+        display: none;
+        font-size: 0.86rem;
+        font-weight: 500;
+        color: #6b6b63;
+        transition: color 150ms ease;
+
+        &:hover {
+          color: #1c1c1a;
+        }
+
+        @media (min-width: 1024px) {
+          display: inline;
+        }
+      }
+
+      .ma-admin-topbar__account {
+        display: none;
+        align-items: center;
+        gap: 0.5rem;
+
+        @media (min-width: 900px) {
+          display: flex;
+        }
+      }
+
+      .ma-admin-topbar__email {
+        font-size: 0.84rem;
+        color: #6d6d65;
+      }
+
+      .ma-admin-topbar__logout {
+        display: none;
+
+        @media (min-width: 1024px) {
+          display: inline-flex;
+        }
+      }
+
+      .ma-admin-topbar__burger {
+        @media (min-width: 1024px) {
+          display: none;
+        }
+      }
+
+      /* DESKTOP TOP NAVIGATION (>= 1024px) */
+      .ma-admin-desktop-nav {
+        display: none;
+
+        @media (min-width: 1024px) {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: 0.4rem;
+          padding-top: 0.1rem;
+          padding-bottom: 0.75rem;
+        }
+      }
+
+      .ma-admin-desktop-nav__link {
+        padding: 0.48rem 0.92rem;
+        border-radius: 8px;
+        font-family: var(--ma-font-sans);
+        font-size: 0.92rem;
+        font-weight: 500;
+        color: #55554e;
+        transition: background-color 150ms ease, color 150ms ease;
+
+        &:hover {
+          background: #f3f2ed;
+          color: #1c1c1a;
+        }
+
+        &.is-active {
+          background: #1c1c1a;
+          color: #ffffff;
+        }
+      }
+
+      /* MOBILE / TABLET DRAWER (< 1024px) */
+      .ma-admin-drawer {
+        border-top: 1px solid #ecece6;
+        background: #ffffff;
+        padding: 1rem clamp(1rem, 3vw, 2rem) 1.35rem;
 
         @media (min-width: 1024px) {
           display: none;
         }
       }
 
-      .ma-admin-mobile-top__bar {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 0.75rem;
-        padding: 0.75rem 1rem;
-      }
+      .ma-admin-drawer__nav {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0.35rem;
 
-      .ma-admin-mobile-top__left,
-      .ma-admin-mobile-top__right {
-        display: flex;
-        align-items: center;
-        gap: 0.55rem;
-      }
-
-      .ma-admin-mobile-nav {
-        display: flex;
-        align-items: center;
-        gap: 0.45rem;
-        overflow-x: auto;
-        padding: 0 1rem 0.75rem;
-        scrollbar-width: none;
-
-        &::-webkit-scrollbar {
-          display: none;
+        @media (min-width: 560px) {
+          grid-template-columns: repeat(2, 1fr);
         }
       }
 
-      .ma-admin-mobile-nav__pill {
-        white-space: nowrap;
-        padding: 0.45rem 0.9rem;
-        border-radius: 999px;
-        border: 1px solid #e2e2da;
+      .ma-admin-drawer__link {
+        padding: 0.72rem 0.95rem;
+        border-radius: 8px;
+        border: 1px solid #ecece6;
         background: #fafaf7;
-        color: #52524c;
         font-family: var(--ma-font-sans);
-        font-size: 0.86rem;
+        font-size: 0.96rem;
         font-weight: 500;
+        color: #363631;
 
         &.is-active {
           background: #1c1c1a;
@@ -340,15 +390,39 @@ import { UpdateBannerComponent } from '../../../shared/components/update-banner.
         }
       }
 
-      /* WORKSPACE */
+      .ma-admin-drawer__foot {
+        margin-top: 1rem;
+        padding-top: 0.9rem;
+        border-top: 1px solid #ecece6;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.75rem;
+      }
+
+      .ma-admin-drawer__user {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+      }
+
+      .ma-admin-drawer__actions {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      /* WORKSPACE CENTRATO */
       .ma-admin-main {
-        min-width: 0;
-        padding: clamp(1.25rem, 3vw, 2.5rem) clamp(1rem, 3vw, 2.25rem) 4rem;
+        flex: 1;
+        padding: clamp(1.35rem, 3vw, 2.5rem) clamp(1rem, 3vw, 2rem) 4rem;
       }
 
       .ma-admin-workspace {
         width: 100%;
-        max-width: 1180px;
+        max-width: 1240px;
         margin-inline: auto;
       }
     `,
@@ -360,7 +434,18 @@ export class AdminShellComponent {
   readonly versionService = inject(VersionService);
   private readonly router = inject(Router);
 
+  readonly menuOpen = signal<boolean>(false);
+
+  toggleMenu(): void {
+    this.menuOpen.update((v) => !v);
+  }
+
+  closeMenu(): void {
+    this.menuOpen.set(false);
+  }
+
   async logout(): Promise<void> {
+    this.closeMenu();
     await this.auth.logout();
     await this.router.navigate(['/admin/login']);
   }

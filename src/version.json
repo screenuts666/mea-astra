@@ -1,7 +1,7 @@
 {
-  "version": "0.4.4",
+  "version": "0.4.5",
   "milestone": "M4",
   "buildDate": "2026-12-02",
   "forceRefresh": true,
-  "notes": "v0.4.4: Restyling completo UI Backoffice (sidebar laterale su desktop, card morbide, input arrotondati e tipografia alleggerita)"
+  "notes": "v0.4.5: Menu Backoffice responsive (barra superiore flessibile su desktop + drawer su tablet e smartphone)"
 }
