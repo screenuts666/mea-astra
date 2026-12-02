@@ -1,0 +1,64 @@
+import type { Routes } from '@angular/router';
+import { adminGuard } from './core/guards/admin.guard';
+
+export const routes: Routes = [
+  {
+    path: '',
+    loadComponent: () => import('./pages/home/home.page').then((m) => m.HomePage),
+  },
+  {
+    path: 'archivio',
+    loadComponent: () => import('./pages/archive/archive.page').then((m) => m.ArchivePage),
+  },
+  {
+    path: 'corsi',
+    loadComponent: () => import('./pages/courses/courses.page').then((m) => m.CoursesPage),
+  },
+  {
+    path: 'chi-sono',
+    loadComponent: () => import('./pages/about/about.page').then((m) => m.AboutPage),
+  },
+  {
+    path: 'missione',
+    loadComponent: () => import('./pages/mission/mission.page').then((m) => m.MissionPage),
+  },
+  {
+    path: 'privacy-policy',
+    loadComponent: () =>
+      import('./pages/privacy-policy/privacy-policy.page').then((m) => m.PrivacyPolicyPage),
+  },
+  {
+    path: 'admin/login',
+    loadComponent: () =>
+      import('./pages/admin/admin-login/admin-login.page').then((m) => m.AdminLoginPage),
+  },
+  {
+    path: 'admin',
+    canActivate: [adminGuard],
+    loadComponent: () =>
+      import('./pages/admin/admin-shell/admin-shell.component').then((m) => m.AdminShellComponent),
+    children: [
+      {
+        path: '',
+        loadComponent: () =>
+          import('./pages/admin/admin-dashboard/admin-dashboard.page').then(
+            (m) => m.AdminDashboardPage,
+          ),
+      },
+      {
+        path: 'sistema',
+        loadComponent: () =>
+          import('./pages/admin/admin-system/admin-system.page').then((m) => m.AdminSystemPage),
+      },
+    ],
+  },
+  {
+    path: 'home',
+    redirectTo: '',
+    pathMatch: 'full',
+  },
+  {
+    path: '**',
+    redirectTo: '',
+  },
+];

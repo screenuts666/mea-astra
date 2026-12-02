@@ -1,0 +1,13 @@
+{
+  "projects": {
+    "default": "mea-astra"
+  },
+  "targets": {
+    "mea-astra": {
+      "hosting": {
+        "prod": ["mea-astra"],
+        "dev": ["mea-astra-dev"]
+      }
+    }
+  }
+}

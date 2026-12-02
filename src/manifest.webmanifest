@@ -1,0 +1,25 @@
+{
+  "name": "MEA ASTRA — Ceramiche Artigianali & Corsi Roma",
+  "short_name": "MEA ASTRA",
+  "description": "Ceramiche artigianali di design per la casa contemporanea e corsi di ceramica a Roma.",
+  "theme_color": "#000000",
+  "background_color": "#FFFFFF",
+  "display": "standalone",
+  "scope": "./",
+  "start_url": "./",
+  "lang": "it-IT",
+  "icons": [
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,235 @@
+@import "@ionic/angular/css/core.css";
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background: var(--ma-white);
+  color: var(--ma-black);
+  font-family: var(--ma-font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+ion-content {
+  --background: var(--ma-white);
+  --color: var(--ma-black);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.ma-container {
+  width: 100%;
+  max-width: var(--ma-max-width);
+  margin-inline: auto;
+  padding-inline: var(--ma-gutter);
+}
+
+.ma-section {
+  padding-block: clamp(3rem, 6vw, 5.5rem);
+  border-bottom: 1px solid var(--ma-border);
+}
+
+.ma-section--gallery {
+  background: var(--ma-gallery);
+}
+
+.ma-section--stone {
+  background: var(--ma-stone);
+}
+
+.ma-section--dark {
+  background: var(--ma-black);
+  color: var(--ma-white);
+  border-bottom-color: #222222;
+}
+
+.ma-mono {
+  font-family: var(--ma-font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ma-eyebrow {
+  font-family: var(--ma-font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ma-muted);
+  margin: 0 0 0.9rem;
+}
+
+.ma-section--dark .ma-eyebrow {
+  color: #b5b5b5;
+}
+
+.ma-h1 {
+  font-family: var(--ma-font-sans);
+  font-weight: 500;
+  font-size: clamp(2.15rem, 5.2vw, 4.1rem);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  margin: 0 0 1.25rem;
+}
+
+.ma-h2 {
+  font-family: var(--ma-font-sans);
+  font-weight: 500;
+  font-size: clamp(1.65rem, 3.2vw, 2.65rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  margin: 0 0 1rem;
+}
+
+.ma-h3 {
+  font-family: var(--ma-font-sans);
+  font-weight: 600;
+  font-size: 1.25rem;
+  line-height: 1.25;
+  margin: 0 0 0.65rem;
+}
+
+.ma-lead {
+  font-size: clamp(1.05rem, 1.5vw, 1.28rem);
+  line-height: 1.55;
+  color: #1c1c1c;
+  max-width: 62ch;
+}
+
+.ma-body {
+  font-size: 1rem;
+  line-height: 1.65;
+  color: #262626;
+}
+
+.ma-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.9rem 1.65rem;
+  border: 1px solid var(--ma-black);
+  background: var(--ma-black);
+  color: var(--ma-white);
+  font-family: var(--ma-font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease, transform 160ms ease;
+
+  &:hover {
+    background: #222222;
+  }
+
+  &:active {
+    transform: translateY(1px);
+  }
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+}
+
+.ma-btn--outline {
+  background: transparent;
+  color: var(--ma-black);
+
+  &:hover {
+    background: var(--ma-black);
+    color: var(--ma-white);
+  }
+}
+
+.ma-btn--inverse {
+  background: var(--ma-white);
+  color: var(--ma-black);
+  border-color: var(--ma-white);
+
+  &:hover {
+    background: var(--ma-stone);
+    border-color: var(--ma-stone);
+  }
+}
+
+.ma-btn--sm {
+  padding: 0.62rem 1.05rem;
+  font-size: 0.72rem;
+}
+
+.ma-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.65rem;
+  border: 1px solid var(--ma-border-strong);
+  font-family: var(--ma-font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: var(--ma-white);
+  color: var(--ma-black);
+}
+
+.ma-pill--stone {
+  background: var(--ma-stone);
+  border-color: var(--ma-stone);
+}
+
+.ma-pill--dev {
+  background: var(--ma-amber-bg);
+  color: var(--ma-amber);
+  border-color: #f59e0b;
+}
+
+.ma-pill--prod {
+  background: var(--ma-black);
+  color: var(--ma-white);
+  border-color: var(--ma-black);
+}
+
+.ma-img-frame {
+  background: var(--ma-gallery);
+  overflow: hidden;
+  position: relative;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 420ms ease;
+  }
+}
+
+.ma-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

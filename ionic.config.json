@@ -1,0 +1,7 @@
+{
+  "name": "mea-astra",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

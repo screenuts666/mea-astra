@@ -1,0 +1,36 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isSignedIn() {
+      return request.auth != null
+        && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isSignedIn()
+        && (request.auth.token.email == 'giradischi666@gmail.com'
+          || request.auth.token.email == 'mea.astra.ceramic@gmail.com');
+    }
+
+    // Environment-isolated public media (dev/public/... or prod/public/...)
+    match /{env}/public/{allPaths=**} {
+      allow read: if env in ['dev', 'prod'];
+      allow write: if env in ['dev', 'prod']
+        && isAdmin()
+        && request.resource != null
+        && request.resource.size < 10 * 1024 * 1024
+        && request.resource.contentType.matches('image/.*');
+    }
+
+    // Environment-isolated private assets
+    match /{env}/private/{allPaths=**} {
+      allow read, write: if env in ['dev', 'prod'] && isAdmin();
+    }
+
+    // Default deny-all fallback
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

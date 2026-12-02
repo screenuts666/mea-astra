@@ -1,0 +1,36 @@
+import { Injectable } from '@angular/core';
+import { FirebaseApp, getApp, getApps, initializeApp } from 'firebase/app';
+import { Auth, getAuth } from 'firebase/auth';
+import { Firestore, getFirestore } from 'firebase/firestore';
+import { FirebaseStorage, getStorage } from 'firebase/storage';
+import { environment } from '../../../environments/environment';
+
+/**
+ * Provides isolated Firebase SDK instances targeting either DEV (`mea-astra-dev`)
+ * or PROD (`(default)`) within the single `mea-astra` Firebase project.
+ */
+@Injectable({ providedIn: 'root' })
+export class FirebaseService {
+  readonly app: FirebaseApp;
+  readonly auth: Auth;
+  readonly db: Firestore;
+  readonly storage: FirebaseStorage;
+
+  constructor() {
+    this.app = getApps().length > 0 ? getApp() : initializeApp(environment.firebase);
+    this.auth = getAuth(this.app);
+    this.db =
+      environment.firestoreDatabaseId === '(default)'
+        ? getFirestore(this.app)
+        : getFirestore(this.app, environment.firestoreDatabaseId);
+    this.storage = getStorage(this.app);
+  }
+
+  /**
+   * Prefixes any storage relative path with the active environment folder (`dev/` or `prod/`).
+   */
+  storagePath(relativePath: string): string {
+    const clean = relativePath.replace(/^\/+/, '');
+    return `${environment.storagePrefix}/${clean}`;
+  }
+}
