@@ -836,9 +836,9 @@ export class AdminCatalogPage {
           dimensions: { it: this.prodDimIt || '—', en: this.prodDimIt || '—' },
           materials: { it: this.prodMatIt || '—', en: this.prodMatIt || '—' },
           technique: { it: this.prodTechIt || '—', en: this.prodTechIt || '—' },
-          glaze: this.prodGlazeIt
-            ? { it: this.prodGlazeIt, en: this.prodGlazeIt }
-            : undefined,
+          ...(this.prodGlazeIt.trim()
+            ? { glaze: { it: this.prodGlazeIt.trim(), en: this.prodGlazeIt.trim() } }
+            : {}),
         },
         media: this.prodMedia(),
       });

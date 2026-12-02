@@ -184,6 +184,37 @@ export class CatalogService {
         : 1
       : Math.max(0, Math.round(product.stock));
 
+    const normalizedStatus: ProductStatus =
+      !product.isUniquePiece && product.status === 'unique_available' && cleanStock > 0
+        ? 'available'
+        : product.status;
+
+    const cleanSpecs: Record<string, unknown> = {
+      dimensions: product.specs.dimensions,
+      materials: product.specs.materials,
+      technique: product.specs.technique,
+    };
+    if (product.specs.glaze && (product.specs.glaze.it.trim() || product.specs.glaze.en.trim())) {
+      cleanSpecs['glaze'] = product.specs.glaze;
+    }
+    if (product.specs.careNote && (product.specs.careNote.it.trim() || product.specs.careNote.en.trim())) {
+      cleanSpecs['careNote'] = product.specs.careNote;
+    }
+
+    const cleanMedia = product.media.map((m) => {
+      const entry: Record<string, unknown> = {
+        url: m.url,
+        storagePath: m.storagePath,
+        filename: m.filename,
+        alt: m.alt,
+        title: m.title,
+        isPrimary: m.isPrimary === true,
+      };
+      if (typeof m.width === 'number') entry['width'] = m.width;
+      if (typeof m.height === 'number') entry['height'] = m.height;
+      return entry;
+    });
+
     await setDoc(
       doc(this.firebase.db, 'products', id),
       {
@@ -194,14 +225,14 @@ export class CatalogService {
         priceEur: Number(product.priceEur),
         priceShort: product.priceShort,
         priceDetail: product.priceDetail,
-        status: product.status,
+        status: normalizedStatus,
         isUniquePiece: product.isUniquePiece,
         stock: cleanStock,
         featured: product.featured,
         sortOrder: product.sortOrder,
         description: product.description,
-        specs: product.specs,
-        media: product.media,
+        specs: cleanSpecs,
+        media: cleanMedia,
         updatedAt: serverTimestamp(),
       },
       { merge: true },

@@ -3,7 +3,7 @@ import type { AppEnvironment } from './environment.model';
 export const environment: AppEnvironment = {
   production: false,
   envName: 'DEV',
-  appVersion: '1.0.0',
+  appVersion: '1.0.1',
   milestone: 'M5',
   region: 'europe-west8',
   siteUrl: 'https://mea-astra-dev.web.app',

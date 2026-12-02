@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { FirebaseApp, getApp, getApps, initializeApp } from 'firebase/app';
 import { Auth, getAuth } from 'firebase/auth';
-import { Firestore, getFirestore } from 'firebase/firestore';
+import { Firestore, getFirestore, initializeFirestore } from 'firebase/firestore';
 import { FirebaseStorage, getStorage } from 'firebase/storage';
 import { environment } from '../../../environments/environment';
 
@@ -19,11 +19,20 @@ export class FirebaseService {
   constructor() {
     this.app = getApps().length > 0 ? getApp() : initializeApp(environment.firebase);
     this.auth = getAuth(this.app);
-    this.db =
-      environment.firestoreDatabaseId === '(default)'
-        ? getFirestore(this.app)
-        : getFirestore(this.app, environment.firestoreDatabaseId);
+    this.db = this.createFirestore(environment.firestoreDatabaseId);
     this.storage = getStorage(this.app);
+  }
+
+  private createFirestore(databaseId: string): Firestore {
+    try {
+      return databaseId === '(default)'
+        ? initializeFirestore(this.app, { ignoreUndefinedProperties: true })
+        : initializeFirestore(this.app, { ignoreUndefinedProperties: true }, databaseId);
+    } catch {
+      return databaseId === '(default)'
+        ? getFirestore(this.app)
+        : getFirestore(this.app, databaseId);
+    }
   }
 
   /**
@@ -42,6 +51,6 @@ export class FirebaseService {
     if (environment.envName !== 'DEV' || environment.firestoreDatabaseId !== 'mea-astra-dev') {
       throw new Error('getProdFirestoreForDevClone is only permitted in the DEV environment.');
     }
-    return getFirestore(this.app);
+    return this.createFirestore('(default)');
   }
 }
