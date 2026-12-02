@@ -13,7 +13,7 @@ import { environment } from '../../../../environments/environment';
   imports: [CommonModule, RouterLink, IonContent],
   template: `
     <ion-content>
-      <main class="ma-login-wrap">
+      <main class="ma-login-wrap ma-admin-login-shell">
         <section class="ma-login-card">
           <div class="ma-login-card__top">
             <img
@@ -69,7 +69,7 @@ import { environment } from '../../../../environments/environment';
     `
       .ma-login-wrap {
         min-height: 100%;
-        background: var(--ma-gallery);
+        background: #f6f6f3;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -78,10 +78,12 @@ import { environment } from '../../../../environments/environment';
 
       .ma-login-card {
         width: 100%;
-        max-width: 480px;
+        max-width: 460px;
         background: var(--ma-white);
-        border: 1px solid var(--ma-black);
-        padding: clamp(1.5rem, 4vw, 2.5rem);
+        border: 1px solid #e5e5df;
+        border-radius: 14px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03), 0 12px 28px rgba(0, 0, 0, 0.04);
+        padding: clamp(1.75rem, 4vw, 2.5rem);
       }
 
       .ma-login-card__top {

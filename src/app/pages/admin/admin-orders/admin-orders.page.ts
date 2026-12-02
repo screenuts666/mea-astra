@@ -158,16 +158,26 @@ import { SeoService } from '../../../core/services/seo.service';
       }
 
       .ma-input-sm {
-        padding: 0.5rem 0.75rem;
-        border: 1px solid var(--ma-black);
+        padding: 0.5rem 0.78rem;
+        border: 1px solid #d5d5cd;
+        border-radius: 8px;
         background: var(--ma-white);
         font-family: var(--ma-font-sans);
+        font-size: 0.92rem;
+        transition: border-color 150ms ease, box-shadow 150ms ease;
+
+        &:focus {
+          outline: none;
+          border-color: #1c1c1a;
+          box-shadow: 0 0 0 3px rgba(28, 28, 26, 0.08);
+        }
       }
 
       .ma-empty-box {
         background: var(--ma-white);
-        border: 1px solid var(--ma-border);
-        padding: 1.5rem;
+        border: 1px solid #e5e5df;
+        border-radius: 12px;
+        padding: 1.75rem;
       }
 
       .ma-orders__list {
@@ -178,11 +188,13 @@ import { SeoService } from '../../../core/services/seo.service';
 
       .ma-order-card {
         background: var(--ma-white);
-        border: 1px solid var(--ma-border-strong);
-        padding: 1.25rem;
+        border: 1px solid #e5e5df;
+        border-radius: 12px;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03), 0 6px 18px rgba(0, 0, 0, 0.025);
+        padding: 1.35rem;
         display: flex;
         flex-direction: column;
-        gap: 0.75rem;
+        gap: 0.85rem;
       }
 
       .ma-order-card__top {

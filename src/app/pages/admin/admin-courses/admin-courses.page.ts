@@ -548,26 +548,34 @@ interface CalendarDayCell {
       }
 
       .ma-tab-btn {
-        padding: 0.62rem 1.1rem;
-        border: 1px solid var(--ma-black);
+        padding: 0.55rem 1.05rem;
+        border: 1px solid #e2e2da;
+        border-radius: 8px;
         background: var(--ma-white);
-        font-family: var(--ma-font-mono);
-        font-size: 0.82rem;
+        color: #52524c;
+        font-family: var(--ma-font-sans);
+        font-size: 0.88rem;
         font-weight: 500;
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
         cursor: pointer;
+        transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+
+        &:hover {
+          background: #f5f4ef;
+          color: #1c1c1a;
+        }
 
         &.is-active {
-          background: var(--ma-black);
+          background: #1c1c1a;
+          border-color: #1c1c1a;
           color: var(--ma-white);
         }
       }
 
       .ma-toast {
-        padding: 0.75rem 1rem;
-        background: var(--ma-stone);
-        border: 1px solid var(--ma-black);
+        padding: 0.85rem 1.1rem;
+        background: #f2f1ec;
+        border: 1px solid #d8d8cf;
+        border-radius: 10px;
         margin-bottom: 1rem;
       }
 
@@ -584,8 +592,10 @@ interface CalendarDayCell {
 
       .ma-card-box {
         background: var(--ma-white);
-        border: 1px solid var(--ma-black);
-        padding: 1.25rem;
+        border: 1px solid #e5e5df;
+        border-radius: 12px;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03), 0 6px 18px rgba(0, 0, 0, 0.025);
+        padding: 1.45rem;
       }
 
       .ma-cal-nav {
@@ -610,28 +620,30 @@ interface CalendarDayCell {
 
       .ma-cal-cell {
         min-height: 62px;
-        border: 1px solid var(--ma-border);
+        border: 1px solid #eaeae4;
+        border-radius: 8px;
         background: var(--ma-white);
-        padding: 0.35rem;
+        padding: 0.38rem;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
         align-items: flex-start;
         cursor: pointer;
+        transition: border-color 140ms ease, background-color 140ms ease;
 
         &.is-other-month {
-          opacity: 0.38;
+          opacity: 0.35;
         }
 
         &.has-open {
           background: #fafaf7;
-          border-color: var(--ma-border-strong);
+          border-color: #d4d4cc;
         }
 
         &.is-selected {
-          background: var(--ma-black);
+          background: #1c1c1a;
           color: var(--ma-white);
-          border-color: var(--ma-black);
+          border-color: #1c1c1a;
         }
       }
 
@@ -676,9 +688,10 @@ interface CalendarDayCell {
         align-items: center;
         gap: 0.75rem;
         flex-wrap: wrap;
-        padding: 0.75rem;
-        border: 1px solid var(--ma-border);
-        background: var(--ma-gallery);
+        padding: 0.85rem;
+        border: 1px solid #eaeae4;
+        border-radius: 10px;
+        background: #fafaf7;
       }
 
       .ma-slot-row__actions {
@@ -734,23 +747,34 @@ interface CalendarDayCell {
       .ma-input,
       .ma-input-sm {
         width: 100%;
-        padding: 0.6rem 0.75rem;
-        border: 1px solid var(--ma-black);
+        padding: 0.62rem 0.82rem;
+        border: 1px solid #d5d5cd;
+        border-radius: 8px;
         background: var(--ma-white);
         color: var(--ma-black);
         font-family: var(--ma-font-sans);
+        font-size: 0.94rem;
+        transition: border-color 150ms ease, box-shadow 150ms ease;
+
+        &:focus {
+          outline: none;
+          border-color: #1c1c1a;
+          box-shadow: 0 0 0 3px rgba(28, 28, 26, 0.08);
+        }
       }
 
       .ma-booking-card {
         background: var(--ma-white);
-        border: 1px solid var(--ma-border-strong);
-        padding: 1.25rem;
+        border: 1px solid #e5e5df;
+        border-radius: 12px;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03), 0 6px 18px rgba(0, 0, 0, 0.025);
+        padding: 1.35rem;
         display: flex;
         flex-direction: column;
-        gap: 0.75rem;
+        gap: 0.8rem;
 
         &.is-ready {
-          border: 2px solid var(--ma-green);
+          border: 1.5px solid var(--ma-green);
         }
       }
 
@@ -788,9 +812,10 @@ interface CalendarDayCell {
       }
 
       .ma-pack-box {
-        padding: 0.85rem;
-        background: var(--ma-gallery);
-        border: 1px solid var(--ma-border);
+        padding: 0.9rem;
+        background: #fafaf7;
+        border: 1px solid #eaeae4;
+        border-radius: 10px;
       }
 
       .ma-pack-dates,

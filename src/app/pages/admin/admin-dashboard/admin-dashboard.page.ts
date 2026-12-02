@@ -127,16 +127,23 @@ import { VersionService } from '../../../core/services/version.service';
 
       .ma-card {
         background: var(--ma-white);
-        border: 1px solid var(--ma-border);
-        padding: 1.35rem;
+        border: 1px solid #e5e5df;
+        border-radius: 12px;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03), 0 6px 18px rgba(0, 0, 0, 0.025);
+        padding: 1.45rem;
         display: flex;
         flex-direction: column;
         align-items: flex-start;
-        gap: 0.55rem;
+        gap: 0.6rem;
+        transition: border-color 160ms ease, box-shadow 160ms ease;
+
+        &:hover {
+          border-color: #d0d0c7;
+        }
       }
 
       .ma-card--active {
-        border-color: var(--ma-black);
+        border-color: #e5e5df;
       }
 
       .ma-muted {

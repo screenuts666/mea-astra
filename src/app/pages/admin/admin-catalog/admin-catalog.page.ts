@@ -387,9 +387,10 @@ type CatalogTab = 'products' | 'categories' | 'settings';
       }
 
       .ma-acat__toast {
-        padding: 0.75rem 1rem;
-        background: var(--ma-stone);
-        border: 1px solid var(--ma-black);
+        padding: 0.85rem 1.1rem;
+        background: #f2f1ec;
+        border: 1px solid #d8d8cf;
+        border-radius: 10px;
         margin-bottom: 1rem;
       }
 
@@ -401,26 +402,35 @@ type CatalogTab = 'products' | 'categories' | 'settings';
       }
 
       .ma-tab-btn {
-        padding: 0.62rem 1.1rem;
-        border: 1px solid var(--ma-black);
+        padding: 0.55rem 1.05rem;
+        border: 1px solid #e2e2da;
+        border-radius: 8px;
         background: var(--ma-white);
-        font-family: var(--ma-font-mono);
-        font-size: 0.82rem;
+        color: #52524c;
+        font-family: var(--ma-font-sans);
+        font-size: 0.88rem;
         font-weight: 500;
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
         cursor: pointer;
+        transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+
+        &:hover {
+          background: #f5f4ef;
+          color: #1c1c1a;
+        }
 
         &.is-active {
-          background: var(--ma-black);
+          background: #1c1c1a;
+          border-color: #1c1c1a;
           color: var(--ma-white);
         }
       }
 
       .ma-editor-card {
         background: var(--ma-white);
-        border: 1px solid var(--ma-black);
-        padding: 1.35rem;
+        border: 1px solid #e5e5df;
+        border-radius: 12px;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03), 0 6px 18px rgba(0, 0, 0, 0.025);
+        padding: 1.5rem;
         margin-bottom: 1.5rem;
       }
 
@@ -472,12 +482,20 @@ type CatalogTab = 'products' | 'categories' | 'settings';
 
       .ma-input {
         width: 100%;
-        padding: 0.68rem 0.8rem;
-        border: 1px solid var(--ma-border-strong);
+        padding: 0.64rem 0.85rem;
+        border: 1px solid #d5d5cd;
+        border-radius: 8px;
         background: var(--ma-white);
         color: var(--ma-black);
         font-family: var(--ma-font-sans);
         font-size: 0.94rem;
+        transition: border-color 150ms ease, box-shadow 150ms ease;
+
+        &:focus {
+          outline: none;
+          border-color: #1c1c1a;
+          box-shadow: 0 0 0 3px rgba(28, 28, 26, 0.08);
+        }
       }
 
       .ma-checks-row {
@@ -557,8 +575,10 @@ type CatalogTab = 'products' | 'categories' | 'settings';
         justify-content: space-between;
         gap: 1rem;
         background: var(--ma-white);
-        border: 1px solid var(--ma-border);
-        padding: 0.9rem;
+        border: 1px solid #e5e5df;
+        border-radius: 12px;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.025);
+        padding: 1rem 1.1rem;
       }
 
       .ma-prod-row__img {

@@ -271,8 +271,10 @@ import { VersionService } from '../../../core/services/version.service';
 
       .ma-sys__panel {
         background: var(--ma-white);
-        border: 1px solid var(--ma-border-strong);
-        padding: 1.4rem;
+        border: 1px solid #e5e5df;
+        border-radius: 12px;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03), 0 6px 18px rgba(0, 0, 0, 0.025);
+        padding: 1.45rem;
       }
 
       .ma-kv {
@@ -306,13 +308,14 @@ import { VersionService } from '../../../core/services/version.service';
       }
 
       .ma-milestone {
-        border: 1px solid var(--ma-border);
-        padding: 1rem;
-        background: var(--ma-gallery);
+        border: 1px solid #eaeae4;
+        border-radius: 10px;
+        padding: 1rem 1.1rem;
+        background: #fafaf7;
 
         &.is-done {
           background: var(--ma-white);
-          border-color: var(--ma-black);
+          border-color: #d4d4cc;
         }
       }
 
@@ -362,10 +365,11 @@ import { VersionService } from '../../../core/services/version.service';
 
       .ma-clone-banner {
         margin: 0 0 1.25rem;
-        padding: 0.85rem 1rem;
+        padding: 0.9rem 1.05rem;
         background: var(--ma-amber-bg);
         color: #78350f;
-        border: 1px solid #f59e0b;
+        border: 1px solid #f5d08a;
+        border-radius: 10px;
         font-size: 0.94rem;
         line-height: 1.5;
       }
@@ -381,9 +385,10 @@ import { VersionService } from '../../../core/services/version.service';
         display: flex;
         align-items: center;
         gap: 0.5rem;
-        padding: 0.55rem 0.75rem;
-        border: 1px solid var(--ma-border);
-        background: var(--ma-gallery);
+        padding: 0.58rem 0.8rem;
+        border: 1px solid #eaeae4;
+        border-radius: 8px;
+        background: #fafaf7;
         cursor: pointer;
       }
 
@@ -416,8 +421,9 @@ import { VersionService } from '../../../core/services/version.service';
       }
 
       .ma-input-mono {
-        padding: 0.8rem 0.9rem;
-        border: 1px solid var(--ma-black);
+        padding: 0.72rem 0.9rem;
+        border: 1px solid #d5d5cd;
+        border-radius: 8px;
         font-family: var(--ma-font-mono);
         font-size: 0.9rem;
         background: var(--ma-white);

@@ -282,9 +282,10 @@ type PromosTab = 'promos' | 'gifts';
       }
 
       .ma-toast {
-        padding: 0.75rem 1rem;
-        background: var(--ma-stone);
-        border: 1px solid var(--ma-black);
+        padding: 0.85rem 1.1rem;
+        background: #f2f1ec;
+        border: 1px solid #d8d8cf;
+        border-radius: 10px;
         margin-bottom: 1rem;
       }
 
@@ -296,18 +297,25 @@ type PromosTab = 'promos' | 'gifts';
       }
 
       .ma-tab-btn {
-        padding: 0.62rem 1.1rem;
-        border: 1px solid var(--ma-black);
+        padding: 0.55rem 1.05rem;
+        border: 1px solid #e2e2da;
+        border-radius: 8px;
         background: var(--ma-white);
-        font-family: var(--ma-font-mono);
-        font-size: 0.82rem;
+        color: #52524c;
+        font-family: var(--ma-font-sans);
+        font-size: 0.88rem;
         font-weight: 500;
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
         cursor: pointer;
+        transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+
+        &:hover {
+          background: #f5f4ef;
+          color: #1c1c1a;
+        }
 
         &.is-active {
-          background: var(--ma-black);
+          background: #1c1c1a;
+          border-color: #1c1c1a;
           color: var(--ma-white);
         }
       }
@@ -324,14 +332,16 @@ type PromosTab = 'promos' | 'gifts';
 
       .ma-box {
         background: var(--ma-white);
-        border: 1px solid var(--ma-black);
-        padding: 1.25rem;
+        border: 1px solid #e5e5df;
+        border-radius: 12px;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03), 0 6px 18px rgba(0, 0, 0, 0.025);
+        padding: 1.45rem;
       }
 
       .ma-stack {
         display: flex;
         flex-direction: column;
-        gap: 0.7rem;
+        gap: 0.75rem;
       }
 
       .ma-row2 {
@@ -345,17 +355,26 @@ type PromosTab = 'promos' | 'gifts';
       .ma-field {
         display: flex;
         flex-direction: column;
-        gap: 0.25rem;
+        gap: 0.28rem;
       }
 
       .ma-input,
       .ma-input-sm {
         width: 100%;
-        padding: 0.62rem 0.78rem;
-        border: 1px solid var(--ma-black);
+        padding: 0.62rem 0.82rem;
+        border: 1px solid #d5d5cd;
+        border-radius: 8px;
         background: var(--ma-white);
         color: var(--ma-black);
         font-family: var(--ma-font-sans);
+        font-size: 0.94rem;
+        transition: border-color 150ms ease, box-shadow 150ms ease;
+
+        &:focus {
+          outline: none;
+          border-color: #1c1c1a;
+          box-shadow: 0 0 0 3px rgba(28, 28, 26, 0.08);
+        }
       }
 
       .ma-checks {
@@ -377,9 +396,10 @@ type PromosTab = 'promos' | 'gifts';
         align-items: flex-start;
         gap: 0.75rem;
         flex-wrap: wrap;
-        padding: 0.75rem;
-        border: 1px solid var(--ma-border);
-        background: var(--ma-gallery);
+        padding: 0.88rem;
+        border: 1px solid #eaeae4;
+        border-radius: 10px;
+        background: #fafaf7;
       }
 
       .ma-muted {

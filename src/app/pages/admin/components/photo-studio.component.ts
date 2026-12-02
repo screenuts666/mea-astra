@@ -178,9 +178,10 @@ import {
   styles: [
     `
       .ma-studio {
-        border: 1px solid var(--ma-border-strong);
-        background: var(--ma-gallery);
-        padding: 1.15rem;
+        border: 1px solid #e5e5df;
+        border-radius: 12px;
+        background: #fafaf7;
+        padding: 1.25rem;
       }
 
       .ma-studio__head {
@@ -283,7 +284,8 @@ import {
         max-width: 440px;
         aspect-ratio: 4 / 5;
         background: var(--ma-white);
-        border: 1px solid var(--ma-black);
+        border: 1px solid #dcdcd4;
+        border-radius: 10px;
         overflow: hidden;
 
         img {
@@ -342,12 +344,20 @@ import {
 
       .ma-input {
         width: 100%;
-        padding: 0.68rem 0.8rem;
-        border: 1px solid var(--ma-border-strong);
+        padding: 0.65rem 0.85rem;
+        border: 1px solid #d5d5cd;
+        border-radius: 8px;
         background: var(--ma-white);
         color: var(--ma-black);
         font-family: var(--ma-font-sans);
-        font-size: 0.92rem;
+        font-size: 0.94rem;
+        transition: border-color 150ms ease, box-shadow 150ms ease;
+
+        &:focus {
+          outline: none;
+          border-color: #1c1c1a;
+          box-shadow: 0 0 0 3px rgba(28, 28, 26, 0.08);
+        }
       }
     `,
   ],
