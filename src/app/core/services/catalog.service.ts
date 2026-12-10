@@ -32,8 +32,8 @@ const SEED_CATEGORIES: readonly CategoryDoc[] = [
     slug: 'oggetti-domestici',
     name: { it: 'Oggetti domestici', en: 'Domestic objects' },
     description: {
-      it: 'Oggetti funzionali realizzati a mano, dove uso quotidiano e ricerca formale convivono con equilibrio e attenzione al dettaglio.',
-      en: 'Handmade functional objects where daily rituals meet sculptural research and attention to detail.',
+      it: 'Oggetti per la casa realizzati a mano, dove riti quotidiani e ricerca formale convivono con carattere e attenzione al dettaglio.',
+      en: 'Handmade domestic objects where daily rituals meet sculptural research and attention to detail.',
     },
     parentId: null,
     sortOrder: 1,

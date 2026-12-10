@@ -87,7 +87,7 @@ import { RevealOnScrollDirective } from '../../shared/directives/reveal-on-scrol
               <figure class="ma-img-frame ma-collage-a__wide" appReveal revealVariant="image" [revealDelay]="140">
                 <img
                   src="assets/images/oggetti-domestici-ceramica.jpg"
-                  alt="Ciotole artigianali bianche in ceramica terracotta rossa, delicate e funzionali"
+                  alt="Ciotole artigianali bianche in ceramica terracotta rossa, delicate e autentiche"
                   loading="lazy"
                 />
               </figure>
@@ -170,7 +170,7 @@ import { RevealOnScrollDirective } from '../../shared/directives/reveal-on-scrol
               <figure class="ma-img-frame ma-collage-c__shelves" appReveal revealVariant="image" [revealDelay]="180">
                 <img
                   src="assets/images/mensole-ceramiche-atelier.jpg"
-                  alt="Mensole con ceramiche artigianali scultoree e funzionali MEA ASTRA"
+                  alt="Mensole con ceramiche artigianali scultoree e autentiche MEA ASTRA"
                   loading="lazy"
                 />
               </figure>
@@ -754,7 +754,7 @@ import { RevealOnScrollDirective } from '../../shared/directives/reveal-on-scrol
         border: 1px solid var(--ma-black);
 
         img {
-          object-position: center 72%;
+          object-position: center;
         }
       }
 
@@ -1011,7 +1011,7 @@ export class HomePage {
             : 'MEA ASTRA — Ceramiche Artigianali di Design & Corsi a Roma',
         description:
           lang === 'en'
-            ? 'Sculptural and functional handmade ceramics for contemporary lived-in homes. Pottery workshops in Rome.'
+            ? 'Authentic sculptural handmade ceramics for contemporary lived-in homes. Pottery workshops in Rome.'
             : 'Ceramiche artigianali di design per la casa contemporanea e corsi di ceramica a Roma. Pezzi unici e sculture fatte a mano.',
         path: '/',
         lang,

@@ -30,7 +30,7 @@ const DEFAULT_FALLBACK_PROMO: PromoDoc = {
   },
   ctaLabel: { it: 'Configura un buono regalo', en: 'Create a gift card' },
   ctaRoute: '/buoni-regalo',
-  imageUrl: 'assets/images/barbara-muratori-atelier.png',
+  imageUrl: 'assets/images/barattolo-rosso-metallizzato.jpg',
   startDateIso: '2024-01-01',
   endDateIso: '2030-12-31',
   showCountdown: false,

@@ -82,15 +82,15 @@ export const TRANSLATIONS = {
     eyebrow: { it: 'ARCHIVIO CERAMICHE ARTIGIANALI', en: 'HANDCRAFTED CERAMICS ARCHIVE' },
     title: { it: 'Archivio', en: 'Archive' },
     subtitle: {
-      it: 'Oggetti domestici funzionali e sculture contemplative, realizzati a mano tra tornio e modellazione manuale.',
-      en: 'Functional domestic objects and contemplative sculptures, handmade through wheel-throwing and hand-building.',
+      it: 'Oggetti domestici autentici e sculture contemplative, realizzati a mano tra tornio e modellazione manuale.',
+      en: 'Authentic domestic objects and contemplative sculptures, handmade through wheel-throwing and hand-building.',
     },
     filterAll: { it: 'Tutti i pezzi', en: 'All pieces' },
     filterDomestic: { it: 'Oggetti domestici', en: 'Domestic objects' },
     filterSculptures: { it: 'Sculture', en: 'Sculptures' },
     domesticDesc: {
-      it: 'Oggetti funzionali realizzati a mano, dove uso quotidiano e ricerca formale convivono con equilibrio e attenzione al dettaglio.',
-      en: 'Handmade functional objects where daily rituals meet sculptural research and attention to detail.',
+      it: 'Oggetti per la casa realizzati a mano, dove riti quotidiani e ricerca formale convivono con carattere e attenzione al dettaglio.',
+      en: 'Handmade domestic objects where daily rituals meet sculptural research and attention to detail.',
     },
     sculptureDesc: {
       it: 'Forme scultoree in ceramica che raccontano storie interiori. Pezzi unici o piccole serie tra arte e design.',
@@ -210,10 +210,10 @@ export const TRANSLATIONS = {
     },
     block2Title: { it: 'Cosa le rende diverse', en: 'What makes them different' },
     block2Items: {
-      it: 'Forme studiate e funzionali · Smalti frutto di sperimentazione · Imperfezioni che diventano linguaggio. Il design artigianale punta alla coerenza, non alla perfezione.',
-      en: 'Thoughtful functional forms · Experimental glazes · Imperfections turned into language. Craft design values coherence over industrial perfection.',
+      it: 'Forme autentiche e scultoree · Smalti frutto di sperimentazione · Imperfezioni che diventano linguaggio. Il design artigianale punta alla coerenza, non alla perfezione.',
+      en: 'Authentic sculptural forms · Experimental glazes · Imperfections turned into language. Craft design values coherence over industrial perfection.',
     },
-    block3Title: { it: 'Una scelta consapevole: meno, ma meglio', en: 'A conscious choice: less, but better' },
+    block3Title: { it: 'Il valore del tempo', en: 'The value of time' },
     block3Body: {
       it: 'Scegliere ceramiche artigianali di design significa scegliere oggetti con senso, storia e presenza. Rifiutare la velocità non è solo una scelta estetica: è una presa di posizione.',
       en: 'Choosing handcrafted design ceramics means choosing objects with meaning, story, and presence. Rejecting speed is not merely aesthetic—it is a stance.',

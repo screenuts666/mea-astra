@@ -108,7 +108,7 @@ export class MissionPage {
         title: lang === 'en' ? 'Mission & Manifesto' : 'Missione',
         description:
           lang === 'en'
-            ? 'Designing extraordinary everyday objects for lived-in homes: less, but better.'
+            ? 'Designing extraordinary everyday objects for lived-in homes: the value of time and handmade craft.'
             : 'La missione di MEA ASTRA: ceramiche scultoree e artigianali per trasformare la casa in un luogo unico.',
         path: '/missione',
         lang,

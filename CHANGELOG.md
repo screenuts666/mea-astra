@@ -4,6 +4,19 @@ Registro delle modifiche e delle release del progetto **MEA ASTRA**.
 
 ---
 
+## [v1.0.3] — 2026-12-10 (Release PROD + DEV)
+
+### Modifiche incluse
+- **Copy pagina Missione e pulizia termine "funzionale" (IT + EN)**:
+  - `src/app/core/i18n/translations.ts` & `src/app/pages/mission/mission.page.ts`: titolo blocco 03 aggiornato in **Il valore del tempo** (`The value of time`), blocco 02 aggiornato in **Forme autentiche e scultoree** (`Authentic sculptural forms`).
+  - `src/app/core/i18n/translations.ts`, `src/app/core/services/catalog.service.ts`, `src/app/pages/home/home.page.ts` & `src/index.html`: rimosso il termine "funzionale/funzionali" dai testi di Archivio, categoria Oggetti Domestici, alt immagini e metadati SEO.
+- **Foto box Buoni Regalo / Promo fallback**:
+  - `src/app/core/services/promos.service.ts`, `src/app/pages/admin/admin-promos-gifts/admin-promos-gifts.page.ts` & `src/app/pages/home/home.page.ts`: sostituita la foto di default del box *Regala esperienze o buoni acquisto* con l'oggetto ceramico (`assets/images/barattolo-rosso-metallizzato.jpg`, evitando la ripetizione della foto studio usata subito sotto nei Corsi) e ripristinata la centratura `object-position: center`.
+- **Header logo ingrandito**:
+  - `src/app/shared/components/site-header.component.ts`: `.ma-header__logo` portato da `22px` a `28px` su mobile e `36px` su desktop (`min-height` header portato a `76px`).
+
+---
+
 ## [v1.0.2] — 2026-12-02 (Bulk Release PROD + DEV)
 
 ### Modifiche incluse

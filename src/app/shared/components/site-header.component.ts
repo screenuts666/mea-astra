@@ -142,7 +142,7 @@ import { environment } from '../../../environments/environment';
         align-items: center;
         justify-content: space-between;
         gap: 1.25rem;
-        min-height: 70px;
+        min-height: 76px;
       }
 
       .ma-header__brand {
@@ -153,9 +153,13 @@ import { environment } from '../../../environments/environment';
       }
 
       .ma-header__logo {
-        height: 22px;
+        height: 28px;
         width: auto;
         object-fit: contain;
+
+        @media (min-width: 860px) {
+          height: 36px;
+        }
       }
 
       .ma-header__nav {

@@ -131,7 +131,7 @@ type PromosTab = 'promos' | 'gifts';
               <div class="ma-promo-preview">
                 <div class="ma-promo-preview__poster">
                   <img
-                    [src]="pImageUrl.trim() || 'assets/images/barbara-muratori-atelier.png'"
+                    [src]="pImageUrl.trim() || 'assets/images/barattolo-rosso-metallizzato.jpg'"
                     [alt]="pTitleIt || 'Anteprima locandina promo MEA ASTRA'"
                   />
                 </div>
@@ -604,7 +604,7 @@ export class AdminPromosGiftsPage {
   pCtaRoute = '/corsi';
   pStartDate = new Date().toISOString().slice(0, 10);
   pEndDate = new Date(Date.now() + 14 * 86400000).toISOString().slice(0, 10);
-  pImageUrl = 'assets/images/barbara-muratori-atelier.png';
+  pImageUrl = 'assets/images/barattolo-rosso-metallizzato.jpg';
   pShowCountdown = true;
   pQuickForm = true;
   pIsFallback = false;
@@ -683,7 +683,7 @@ export class AdminPromosGiftsPage {
     this.pTitleIt = '';
     this.pTitleEn = '';
     this.pSubIt = '';
-    this.pImageUrl = 'assets/images/barbara-muratori-atelier.png';
+    this.pImageUrl = 'assets/images/barattolo-rosso-metallizzato.jpg';
     this.pIsFallback = false;
   }
 

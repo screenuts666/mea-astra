@@ -1,7 +1,7 @@
 {
-  "version": "1.0.2",
+  "version": "1.0.3",
   "milestone": "M5",
-  "buildDate": "2026-12-02",
+  "buildDate": "2026-12-10",
   "forceRefresh": true,
-  "notes": "v1.0.2: Foto prodotti object-fit cover, testi Buoni regalo + sezione Commissioni su misura, rimozione Airbnb-Style, anteprima live Promo Home, Calendario Disponibilità settimanale/ferie/limiti"
+  "notes": "v1.0.3: Testi Missione aggiornati (Il valore del tempo, Forme autentiche e scultoree), rimozione 'funzionale' su sito/SEO, foto oggetto ceramico su box Buoni Regalo, logo header più grande"
 }
